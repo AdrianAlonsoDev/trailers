@@ -20,7 +20,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#f8f6f1;--card:#fff;--ink:#0f0f0f;--ink2:#4d4a44;--mut:#8a857c;--line:#e7e2d7;
+  --bg:#f8f6f1;--card:#fff;--ink:#0f0f0f;--ink2:#4d4a44;--mut:#8a857c;--line:#e7e2d7;--tint:#eeeae1;
   --red:#d8261c;--hot:#ff4b3a;--green:#3ddc84;--violet:#7d5cff;--blue:#1a57e6;--yellow:#ffe36e;
   --display:"Quadrant Text","Roboto Serif",Georgia,serif;
   --sans:Poppins,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -56,7 +56,7 @@ h1 .g{display:block;font-size:.58em;line-height:1.06;letter-spacing:-.03em;color
 .hsub{order:3;margin-top:26px}
 .lead{font-size:17px;line-height:1.45;color:var(--ink2);max-width:30em}
 .free{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--sans);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px 6px 7px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--sans);background:var(--tint);border-radius:99px;padding:6px 13px 6px 7px}
 .chip b{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:3px 8px}
 
 /* collage: polaroid + portátil */
@@ -133,8 +133,8 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 .gcal .gd{font-size:14.5px;line-height:1.45;color:#5f6368;margin-top:6px}
 .gcal .gd b{color:#202124;font-weight:600}
 .gcal .btn{margin:16px 0 0 26px}
-.rules{background:#fff;border:1px solid var(--line);border-radius:22px;padding:4px 20px}
-.rules p{padding:13px 0;font-size:15px;line-height:1.45;color:var(--ink2);border-top:1px solid var(--line)}
+.rules{background:var(--tint);border-radius:22px;padding:4px 20px}
+.rules p{padding:13px 0;font-size:15px;line-height:1.45;color:var(--ink2);border-top:1px solid #ddd6c8}
 .rules p:first-child{border-top:0}
 .rules b{display:block;font:700 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
 
