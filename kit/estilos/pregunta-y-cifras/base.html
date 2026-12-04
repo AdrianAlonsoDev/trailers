@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Estilo pregunta-y-cifras. Generado por trailer.py a partir de trailer.json: no lo edites a mano. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <script src="{{GSAP}}"></script>
+    <style>
+{{CSS}}
+    </style>
+  </head>
+  <body class="{{FORMATO}}">
+    <div id="root" class="{{FORMATO}}" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="{{W}}" data-height="{{H}}">
+      {{AUDIO}}
+      <div id="escenario">
+{{ESCENAS}}
+        <!-- capa que no es de ninguna escena: las cifras viven aquí para poder pasar de la pregunta a la respuesta -->
+        <div id="capa"></div>
+      </div>
+    </div>
+    <script>
+      window.TRAILER = {{DATOS}};
+    </script>
+    <script>
+{{JS}}
+    </script>
+  </body>
+</html>

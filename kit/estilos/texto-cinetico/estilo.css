@@ -1,0 +1,410 @@
+/* Estilo «texto-cinético»: fondo claro con cuadrícula fina, frases que entran palabra a palabra,
+   la app en ángulo como un lienzo de diseño (caja de selección con tiradores y medidas) y rótulos
+   técnicos pequeños en las esquinas. Los colores salen de trailer.json; escenas.js los pone en :root. */
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0100-024F;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fuentes/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow: hidden;
+  background: var(--fondo, #ffffff);
+}
+body.horizontal,
+#root.horizontal {
+  width: 1920px;
+  height: 1080px;
+}
+body.vertical,
+#root.vertical {
+  width: 1080px;
+  height: 1920px;
+}
+#root {
+  position: relative;
+  overflow: hidden;
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  /* el lienzo: blanco con una cuadrícula de líneas de un píxel, quieta todo el vídeo */
+  background-color: var(--fondo);
+  background-image:
+    radial-gradient(1200px 700px at 78% 108%, color-mix(in srgb, var(--acento) 9%, transparent), transparent 70%),
+    linear-gradient(var(--rejilla) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rejilla) 1px, transparent 1px);
+  background-size: 100% 100%, 120px 120px, 120px 120px;
+  background-position: 0 0, 0 -1px, -1px 0;
+}
+#escenario {
+  position: absolute;
+  inset: 0;
+}
+.escena {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#lienzo {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.mono {
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ---------- rótulos técnicos de las esquinas */
+#hud {
+  position: absolute;
+  inset: 0;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rotulos);
+  z-index: 50;
+}
+#hud .rot {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+}
+#hud .marca {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--texto);
+}
+#hud .linea {
+  position: absolute;
+  left: 92px;
+  right: 92px;
+  bottom: 84px;
+  height: 2px;
+  background: var(--borde);
+}
+#hud .avance {
+  position: absolute;
+  inset: 0;
+  background: var(--acento);
+  transform-origin: 0 50%;
+}
+#hud .reloj {
+  display: inline-flex;
+  text-transform: none;
+}
+#hud .dig {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+}
+#hud .tira {
+  display: flex;
+  flex-direction: column;
+}
+#hud .tira span {
+  height: 1em;
+  line-height: 1;
+}
+#hud .cap {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ---------- frases: cada palabra sale de debajo de su máscara */
+.frase {
+  position: absolute;
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  line-height: 1.02;
+  color: var(--texto);
+}
+.frase .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.02em 0.12em;
+  margin: -0.04em -0.02em -0.12em;
+}
+.frase .wi {
+  display: inline-block;
+  will-change: transform;
+}
+.frase .a {
+  color: var(--acento);
+}
+/* la palabra clave en una etiqueta de color con sus cuatro tiradores, como en un editor de diseño */
+.frase .w.pastilla {
+  overflow: visible;
+  position: relative;
+}
+.frase .w.pastilla .wi {
+  background: var(--acento);
+  color: var(--sobre_acento);
+  padding: 0.02em 0.14em 0.08em;
+  margin: 0 0.02em;
+}
+.frase .w.pastilla .wi .a {
+  color: var(--sobre_acento);
+}
+.tirador {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 2.5px solid var(--seleccion);
+}
+/* la frase grande: las palabras de acento se rellenan con la textura de la app (el cielo de Quilla) */
+.frase.grande {
+  font-weight: 700;
+  letter-spacing: -0.052em;
+  line-height: 0.84;
+}
+.frase.grande .a.tex {
+  background-image: var(--textura);
+  /* más alta que la palabra, para que el borde de las nubes cruce la parte baja de las letras */
+  background-size: auto 160%;
+  background-position: 50% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* el golpe de la promesa: una corchea a pantalla llena, la textura de fondo y la frase en blanco */
+.destello {
+  position: absolute;
+  inset: 0;
+  background-color: var(--acento);
+  background-image: var(--textura, none);
+  background-size: cover;
+  background-position: 50% 50%;
+}
+.destello .frase,
+.destello .frase .a,
+.destello .frase .a.tex {
+  color: var(--sobre_acento);
+  background: none;
+}
+.ceja {
+  position: absolute;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 30px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ceja i {
+  width: 12px;
+  height: 12px;
+  background: var(--acento);
+}
+
+/* ---------- la app en ángulo */
+.camara {
+  position: absolute;
+  inset: 0;
+  perspective: 2600px;
+  perspective-origin: 60% 45%;
+}
+.plano {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+}
+.plano .cara {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: var(--claro);
+  outline: var(--k2) solid var(--borde-fuerte);
+  box-shadow: 0 calc(var(--k) * 60px) calc(var(--k) * 120px) calc(var(--k) * -30px) rgba(17, 17, 17, 0.22);
+}
+.plano img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+}
+.plano .esq {
+  position: absolute;
+  width: calc(var(--k) * 11px);
+  height: calc(var(--k) * 11px);
+  background: var(--texto);
+}
+.sel {
+  position: absolute;
+  border: calc(var(--k) * 2.5px) solid var(--seleccion);
+  background: color-mix(in srgb, var(--seleccion) 6%, transparent);
+}
+.sel .tirador {
+  width: calc(var(--k) * 13px);
+  height: calc(var(--k) * 13px);
+  border-width: calc(var(--k) * 2.5px);
+}
+.medida {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: calc(var(--k) * 14px);
+  transform: translateX(-50%);
+  background: var(--seleccion);
+  color: #fff;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: calc(var(--k) * 22px);
+  letter-spacing: 0.04em;
+  padding: calc(var(--k) * 6px) calc(var(--k) * 12px);
+  white-space: nowrap;
+  line-height: 1;
+}
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.cursor svg {
+  position: absolute;
+  left: -6px;
+  top: -4px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+.onda {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border: 3px solid var(--seleccion);
+  border-radius: 50%;
+}
+
+/* ---------- cierre */
+.firma {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.firma img {
+  height: 0.86em;
+  width: auto;
+}
+.campo {
+  position: absolute;
+  border: 2px solid var(--borde-fuerte);
+  background: var(--fondo);
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  color: var(--texto);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.campo .pre {
+  color: var(--rotulos);
+  margin-right: 0.6em;
+}
+.campo .c {
+  white-space: pre;
+}
+.campo .caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: var(--acento);
+  margin-left: 4px;
+}
+.campo .esq {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  background: var(--texto);
+}
+.campo .ir {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  bottom: 14px;
+  aspect-ratio: 1;
+  background: var(--texto);
+  color: var(--fondo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- lienzo: imágenes sueltas (tarjetas con su propia sombra, recortes) sin el marco de la app */
+.plano.suelto .cara {
+  background: none;
+  outline: none;
+  box-shadow: none;
+}
+.plano.suelto .esq {
+  display: none;
+}
+/* la luz del giro: una caja de selección que se llena y se estira hasta ocupar la pantalla */
+.luz {
+  position: absolute;
+  z-index: 40;
+  border: 3px solid var(--seleccion);
+  box-sizing: border-box;
+}
+.luz .relleno {
+  position: absolute;
+  inset: 0;
+}
+.luz .tirador {
+  width: 16px;
+  height: 16px;
+  border-width: 3px;
+}
+.luz .medida {
+  margin-top: 14px;
+  font-size: 24px;
+  padding: 7px 13px;
+}
+/* la tele vieja que se apaga */
+.negro {
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+.punto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 24px 8px rgba(255, 255, 255, 0.8);
+  z-index: 70;
+}

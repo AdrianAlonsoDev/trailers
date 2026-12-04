@@ -1,0 +1,247 @@
+/* Estilo pregunta-y-cifras. Los colores salen de trailer.json (escenas.js los pone en :root). */
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0100-024F;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fuentes/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow: hidden;
+  background: var(--fondo, #0a2147);
+}
+body.horizontal,
+#root.horizontal {
+  width: 1920px;
+  height: 1080px;
+}
+body.vertical,
+#root.vertical {
+  width: 1080px;
+  height: 1920px;
+}
+#root {
+  position: relative;
+  overflow: hidden;
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  background: var(--fondo);
+}
+#escenario {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+/* un solo fondo para todo el vídeo: un azul noche con una luz muy suave arriba a la derecha */
+.escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 800px at 88% 8%, var(--luz) 0%, transparent 70%),
+    var(--fondo);
+}
+#capa {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ---------- el texto: mayúsculas, muy gruesas, arriba a la izquierda */
+.texto {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.titular {
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+  white-space: nowrap;
+}
+.titular .a {
+  color: var(--acento);
+}
+/* la palabra resaltada: una etiqueta del color de acento por cada línea, un poco torcida */
+.resaltado {
+  display: inline-block;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transform-origin: 0% 50%;
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.35));
+}
+.resaltado .r {
+  color: var(--sobre_acento);
+  background: var(--acento);
+  padding: 0.04em 0.2em 0.02em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.texto {
+  z-index: 5;
+}
+#capa {
+  z-index: 2;
+}
+
+/* ---------- las cifras que caen: pastillas como las del panel, en mono */
+.cifra {
+  position: absolute;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--texto);
+  background: var(--pastilla);
+  border: 2px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  padding: 0.28em 0.6em 0.3em;
+  white-space: nowrap;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  will-change: transform, opacity, filter;
+}
+
+/* ---------- la app: recortes de capturas reales en tarjetas */
+.tarjeta {
+  position: absolute;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.5),
+    0 0 0 2px rgba(255, 255, 255, 0.1);
+  background: #0b0b0c;
+}
+.tarjeta img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.anillo {
+  position: absolute;
+  border: 6px solid var(--acento);
+  border-radius: 14px;
+  pointer-events: none;
+}
+.cursor {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+.onda {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
+  border-radius: 50%;
+  border: 5px solid var(--texto);
+  pointer-events: none;
+}
+
+/* ---------- el cierre: logo, nombre, etiqueta y enlace, centrados */
+.cierre-bloque {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--texto);
+}
+.marca svg {
+  width: 0.9em;
+  height: 0.9em;
+  overflow: visible;
+}
+.enlace {
+  position: relative;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  color: var(--sobre_claro);
+  background: var(--texto);
+  border-radius: 999px;
+  padding: 0.5em 1.1em;
+  white-space: nowrap;
+}
+.autor {
+  position: absolute;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-weight: 500;
+  font-size: 30px;
+  color: var(--texto);
+  opacity: 0.6;
+}
+.marca-mini {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+/* el lema bajo el logo: qué es, en una línea (en mudo se entiende a quién va) */
+.lema {
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-weight: 600;
+  font-size: 0.667em;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--texto);
+  margin-top: 0.3em;
+  white-space: pre-line;
+}
+
+/* el rótulo sobre las cifras apagadas: dice qué son */
+.rotulo-cifras {
+  position: absolute;
+  text-align: center;
+  z-index: 3;
+}
+.rotulo-cifras span {
+  display: inline-block;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--sobre_claro);
+  background: var(--texto);
+  border-radius: 16px;
+  padding: 0.16em 0.5em 0.12em;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}

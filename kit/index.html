@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="el kit de tráilers de @adrian_dev. mira el mismo tráiler en seis estilos, elige canción, animación y voz y llévate el prompt para tu agente, con hyperframes o sin él.">
+  <title>kit de tráilers · @adrian_dev</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff4b3a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400;8..144,500;8..144,600&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="datos-locales.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#paso">saltar al configurador</a>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a>
+      <a class="back-site" href="../">← la competición</a>
+    </header>
+
+    <div class="intro">
+      <div class="intro-text">
+        <p class="eyebrow">kit de tráilers</p>
+        <h1>haz el tráiler <span>de tu app</span></h1>
+        <p class="lead">8 pasos. al final te llevas un prompt para tu agente, con el repo dentro.</p>
+      </div>
+      <img class="intro-img obj" src="img/cajas.jpg" alt="" width="520" height="520" decoding="async">
+    </div>
+
+    <nav class="steps" aria-label="pasos del kit"><ol id="pasos"></ol></nav>
+
+    <div class="workspace">
+      <main id="paso" tabindex="-1">
+        <div class="step-heading"><p class="eyebrow" id="contador">paso 1 de 8</p><button class="motion" id="motion" type="button" aria-pressed="false">pausar demos</button></div>
+        <h2 id="titulo">¿qué pinta tiene?</h2>
+        <p class="sub" id="descripcion"></p>
+        <div id="contenido"><p class="loading">cargando el kit…</p></div>
+        <noscript><p class="sub">activa javascript para configurar tu kit. también puedes <a href="https://github.com/AdrianAlonsoDev/trailers/tree/main/kit">abrir el kit en github</a>.</p></noscript>
+      </main>
+      <aside class="llevas" aria-label="resumen de tus elecciones">
+        <p class="eyebrow">lo que llevas</p>
+        <dl id="resumen"></dl>
+      </aside>
+    </div>
+
+    <section class="final" aria-label="competición express de tráilers">
+      <h2 id="fin-titulo">¿vienes por el portátil?</h2>
+      <p id="fin-texto">gana el mejor tráiler de la app en la que estés currando. hasta el domingo a las 23:59.</p>
+      <div class="fb"><a class="btn" id="fin-tweet" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener noreferrer">dejar mi tráiler</a><a class="btn sh" href="../">ver la competición</a></div>
+    </section>
+
+    <footer>
+      <span>@adrian_dev · código abierto, sin cookies</span>
+      <span class="foot-r"><a href="https://github.com/AdrianAlonsoDev/trailers/tree/main/kit" target="_blank" rel="noopener noreferrer">el kit en github</a><button type="button" class="reset" id="reset">empezar de cero</button></span>
+    </footer>
+  </div>
+
+  <div class="bottom-bar"><div class="bottom-inner"><button id="anterior" class="nav-back" type="button" aria-label="atrás">atrás</button><span id="avance" class="small-progress">1 / 8</span><button id="siguiente" class="btn k nav-next" type="button">seguir · canción</button></div></div>
+  <p id="estado" class="toast" role="status" aria-live="polite"></p>
+  <dialog id="visor" class="visor" aria-labelledby="visor-titulo">
+    <div class="visor-in">
+      <div class="visor-head"><p class="eyebrow">muestra</p><h3 id="visor-titulo"></h3><button type="button" class="visor-x" id="visor-cerrar" aria-label="cerrar"></button></div>
+      <video id="visor-video" controls playsinline preload="none"></video>
+      <div class="visor-foot"><p>el tráiler de esta competición, en este estilo.</p><button type="button" class="btn b" id="visor-elegir">elegir este estilo</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

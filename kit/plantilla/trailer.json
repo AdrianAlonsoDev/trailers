@@ -1,0 +1,113 @@
+{
+  "app": {
+    "nombre": "tu app",
+    "enlace": "tuapp.com",
+    "autor": "@tu_usuario",
+    "logo": null
+  },
+  "formato": "horizontal",
+  "colores": {
+    "fondo": "#0e0e10",
+    "texto": "#f4f3ef",
+    "acento": "#ff5a36",
+    "sobre_acento": "#0e0e10",
+    "claro": "#f1f0ec",
+    "tinta": "#141414"
+  },
+  "sonido": {
+    "musica": "sonido/musica.mp3",
+    "musica_desde": 0,
+    "volumen_musica": 0.4,
+    "filtrar_hasta_el_giro": true
+  },
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "segundos": 4.5,
+      "frases": [
+        {
+          "id": "01",
+          "texto": "lo que hace *tu app*."
+        },
+        {
+          "id": "02",
+          "texto": "la promesa, antes del segundo 4.",
+          "promesa": true
+        }
+      ]
+    },
+    {
+      "tipo": "problema",
+      "segundos": 9,
+      "frases": [
+        {
+          "id": "03",
+          "texto": "el problema de quien la usa."
+        },
+        {
+          "id": "04",
+          "texto": "lo que ha probado antes."
+        },
+        {
+          "id": "05",
+          "texto": "lo que le cuesta cada día."
+        }
+      ]
+    },
+    {
+      "tipo": "giro",
+      "segundos": 3.5,
+      "frases": [
+        {
+          "id": "06",
+          "texto": "por eso existe"
+        }
+      ]
+    },
+    {
+      "tipo": "producto",
+      "capturas": [
+        {
+          "archivo": "capturas/01.png",
+          "segundos": 3.5,
+          "frase": {
+            "id": "07",
+            "texto": "qué se ve en la primera pantalla."
+          }
+        },
+        {
+          "archivo": "capturas/02.png",
+          "segundos": 3.5,
+          "frase": {
+            "id": "08",
+            "texto": "lo que hace al tocar aquí."
+          },
+          "foco": [
+            0.1,
+            0.1,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "archivo": "capturas/03.png",
+          "segundos": 3.5,
+          "frase": {
+            "id": "09",
+            "texto": "y el resultado."
+          }
+        }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "segundos": 5,
+      "frases": [
+        {
+          "id": "10",
+          "texto": "qué tiene que hacer ahora."
+        }
+      ]
+    }
+  ]
+}

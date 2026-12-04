@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Generado por trailer.py a partir de trailer.json. No lo edites a mano: se sobrescribe. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <script src="{{GSAP}}"></script>
+    <style>
+{{CSS}}
+    </style>
+  </head>
+  <body class="{{FORMATO}}">
+    <div id="root" class="{{FORMATO}}" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="{{W}}" data-height="{{H}}">
+      {{AUDIO}}
+      <div id="escenario">
+{{ESCENAS}}
+      </div>
+    </div>
+    <script>
+      window.TRAILER = {{DATOS}};
+    </script>
+    <script>
+{{JS}}
+    </script>
+  </body>
+</html>

@@ -1,0 +1,469 @@
+/* Estilo «oscuridad a luz». Lo malo a oscuras y en rojo, una mano tapa la cámara y, al quitarla,
+   la app de verdad sobre un fondo luminoso. Al final el rojo vuelve a pelear y la imagen se apaga
+   como una tele vieja. Los colores salen de trailer.json (escenas.js los pone en :root). */
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0100-024F;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fuentes/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow: hidden;
+  background: #000;
+}
+body.horizontal,
+#root.horizontal {
+  width: 1920px;
+  height: 1080px;
+}
+body.vertical,
+#root.vertical {
+  width: 1080px;
+  height: 1920px;
+}
+#root {
+  position: relative;
+  overflow: hidden;
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  background: #000;
+}
+#escenario,
+.capa,
+.escena {
+  position: absolute;
+  inset: 0;
+}
+.escena {
+  pointer-events: none;
+}
+#mundo {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+#tv {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  overflow: hidden;
+}
+.mono {
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+
+/* ---------- la luz: un solo fondo para toda la parte buena, sin saltos entre escenas */
+#luz .fondo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 80% at 30% 10%, #ffffff 0%, var(--luz) 55%, var(--luz-2) 100%);
+}
+#luz .fondo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* un velo azul muy suave arriba a la izquierda, donde van las frases: que no se las coma una nube */
+#luz .velo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 62% 58% at 14% 22%, rgba(6, 52, 140, 0.42) 0%, rgba(6, 52, 140, 0.16) 55%, transparent 100%);
+}
+.grano {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+}
+.cabecera {
+  position: absolute;
+  top: 54px;
+  left: 110px;
+  right: 110px;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cabecera i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 14px;
+  background: currentColor;
+  vertical-align: 1px;
+}
+#luz .cabecera {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 2px rgba(6, 40, 100, 0.55), 0 0 18px rgba(6, 40, 100, 0.45);
+}
+
+/* las frases de la luz: blancas, grandes, con una sombra suave para leerse sobre el cielo */
+.texto-luz {
+  position: absolute;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-shadow: 0 2px 30px rgba(10, 50, 120, 0.35);
+}
+.texto-luz .ln {
+  display: block;
+}
+.texto-luz .w {
+  display: inline-block;
+}
+.texto-luz .a,
+.texto-oscuro .a {
+  color: var(--rojo-claro);
+}
+.texto-luz .a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+}
+
+/* la ventana de cada captura: cristal claro, como si la app flotara en la luz */
+.ventana {
+  position: absolute;
+  border-radius: 22px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.26);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 40px 120px rgba(8, 40, 110, 0.35),
+    0 8px 30px rgba(8, 40, 110, 0.18);
+  transform-origin: 50% 60%;
+}
+.ventana .vista {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #fff;
+}
+.ventana .vista img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.ventana .vista img.estado {
+  opacity: 0;
+}
+.brillo {
+  position: absolute;
+  border-radius: 14px;
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 6px rgba(255, 255, 255, 0.35),
+    0 0 40px rgba(255, 255, 255, 0.9);
+  opacity: 0;
+}
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  margin-left: -12px;
+  margin-top: -8px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+}
+.onda {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  margin-left: -45px;
+  margin-top: -45px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  opacity: 0;
+}
+
+/* ---------- lo oscuro: negro, un halo rojo y el logo de la app en rojo, latiendo */
+#oscuro {
+  background: radial-gradient(ellipse 70% 70% at 64% 52%, #2a0405 0%, var(--oscuro) 70%);
+  color: var(--texto);
+}
+.gemelo {
+  position: absolute;
+  background: var(--rojo);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.gemelo.sin-logo {
+  border-radius: 50%;
+}
+#latido {
+  position: absolute;
+  transform-origin: 50% 50%;
+}
+#latido .halo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: var(--rojo);
+  filter: blur(110px);
+  opacity: 0.34;
+}
+#latido .gemelo {
+  inset: 0;
+  filter: blur(10px);
+  opacity: 0.72;
+}
+#oscuro .cabecera {
+  color: rgba(255, 255, 255, 0.6);
+}
+#oscuro .cabecera i {
+  color: var(--rojo);
+}
+.texto-oscuro {
+  position: absolute;
+  left: 110px;
+  color: var(--texto);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+  text-shadow:
+    -3px 0 rgba(255, 30, 30, 0.55),
+    3px 0 rgba(90, 200, 255, 0.14);
+  white-space: nowrap;
+}
+.texto-oscuro .a {
+  color: var(--rojo-claro);
+}
+.texto-oscuro .ln {
+  display: block;
+}
+.caret {
+  display: inline-block;
+  width: 0.065em;
+  height: 0.86em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: var(--rojo);
+}
+.tajo {
+  position: absolute;
+  left: 110px;
+  color: var(--rojo-claro);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+/* el destello: la luz y la promesa se cuelan unos fotogramas en lo oscuro */
+#destello {
+  opacity: 0;
+  overflow: hidden;
+}
+#destello .fondo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 80% at 30% 10%, #ffffff 0%, var(--luz) 55%, var(--luz-2) 100%);
+}
+#destello .fondo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* los fallos de señal: barrido, grano, viñeta, el pulso rojo y barras que saltan */
+#fx {
+  pointer-events: none;
+}
+.barrido {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.42) 0 1px, transparent 1px 3px);
+  opacity: 0.6;
+}
+.vineta {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+}
+.pulso {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 62% 52%, rgba(255, 24, 24, 0.24), transparent 72%);
+  opacity: 0;
+}
+.barra {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 46, 46, 0.8);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* la mano que tapa la cámara: una sombra enorme y desenfocada con el borde cálido */
+#palma {
+  position: absolute;
+  left: -540px;
+  top: -660px;
+  width: 3000px;
+  height: 2400px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side at 50% 50%,
+    #000 0 70%,
+    #150504 78%,
+    rgba(110, 34, 18, 0.6) 87%,
+    rgba(190, 90, 50, 0.2) 94%,
+    transparent 100%
+  );
+  filter: blur(36px);
+}
+#negro {
+  background: #000;
+  opacity: 0;
+}
+#blanco {
+  background: #fff;
+  opacity: 0;
+}
+
+/* ---------- el cierre: el nombre de la app, una frase y el enlace, sobre la luz */
+#cierre .bloque {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  color: #fff;
+}
+.sello {
+  display: flex;
+  align-items: center;
+  gap: 0.22em;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.sello .marca {
+  position: relative;
+  width: 0.92em;
+  height: 0.92em;
+}
+.sello .marca .gemelo {
+  inset: 0;
+}
+.sello .marca .gemelo.luz {
+  background: #fff;
+}
+.cierre-frase {
+  font-size: 64px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.enlace {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 52px;
+  letter-spacing: -0.01em;
+  padding: 18px 34px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tinta);
+  box-shadow: 0 20px 60px rgba(8, 40, 110, 0.3);
+}
+/* el modo rojo del cierre: lo mismo, a oscuras */
+#cierre.rojo .fondo-rojo {
+  opacity: 1;
+}
+.fondo-rojo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 45%, #2a0405 0%, var(--oscuro) 72%);
+  opacity: 0;
+}
+#cierre.rojo .bloque {
+  color: var(--texto);
+}
+#cierre.rojo .sello .marca .gemelo.luz {
+  background: var(--rojo);
+  filter: drop-shadow(0 0 26px rgba(255, 30, 30, 0.8));
+}
+#cierre.rojo .sello span,
+#cierre.rojo .cierre-frase {
+  text-shadow:
+    -3px 0 rgba(255, 30, 30, 0.65),
+    3px 0 rgba(90, 200, 255, 0.16);
+}
+#cierre.rojo .cierre-frase {
+  color: var(--texto);
+}
+/* el enlace no se pierde en el rojo: la pastilla sigue clara */
+#cierre.rojo .enlace {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--tinta);
+  box-shadow: 0 0 40px rgba(255, 40, 40, 0.55);
+}
+
+/* la tele vieja que se apaga: una línea blanca y un punto rojo */
+#tv-linea {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  margin-top: -3px;
+  top: 50%;
+  background: #fff;
+  box-shadow: 0 0 24px 6px rgba(255, 255, 255, 0.8);
+  opacity: 0;
+}
+#tv-punto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: 0 0 30px 10px rgba(255, 30, 30, 0.7);
+  opacity: 0;
+}
+#tv-blanco {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}

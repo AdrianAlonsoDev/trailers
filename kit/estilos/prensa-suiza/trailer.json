@@ -1,0 +1,78 @@
+{
+  "estilo": "prensa-suiza",
+  "app": {
+    "nombre": "Quilla",
+    "subtitulo": "CRM de seguros · código abierto",
+    "enlace": "github.com/AdrianAlonsoDev/quilla",
+    "autor": "@adrian_dev"
+  },
+  "formato": "horizontal",
+  "colores": {
+    "fondo": "#0b0b0d",
+    "texto": "#f4f1ea",
+    "acento": "#1456f5",
+    "sobre_acento": "#f8f9fc",
+    "claro": "#f4f1ea",
+    "tinta": "#0b0b0d",
+    "alerta": "#e5341d",
+    "sobre_alerta": "#fffaf5"
+  },
+  "sonido": {
+    "musica_desde": 26.25,
+    "volumen_musica": 0.42,
+    "filtrar_hasta_el_giro": true,
+    "efectos": {
+      "golpe": { "pico": 0.58, "volumen": 0.92 },
+      "aparece": { "pico": 0.08, "volumen": 0.52 },
+      "clic": { "pico": 0.03, "volumen": 0.75 }
+    }
+  },
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "segundos": 3.75,
+      "frases": [
+        { "texto": "Me han *robado* un proyecto.", "en": 0 },
+        { "texto": "Y hoy os lo *regalo* entero.", "en": 0.94, "promesa": true }
+      ]
+    },
+    {
+      "tipo": "giro",
+      "segundos": 0.94,
+      "frases": []
+    },
+    {
+      "tipo": "producto",
+      "capturas": [
+        {
+          "archivo": "capturas/01-cotizar.png",
+          "segundos": 2.45,
+          "marco": "navegador",
+          "foco": [0.657, 0.364, 0.316, 0.236],
+          "frase": { "texto": "Tu cliente *contrata* solo.", "en": 0 }
+        },
+        {
+          "archivo": "capturas/02-panel.png",
+          "segundos": 2.45,
+          "marco": "navegador",
+          "foco": [0.221, 0.144, 0.751, 0.215],
+          "frase": { "texto": "Cobrado, pendientes y *chat*.", "en": 0 }
+        },
+        {
+          "archivo": "capturas/03-editor.png",
+          "segundos": 2.36,
+          "marco": "navegador",
+          "foco": [0.654, 0.212, 0.320, 0.296],
+          "frase": { "texto": "Adáptalo desde el *editor*.", "en": 0 }
+        }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "segundos": 3.05,
+      "frases": [
+        { "texto": "Código abierto.", "en": 0.22 }
+      ]
+    }
+  ]
+}

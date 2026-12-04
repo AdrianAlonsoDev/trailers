@@ -1,0 +1,55 @@
+{
+  "app": {
+    "nombre": "competición express de tráilers",
+    "enlace": "adrianalonsodev.github.io/trailers",
+    "autor": "@adrian_dev"
+  },
+  "formato": "horizontal",
+  "colores": {
+    "fondo": "#0f0f0f",
+    "texto": "#f8f6f1",
+    "acento": "#d8261c",
+    "sobre_acento": "#ffffff",
+    "claro": "#f8f6f1",
+    "tinta": "#0f0f0f"
+  },
+  "sonido": {
+    "musica": "sonido/musica.mp3",
+    "volumen_musica": 0.4,
+    "filtrar_hasta_el_giro": true
+  },
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "segundos": 4.8,
+      "frases": [
+        { "texto": "os regalo mi *portátil*." },
+        { "texto": "al que haga el mejor tráiler de su app.", "promesa": true }
+      ]
+    },
+    {
+      "tipo": "problema",
+      "segundos": 5.6,
+      "frases": ["no es un sorteo.", "no hay que seguirme.", "no hay que dar rt."]
+    },
+    {
+      "tipo": "giro",
+      "segundos": 3.6,
+      "frases": ["ya puedes participar en la"]
+    },
+    {
+      "tipo": "producto",
+      "capturas": [
+        { "archivo": "capturas/01-plan.png", "segundos": 3.4, "frase": "el plan, día a día." },
+        { "archivo": "capturas/02-bases.png", "segundos": 3.6, "frase": "las bases: qué, dónde y cuándo." },
+        { "archivo": "capturas/03-premio.png", "segundos": 3.4, "frase": "el premio: un hp laptop 15.", "foco": [0.52, 0.27, 0.36, 0.38] },
+        { "archivo": "capturas/04-recursos.png", "segundos": 3.6, "frase": "y un kit para hacer el tuyo.", "foco": [0.12, 0.2, 0.39, 0.34] }
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "segundos": 5,
+      "frases": ["responde al tweet del anuncio con tu tráiler."]
+    }
+  ]
+}

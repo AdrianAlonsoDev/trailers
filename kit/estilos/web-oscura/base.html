@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Estilo web-oscura. Generado por trailer.py a partir de trailer.json: no lo edites a mano. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <script src="{{GSAP}}"></script>
+    <style>
+{{CSS}}
+    </style>
+  </head>
+  <body class="{{FORMATO}}">
+    <div id="root" class="{{FORMATO}}" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="{{W}}" data-height="{{H}}" data-fps="60">
+      {{AUDIO}}
+      <!-- el fondo vive fuera de las escenas: no salta nunca de una a otra -->
+      <div id="fondo" aria-hidden="true"><i class="luz uno"></i><i class="luz dos"></i><i class="luz tres"></i><i class="grano"></i></div>
+      <div id="escenario">
+{{ESCENAS}}
+      </div>
+    </div>
+    <script>
+      window.TRAILER = {{DATOS}};
+    </script>
+    <script>
+{{JS}}
+    </script>
+  </body>
+</html>

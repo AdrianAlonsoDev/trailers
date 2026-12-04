@@ -1,0 +1,27 @@
+[
+  {
+    "id": "cortes",
+    "nombre": "cortes al compás",
+    "linea": "cambia de plano con los golpes de la canción."
+  },
+  {
+    "id": "zoom",
+    "nombre": "zoom continuo",
+    "linea": "acércate a lo que importa sin cortar el movimiento."
+  },
+  {
+    "id": "glitch",
+    "nombre": "glitch",
+    "linea": "un salto breve de imagen al cambiar de escena."
+  },
+  {
+    "id": "barridos",
+    "nombre": "barridos",
+    "linea": "un plano empuja al siguiente hacia un lado."
+  },
+  {
+    "id": "mascaras",
+    "nombre": "máscaras",
+    "linea": "una forma se abre y deja ver el siguiente plano."
+  }
+]

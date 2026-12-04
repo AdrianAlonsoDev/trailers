@@ -1,0 +1,1057 @@
+/* Estilo "neon" — Editorial Suizo / Prensa Cinética.
+   Superficies limpias (obsidiana + papel museo), retícula milimétrica,
+   tipografía masiva con marcas de registro y visor óptico para capturas reales. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0100-024F;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fuentes/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+:root {
+  --fondo: #0b0b0d;
+  --texto: #f4f1ea;
+  --acento: #1456f5;
+  --sobre_acento: #f8f9fc;
+  --claro: #f4f1ea;
+  --tinta: #0b0b0d;
+  --alerta: #e5341d;
+  --sobre_alerta: #fffaf5;
+
+  /* variables dinámicas del marco persistente */
+  --me-ink: #f4f1ea;
+  --me-line: rgba(244, 241, 234, 0.14);
+  --me-cruz: rgba(244, 241, 234, 0.45);
+  --me-dot: var(--acento);
+  --me-inf-ink: #f4f1ea;
+  --me-inf-line: rgba(244, 241, 234, 0.14);
+  --me-inf-cruz: rgba(244, 241, 234, 0.45);
+  --me-bar-bg: rgba(244, 241, 234, 0.14);
+  --me-bar-fill: var(--acento);
+
+  --margen-x: 56px;
+  --sup-h: 64px;
+  --inf-h: 52px;
+}
+
+.vertical {
+  --margen-x: 44px;
+  --sup-h: 72px;
+  --inf-h: 60px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: hidden;
+  background: var(--fondo);
+}
+
+body.horizontal,
+#root.horizontal {
+  width: 1920px;
+  height: 1080px;
+}
+
+body.vertical,
+#root.vertical {
+  width: 1080px;
+  height: 1920px;
+}
+
+#root {
+  position: relative;
+  overflow: hidden;
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-variant-numeric: tabular-nums;
+}
+
+#escenario {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fondo);
+}
+
+/* ---------- grano fotográfico determinista (sin ruido en JS) */
+#grano {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ---------- cortina arquitectónica para cortes sin saltos */
+#cortina {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  background: var(--acento);
+  opacity: 0;
+}
+
+/* ---------- marco editorial persistente */
+#marco-editorial {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  color: var(--me-ink);
+}
+
+.me-linea {
+  position: absolute;
+  background: var(--me-line);
+}
+.me-top {
+  left: 0;
+  right: 0;
+  top: var(--sup-h);
+  height: 1px;
+}
+.me-bot {
+  left: 0;
+  right: 0;
+  bottom: var(--inf-h);
+  height: 1px;
+  background: var(--me-inf-line);
+}
+.me-izq {
+  top: 0;
+  bottom: 0;
+  left: var(--margen-x);
+  width: 1px;
+}
+.me-der {
+  top: 0;
+  bottom: 0;
+  right: var(--margen-x);
+  width: 1px;
+}
+
+/* marcas de registro en cruz (+) en las 4 intersecciones */
+.me-cruz {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+}
+.me-cruz::before,
+.me-cruz::after {
+  content: "";
+  position: absolute;
+  background: var(--me-cruz);
+}
+.me-bl::before,
+.me-bl::after,
+.me-br::before,
+.me-br::after {
+  background: var(--me-inf-cruz);
+}
+.me-cruz::before {
+  left: 6px;
+  top: 0;
+  width: 1px;
+  height: 13px;
+}
+.me-cruz::after {
+  top: 6px;
+  left: 0;
+  height: 1px;
+  width: 13px;
+}
+.me-tl { left: calc(var(--margen-x) - 6px); top: calc(var(--sup-h) - 6px); }
+.me-tr { right: calc(var(--margen-x) - 6px); top: calc(var(--sup-h) - 6px); }
+.me-bl { left: calc(var(--margen-x) - 6px); bottom: calc(var(--inf-h) - 6px); }
+.me-br { right: calc(var(--margen-x) - 6px); bottom: calc(var(--inf-h) - 6px); }
+
+.me-barra-sup {
+  position: absolute;
+  top: 0;
+  left: calc(var(--margen-x) + 22px);
+  right: calc(var(--margen-x) + 22px);
+  height: var(--sup-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.vertical .me-barra-sup {
+  font-size: 20px;
+}
+
+.me-marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.me-cuadro {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--me-dot);
+  flex: none;
+}
+.me-app {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.me-sep {
+  opacity: 0.32;
+}
+.me-sub {
+  opacity: 0.72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.me-meta-der {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: none;
+}
+.me-cap {
+  position: relative;
+  display: inline-block;
+  width: 92px;
+  height: 22px;
+  text-align: right;
+  opacity: 0.85;
+  font-weight: 600;
+}
+.me-cap-item {
+  position: absolute;
+  right: 0;
+  top: 0;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.me-autor {
+  opacity: 0.55;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.me-barra-inf {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--margen-x) + 22px);
+  right: calc(var(--margen-x) + 22px);
+  height: var(--inf-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  color: var(--me-inf-ink);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+}
+.vertical .me-barra-inf {
+  font-size: 18px;
+}
+
+.me-progreso {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: var(--me-bar-bg);
+  overflow: hidden;
+}
+.me-progreso-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--me-bar-fill);
+  transform-origin: 0% 50%;
+}
+.me-enlace {
+  opacity: 0.55;
+  white-space: nowrap;
+}
+
+/* ---------- retícula sutil interior */
+.reticula {
+  position: absolute;
+  inset: var(--sup-h) var(--margen-x) var(--inf-h);
+  pointer-events: none;
+}
+.reticula i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.055;
+}
+.reticula .r1 { left: 25%; }
+.reticula .r2 { left: 50%; }
+.reticula .r3 { left: 75%; }
+
+/* ---------- tipografía editorial y palabra con marca de registro */
+.frase {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.96;
+}
+.frase .w {
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+/* marca de registro editorial para palabras *acento* */
+.marca {
+  position: relative;
+  display: inline-block;
+  padding: 0.02em 0.16em 0.08em;
+  margin: 0 0.02em;
+  background: var(--acento);
+  color: var(--sobre_acento);
+  border-radius: 2px;
+  line-height: 0.96;
+}
+.marca.es-alerta {
+  background: var(--alerta);
+  color: var(--sobre_alerta);
+}
+/* 4 esquinas de registro (■) en la palabra destacada */
+.marca .esq {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  pointer-events: none;
+}
+.marca .e1 { top: -4px; left: -4px; }
+.marca .e2 { top: -4px; right: -4px; }
+.marca .e3 { bottom: -4px; left: -4px; }
+.marca .e4 { bottom: -4px; right: -4px; }
+
+/* variante de marca en papel claro: esquinas en tinta */
+.sobre-papel .marca .esq {
+  background: var(--tinta);
+}
+
+/* ==========================================================================
+   1. GANCHO — PÓSTER SUIZO DE DOBLE POLARIDAD (FRAME 0 YA TERMINADO)
+   ========================================================================== */
+.gancho {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.gancho-sup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  background: var(--fondo);
+  display: flex;
+  align-items: center;
+  padding: var(--sup-h) calc(var(--margen-x) + 64px) var(--inf-h);
+  overflow: hidden;
+  z-index: 2;
+}
+.vertical .gancho-sup {
+  padding: calc(var(--sup-h) + 40px) calc(var(--margen-x) + 28px) var(--inf-h);
+}
+
+.gancho-sup-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  transform-origin: 0% 50%;
+}
+
+.gancho-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 18px;
+  border: 1px solid rgba(244, 241, 234, 0.24);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+.gancho-kicker i {
+  width: 9px;
+  height: 9px;
+  background: var(--alerta);
+  display: inline-block;
+}
+.gancho-kicker.sin-alerta i {
+  background: var(--acento);
+}
+
+.gancho-sup .frase {
+  max-width: 1620px;
+}
+
+/* hoja inferior de papel museo que entra con la promesa */
+.gancho-inf {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 57%;
+  background: var(--claro);
+  color: var(--tinta);
+  border-top: 2px solid var(--tinta);
+  z-index: 4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 28px calc(var(--margen-x) + 56px) calc(var(--inf-h) + 18px);
+}
+.vertical .gancho-inf {
+  height: 62%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 36px;
+  padding: 40px calc(var(--margen-x) + 28px) calc(var(--inf-h) + 24px);
+}
+
+.gancho-inf-grid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+.vertical .gancho-inf-grid {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 36px;
+}
+
+.gancho-promesa-col {
+  flex: 1 1 56%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.gancho-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+.gancho-eyebrow i {
+  width: 24px;
+  height: 2px;
+  background: var(--acento);
+  display: inline-block;
+}
+
+.gancho-promesa-mascara {
+  overflow: hidden;
+  padding: 10px 8px 14px 4px;
+  margin: -10px -8px -14px -4px;
+}
+
+/* ventana anticipo real de la app dentro del gancho */
+.gancho-visor-col {
+  flex: 0 0 676px;
+  height: 432px;
+  position: relative;
+}
+.vertical .gancho-visor-col {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 540px;
+}
+
+.gancho-visor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--tinta);
+  box-shadow:
+    0 28px 64px -22px rgba(11, 11, 13, 0.28),
+    0 6px 16px -6px rgba(11, 11, 13, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gancho-visor-barra {
+  height: 28px;
+  flex: none;
+  background: var(--tinta);
+  color: var(--claro);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gancho-visor-barra .gv-izq {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gancho-visor-barra .gv-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--acento);
+  display: inline-block;
+}
+.gancho-visor-imgwrap {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #fff;
+}
+.gancho-visor-imgwrap img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  transform-origin: 0 0;
+}
+
+/* esquinas exteriores del visor */
+.visor-esquina {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--tinta);
+  border-style: solid;
+  pointer-events: none;
+}
+.ve-tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
+.ve-tr { top: -8px; right: -8px; border-width: 2px 2px 0 0; }
+.ve-bl { bottom: -8px; left: -8px; border-width: 0 0 2px 2px; }
+.ve-br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+
+/* ==========================================================================
+   2. PROBLEMA — FILAS EDITORIALES NUMERADAS (SIN TARJETAS TORCIDAS)
+   ========================================================================== */
+.problema {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.problema-lista {
+  position: absolute;
+  inset: calc(var(--sup-h) + 56px) calc(var(--margen-x) + 64px) calc(var(--inf-h) + 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.vertical .problema-lista {
+  inset: calc(var(--sup-h) + 80px) calc(var(--margen-x) + 28px) calc(var(--inf-h) + 80px);
+}
+
+.problema-fila {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 44px;
+  padding: 34px 0 34px 28px;
+  border-top: 1px solid rgba(244, 241, 234, 0.14);
+}
+.problema-fila:last-child {
+  border-bottom: 1px solid rgba(244, 241, 234, 0.14);
+}
+.problema-fila::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24px;
+  bottom: 24px;
+  width: 4px;
+  background: var(--acento);
+}
+.problema-num {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--acento);
+  letter-spacing: 0.08em;
+  flex: none;
+}
+.problema-txt {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+}
+
+/* ==========================================================================
+   3. GIRO — CAÍDA EN COLOR ACENTO CON PALABRA MONUMENTAL
+   ========================================================================== */
+.giro {
+  background: var(--acento);
+  color: var(--sobre_acento);
+}
+
+.giro-reticula {
+  color: var(--sobre_acento);
+}
+.giro-reticula i {
+  opacity: 0.13;
+}
+
+.giro-centro {
+  position: absolute;
+  inset: var(--sup-h) calc(var(--margen-x) + 48px) var(--inf-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.giro-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sobre_acento);
+  opacity: 0.88;
+}
+.giro-eyebrow i {
+  width: 56px;
+  height: 1px;
+  background: var(--sobre_acento);
+  opacity: 0.45;
+  display: inline-block;
+}
+
+.giro-frases {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.giro .frase {
+  color: var(--sobre_acento);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  opacity: 0.92;
+}
+
+.mascara-nombre {
+  overflow: hidden;
+  padding: 0.05em 0.06em 0.1em;
+}
+.nombre-monumental {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  color: var(--sobre_acento);
+}
+.nombre-monumental img {
+  height: 0.84em;
+  width: auto;
+  margin-right: 0.16em;
+}
+.nombre-cuadro {
+  display: inline-block;
+  width: 0.15em;
+  height: 0.15em;
+  background: currentColor;
+  align-self: flex-end;
+  margin-bottom: 0.08em;
+  margin-left: 0.03em;
+}
+.cierre .nombre-cuadro {
+  background: var(--acento);
+}
+
+/* ==========================================================================
+   4. PRODUCTO — EXPOSICIÓN SUIZA EN PAPEL MUSEO + VISOR ÓPTICO + RETÍCULA FOCO
+   ========================================================================== */
+.producto {
+  background: var(--claro);
+  color: var(--tinta);
+}
+
+.prod-rail-linea {
+  position: absolute;
+  top: var(--sup-h);
+  bottom: var(--inf-h);
+  left: calc(var(--margen-x) + 528px);
+  width: 1px;
+  background: rgba(11, 11, 13, 0.12);
+  pointer-events: none;
+}
+.vertical .prod-rail-linea {
+  display: none;
+}
+
+/* columna izquierda: número grande, titular editorial, indicador de paso */
+.prod-leyenda {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.horizontal .prod-leyenda {
+  left: calc(var(--margen-x) + 28px);
+  width: 472px;
+  top: var(--sup-h);
+  bottom: var(--inf-h);
+}
+.vertical .prod-leyenda {
+  left: calc(var(--margen-x) + 22px);
+  right: calc(var(--margen-x) + 22px);
+  top: calc(var(--sup-h) + 34px);
+  height: 410px;
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+.prod-indice {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+.prod-indice-actual {
+  font-family: "Geist", system-ui, sans-serif;
+  font-size: 96px;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  line-height: 0.86;
+  color: var(--acento);
+}
+.vertical .prod-indice-actual {
+  font-size: 76px;
+}
+.prod-indice-total {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(11, 11, 13, 0.42);
+}
+
+.prod-divisor {
+  width: 100%;
+  height: 1px;
+  background: rgba(11, 11, 13, 0.14);
+}
+
+.prod-leyenda .frase {
+  font-weight: 700;
+  letter-spacing: -0.048em;
+  line-height: 1.02;
+  color: var(--tinta);
+}
+
+.prod-pasos {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.prod-paso {
+  flex: 1;
+  height: 4px;
+  background: rgba(11, 11, 13, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.prod-paso-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--acento);
+  transform-origin: 0% 50%;
+}
+.prod-paso.hecho .prod-paso-fill {
+  background: rgba(11, 11, 13, 0.42);
+}
+.prod-paso.pendiente .prod-paso-fill {
+  opacity: 0;
+}
+
+/* escenario de la captura real (sin barra de Safari) */
+.visor-wrap {
+  position: absolute;
+}
+.visor-caja {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border: 1.5px solid var(--tinta);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow:
+    0 42px 96px -34px rgba(11, 11, 13, 0.34),
+    0 10px 26px -10px rgba(11, 11, 13, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+.visor-caja.movil {
+  border-radius: 44px;
+  border: 12px solid #0d0d10;
+  box-shadow:
+    0 42px 96px -28px rgba(11, 11, 13, 0.42),
+    0 0 0 1.5px rgba(255, 255, 255, 0.12) inset;
+}
+
+.visor-barra {
+  height: 32px;
+  flex: none;
+  background: var(--tinta);
+  color: var(--claro);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.visor-barra-izq {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.visor-barra-izq i {
+  width: 8px;
+  height: 8px;
+  background: var(--acento);
+  display: inline-block;
+}
+.visor-barra-der {
+  opacity: 0.65;
+}
+
+.visor-vista {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: #ffffff;
+}
+.visor-escena-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+.visor-escena-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* retícula de foco óptico que sigue al píxel exacto el área destacada */
+.foco-reticula {
+  position: absolute;
+  border: 3px solid var(--acento);
+  background: color-mix(in srgb, var(--acento) 8%, transparent);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 12px 32px -8px color-mix(in srgb, var(--acento) 38%, transparent);
+  pointer-events: none;
+  border-radius: 2px;
+}
+.foco-reticula .fe {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--acento);
+  border: 1.5px solid #ffffff;
+}
+.foco-reticula .fe1 { top: -5px; left: -5px; }
+.foco-reticula .fe2 { top: -5px; right: -5px; }
+.foco-reticula .fe3 { bottom: -5px; left: -5px; }
+.foco-reticula .fe4 { bottom: -5px; right: -5px; }
+
+.falta {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, #f4f1ea 0 18px, #eae6dc 18px 36px);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 24px;
+  color: #6c6a64;
+}
+
+/* ==========================================================================
+   5. CIERRE — FIRMA ARCHITECTURAL + BOTÓN RECTO + CLIC MECÁNICO
+   ========================================================================== */
+.cierre {
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.cierre-centro {
+  position: absolute;
+  inset: var(--sup-h) calc(var(--margen-x) + 64px) var(--inf-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 28px;
+}
+
+.cierre .nombre-monumental {
+  color: var(--texto);
+}
+
+.cierre-regla {
+  width: 440px;
+  height: 1px;
+  background: rgba(244, 241, 234, 0.22);
+  transform-origin: 50% 50%;
+}
+
+.cierre .frase {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgba(244, 241, 234, 0.84);
+}
+
+.cierre-cta-wrap {
+  position: relative;
+  margin-top: 10px;
+  display: inline-block;
+}
+
+.cierre-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--acento);
+  color: var(--sobre_acento);
+  border-radius: 4px;
+  border: 1.5px solid color-mix(in srgb, var(--sobre_acento) 22%, transparent);
+  box-shadow: 0 24px 64px -18px color-mix(in srgb, var(--acento) 55%, transparent);
+  overflow: visible;
+}
+.cierre-cta-url {
+  padding: 22px 34px;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.vertical .cierre-cta-url {
+  padding: 20px 26px;
+  font-size: 28px;
+}
+.cierre-cta-flecha {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 26px;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 34px;
+  font-weight: 500;
+}
+
+.cierre-onda {
+  position: absolute;
+  inset: -4px;
+  border: 2.5px solid var(--acento);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.cierre-cursor {
+  position: absolute;
+  right: 26px;
+  bottom: -18px;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+  z-index: 10;
+}
+
+.cierre-autor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--inf-h) + 34px);
+  text-align: center;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: rgba(244, 241, 234, 0.48);
+}
+
+/* ==========================================================================
+   6. TEXTO LIBRE
+   ========================================================================== */
+.texto-bloque {
+  position: absolute;
+  inset: var(--sup-h) calc(var(--margen-x) + 84px) var(--inf-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}

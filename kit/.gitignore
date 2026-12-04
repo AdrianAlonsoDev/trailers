@@ -1,0 +1,24 @@
+# Lo que no va al repositorio: lo que se genera, lo de terceros y tu voz.
+node_modules/
+.venv/
+.trailer/
+.hyperframes/
+renders/
+__pycache__/
+.DS_Store
+# vídeos: solo se suben las muestras de los estilos de la página del kit
+*.mp4
+*.mov
+*.webm
+!estilos/*/muestra.mp4
+# música, efectos y clips de Mixkit: su licencia no deja redistribuirlos (mira el README)
+sonido/
+medios/
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg
+*.flac
+# voz grabada, tomas del autoprompter y lo temporal de la voz sintética (voz/.tmp/)
+voz/

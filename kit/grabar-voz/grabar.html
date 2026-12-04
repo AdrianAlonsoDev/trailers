@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Grabar la voz del tráiler</title>
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("/fuentes/geist-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #0e0e10;
+        color: #f4f3ef;
+        font-family: "Geist", system-ui, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        text-align: center;
+      }
+      .puntos {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .puntos i {
+        width: 26px;
+        height: 6px;
+        background: #2a2a2e;
+        cursor: pointer;
+      }
+      .puntos i.ok {
+        background: #4ade80;
+      }
+      .puntos i.on {
+        outline: 2px solid #fff;
+      }
+      #n {
+        color: #8a8a90;
+        font-size: 18px;
+        margin-bottom: 28px;
+      }
+      #frase {
+        font-size: 56px;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        max-width: 1100px;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #msg {
+        font-size: 22px;
+        min-height: 64px;
+        margin: 26px 0;
+        color: #8a8a90;
+        max-width: 900px;
+      }
+      #msg.ok {
+        color: #4ade80;
+      }
+      #msg.mal {
+        color: #ffb020;
+      }
+      #msg.rec {
+        color: #ff4b3a;
+      }
+      .botones {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+        font-size: 24px;
+        font-weight: 600;
+        padding: 22px 36px;
+        border: 0;
+        cursor: pointer;
+        color: #fff;
+        background: #2a2a2e;
+      }
+      #rec {
+        background: #ff4b3a;
+        min-width: 340px;
+      }
+      #rec.on {
+        background: #fff;
+        color: #000;
+      }
+      #vale {
+        background: #4ade80;
+        color: #08110b;
+      }
+      button[hidden] {
+        display: none;
+      }
+      .micro {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        font-size: 13px;
+        color: #8a8a90;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      select {
+        background: #141416;
+        color: #f4f3ef;
+        border: 1px solid #2a2a2e;
+        padding: 6px;
+        font: inherit;
+      }
+      .nivel {
+        width: 90px;
+        height: 8px;
+        background: #2a2a2e;
+      }
+      .nivel i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: #4ade80;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="micro">Micro <select id="mic"></select><div class="nivel"><i id="nivel"></i></div></div>
+    <div class="puntos" id="puntos"></div>
+    <div id="n"></div>
+    <div id="frase"></div>
+    <div id="msg"></div>
+    <div class="botones">
+      <button id="rec">● Grabar (espacio)</button>
+      <button id="oir" hidden>▶ Oírla otra vez</button>
+      <button id="vale" hidden>✓ Me la quedo, siguiente (Enter)</button>
+    </div>
+    <audio id="a"></audio>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      let CARPETA = "", L = [], cur = 0, elegidas = {}, stream, rec, trozos = [], ultima = null;
+      const msg = (t, c = "") => {
+        $("msg").textContent = t;
+        $("msg").className = c;
+      };
+      const seg = (x) => x.toFixed(1).replace(".", ",");
+      async function micro() {
+        if (stream) stream.getTracks().forEach((t) => t.stop());
+        const id = $("mic").value;
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { deviceId: id ? { exact: id } : undefined, echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        });
+        const ds = (await navigator.mediaDevices.enumerateDevices()).filter((x) => x.kind === "audioinput");
+        const sigue = id || stream.getAudioTracks()[0].getSettings().deviceId;
+        $("mic").innerHTML = ds.map((x) => `<option value="${x.deviceId}">${x.label || "micro"}</option>`).join("");
+        $("mic").value = sigue;
+        const ctx = new AudioContext(), an = ctx.createAnalyser();
+        ctx.createMediaStreamSource(stream).connect(an);
+        const buf = new Float32Array(1024);
+        (function m() {
+          an.getFloatTimeDomainData(buf);
+          let p = 0;
+          for (const x of buf) p = Math.max(p, Math.abs(x));
+          $("nivel").style.width = Math.min(100, p * 140) + "%";
+          requestAnimationFrame(m);
+        })();
+      }
+      function mostrar() {
+        const l = L[cur];
+        ultima = null;
+        $("frase").textContent = l.texto.replaceAll("*", "");
+        $("n").textContent = `Frase ${cur + 1} de ${L.length} · ${l.tipo} · tiene que durar menos de ${seg(l.max)} s`;
+        $("puntos").innerHTML = L.map((x, i) => `<i class="${elegidas[x.id] ? "ok" : ""} ${i === cur ? "on" : ""}" data-i="${i}" title="${x.id}"></i>`).join("");
+        document.querySelectorAll(".puntos i").forEach((e) => (e.onclick = () => ((cur = +e.dataset.i), mostrar())));
+        $("oir").hidden = $("vale").hidden = true;
+        msg(elegidas[l.id] ? "Ya tienes una guardada. Puedes grabarla otra vez si quieres." : "Pulsa Grabar, di la frase a tu ritmo y pulsa Parar.");
+      }
+      // cuánto dura lo que se oye, sin los silencios del principio y del final
+      async function dicho(blob) {
+        const b = await new AudioContext().decodeAudioData(await blob.arrayBuffer()), x = b.getChannelData(0);
+        let a = -1, z = 0;
+        for (let i = 0; i < x.length; i++) if (Math.abs(x[i]) > 0.03) { if (a < 0) a = i; z = i; }
+        return a < 0 ? 0 : (z - a) / b.sampleRate;
+      }
+      async function grabar() {
+        if (rec && rec.state === "recording") return rec.stop();
+        if (!stream) await micro();
+        trozos = [];
+        rec = new MediaRecorder(stream, { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 256000 });
+        rec.ondataavailable = (e) => trozos.push(e.data);
+        rec.onstop = async () => {
+          $("rec").textContent = "● Grabar otra vez (espacio)";
+          $("rec").classList.remove("on");
+          const l = L[cur], blob = new Blob(trozos, { type: "audio/webm" });
+          ultima = await (await fetch(`/api/toma?id=${encodeURIComponent(l.id)}`, { method: "POST", body: blob })).json();
+          const d = await dicho(blob);
+          if (d === 0) msg("No se ha oído nada. Mira que el micro sea el correcto (arriba a la derecha).", "mal");
+          else if (d > l.max) msg(`Te ha durado ${seg(d)} s y tiene que durar menos de ${seg(l.max)} s. Dila un poco más rápido o alarga su escena en trailer.json.`, "mal");
+          else msg(`Cabe (${seg(d)} s). Si te gusta cómo suena, quédatela.`, "ok");
+          $("oir").hidden = false;
+          $("vale").hidden = d === 0;
+          $("a").src = URL.createObjectURL(blob);
+          $("a").play();
+        };
+        rec.start();
+        $("rec").textContent = "■ Parar (espacio)";
+        $("rec").classList.add("on");
+        msg("Grabando… di la frase.", "rec");
+      }
+      async function vale() {
+        if (!ultima) return;
+        elegidas = await (await fetch(`/api/elegir?id=${encodeURIComponent(L[cur].id)}&toma=${ultima.toma}`, { method: "POST" })).json();
+        const sig = L.findIndex((x) => !elegidas[x.id]);
+        if (sig < 0) {
+          mostrar();
+          $("frase").textContent = "Ya están todas.";
+          $("n").textContent = "";
+          msg(`Ahora, desde la carpeta del kit: python3 grabar-voz/procesar_tomas.py ${CARPETA}`, "ok");
+          return;
+        }
+        cur = sig;
+        mostrar();
+      }
+      $("rec").onclick = grabar;
+      $("vale").onclick = vale;
+      $("oir").onclick = () => $("a").play();
+      $("mic").onchange = micro;
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space") { e.preventDefault(); grabar(); }
+        if (e.key === "Enter" && !$("vale").hidden) vale();
+      });
+      (async () => {
+        const r = await (await fetch("/api/frases")).json();
+        if (r.error) return msg(r.error, "mal");
+        L = r.frases;
+        CARPETA = r.carpeta;
+        elegidas = r.elegidas;
+        document.title = `Grabar la voz · ${r.app}`;
+        if (!L.length) return msg("trailer.json no tiene frases.", "mal");
+        const n = L.findIndex((x) => !elegidas[x.id]);
+        cur = n < 0 ? 0 : n;
+        mostrar();
+        try { await micro(); } catch (e) { msg("Permite el micrófono en el navegador.", "mal"); }
+      })();
+    </script>
+  </body>
+</html>

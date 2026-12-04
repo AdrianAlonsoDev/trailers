@@ -1,0 +1,90 @@
+[
+  {
+    "id": "minimal",
+    "tipo": "ritmo constante y minimal",
+    "linea": "un bombo fijo desde el primer segundo. acompaña sin tapar lo que cuentas.",
+    "nombre": "Minimal Emotion",
+    "autor": "Alejandro Magaña (A. M.)",
+    "fuente": "mixkit",
+    "mixkit_id": 160,
+    "url": "https://mixkit.co/free-stock-music/discover/minimal-emotion-160/",
+    "descarga": "https://assets.mixkit.co/music/160/160.mp3",
+    "bpm": 128.5,
+    "musica_desde": 0,
+    "subida": 30.0,
+    "subida_en_el_giro": false,
+    "nota": "el bombo entra a los 0,44 s y el tempo no se mueve. a los 30 s entra más grave, por si el tráiler es largo.",
+    "alternativa": {
+      "mixkit_id": 162,
+      "nombre": "Minimal Techno 01",
+      "descarga": "https://assets.mixkit.co/music/162/162.mp3",
+      "nota": "más plana todavía: la misma energía de principio a fin"
+    }
+  },
+  {
+    "id": "epica",
+    "tipo": "épica que sube",
+    "linea": "empieza contenida y rompe justo cuando aparece tu app.",
+    "nombre": "Drawing the Sky",
+    "autor": "Eugenio Mininni",
+    "fuente": "mixkit",
+    "mixkit_id": 606,
+    "url": "https://mixkit.co/free-stock-music/discover/drawing-the-sky-606/",
+    "descarga": "https://assets.mixkit.co/music/606/606.mp3",
+    "bpm": 99.7,
+    "musica_desde": 0,
+    "subida": 14.9,
+    "subida_en_el_giro": true,
+    "nota": "lleva pulso desde el primer segundo y a los 14,9 s la energía se dobla de golpe, con el mismo tempo.",
+    "alternativa": {
+      "mixkit_id": 680,
+      "nombre": "Epical Drums 05",
+      "descarga": "https://assets.mixkit.co/music/680/680.mp3",
+      "nota": "tambores de tráiler a toda potencia desde el segundo 2, sin subida"
+    }
+  },
+  {
+    "id": "electronica",
+    "tipo": "electrónica rápida",
+    "linea": "para apps con energía: planos cortos y cambios al compás.",
+    "nombre": "Infected Mushroom Vibes",
+    "autor": "Alejandro Magaña (A. M.)",
+    "fuente": "mixkit",
+    "mixkit_id": 136,
+    "url": "https://mixkit.co/free-stock-music/discover/infected-mushroom-vibes-136/",
+    "descarga": "https://assets.mixkit.co/music/136/136.mp3",
+    "bpm": 144.5,
+    "musica_desde": 0,
+    "subida": null,
+    "subida_en_el_giro": false,
+    "nota": "a toda potencia desde el segundo 1. en el segundo 21 baja (un respiro): si el tráiler dura más de 20 s, mejor la alternativa.",
+    "alternativa": {
+      "mixkit_id": 157,
+      "nombre": "Infected Vibes",
+      "descarga": "https://assets.mixkit.co/music/157/157.mp3",
+      "nota": "parecida, a 140,3 bpm, y más pareja en los primeros 30 s"
+    }
+  },
+  {
+    "id": "piano",
+    "tipo": "piano emotivo",
+    "linea": "para una historia personal. deja respirar las palabras.",
+    "nombre": "Dreaming of You",
+    "autor": "Michael Ramir C.",
+    "fuente": "mixkit",
+    "mixkit_id": 952,
+    "url": "https://mixkit.co/free-stock-music/discover/dreaming-of-you-952/",
+    "descarga": "https://assets.mixkit.co/music/952/952.mp3",
+    "bpm": 104.7,
+    "musica_desde": 0,
+    "subida": 18.3,
+    "subida_en_el_giro": true,
+    "nota": "piano que marca el pulso con notas seguidas. a los 18,3 s entran las cuerdas y se abre.",
+    "alternativa": {
+      "mixkit_id": 684,
+      "nombre": "Classical Vibes 4",
+      "descarga": "https://assets.mixkit.co/music/684/684.mp3",
+      "nota": "piano y cuerdas llenos desde el segundo 2, más orquestal"
+    }
+  }
+]

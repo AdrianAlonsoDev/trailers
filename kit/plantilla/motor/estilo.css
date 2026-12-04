@@ -1,0 +1,367 @@
+/* Estilo básico del kit. Los colores salen de trailer.json (escenas.js los pone en :root). */
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("fuentes/geist-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+0100-024F;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fuentes/geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  overflow: hidden;
+  background: var(--fondo, #0e0e10);
+}
+body.horizontal,
+#root.horizontal {
+  width: 1920px;
+  height: 1080px;
+}
+body.vertical,
+#root.vertical {
+  width: 1080px;
+  height: 1920px;
+}
+#root {
+  position: relative;
+  overflow: hidden;
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+#escenario {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fondo);
+}
+.mono {
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+}
+.etiqueta {
+  position: absolute;
+  top: 64px;
+  left: 96px;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  opacity: 0.55;
+}
+.vertical .etiqueta {
+  top: 90px;
+  left: 80px;
+  font-size: 30px;
+}
+
+/* frases: cada palabra en su caja para poder animarla */
+.frase {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.frase .w {
+  display: inline-block;
+}
+.frase .a {
+  color: var(--acento);
+}
+
+/* ---------- gancho: tipografía enorme, la promesa en una etiqueta de color */
+.gancho .bloque {
+  position: absolute;
+  left: 140px;
+  right: 140px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.32em;
+}
+.vertical .gancho .bloque {
+  left: 80px;
+  right: 80px;
+}
+.gancho .centro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3em;
+}
+.gancho .promesa {
+  background: var(--acento);
+  color: var(--sobre_acento);
+  padding: 0.08em 0.2em 0.14em;
+  border-radius: 0.12em;
+}
+.gancho .promesa .a {
+  color: var(--sobre_acento);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+}
+
+/* ---------- problema: avisos que se amontonan */
+.problema .pila {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1400px;
+  margin-left: -700px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  transform: translateY(-50%);
+}
+.vertical .problema .pila {
+  width: 940px;
+  margin-left: -470px;
+}
+.tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 34px 46px 38px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.tarjeta .punto {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--acento);
+  box-shadow: 0 0 24px var(--acento);
+}
+
+/* ---------- giro: el color de acento inunda la pantalla y aparece el nombre */
+.giro .inunda {
+  position: absolute;
+  inset: 0;
+  background: var(--acento);
+}
+.giro .bloque,
+.cierre .bloque {
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 40px;
+}
+.cierre .bloque {
+  gap: 34px;
+  padding-bottom: 60px;
+}
+.giro .frase {
+  color: var(--sobre_acento);
+  opacity: 0.85;
+  font-weight: 500;
+}
+.mascara {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.06em 0.14em;
+}
+.nombre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.giro .nombre {
+  color: var(--sobre_acento);
+}
+.nombre img {
+  height: 0.9em;
+  width: auto;
+}
+
+/* ---------- producto: capturas en una ventana, con su frase al lado */
+.producto {
+  background: var(--claro) !important;
+  color: var(--tinta);
+}
+.producto .halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 70% at 70% 50%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%);
+}
+.vertical .producto .halo {
+  background: radial-gradient(80% 45% at 50% 32%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%);
+}
+.leyenda {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.leyenda .num {
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+}
+.leyenda .frase {
+  font-weight: 600;
+  line-height: 1.04;
+}
+.ventana {
+  position: absolute;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 50px 120px -30px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.ventana.navegador {
+  border-radius: 18px;
+}
+.ventana .barra {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px;
+  background: #ecebe7;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+.ventana .barra i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #cfcec9;
+}
+.ventana .url {
+  margin-left: 18px;
+  flex: 0 1 560px;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #fff;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 15px;
+  color: #6b6b66;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ventana .vista {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+.ventana .vista img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+}
+.ventana.movil {
+  border-radius: 56px;
+  padding: 14px;
+  background: #121212;
+}
+.ventana.movil .vista {
+  border-radius: 43px;
+}
+.ventana.ninguno {
+  border-radius: 18px;
+}
+.falta {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(-45deg, #f4f3ef 0 18px, #e9e8e3 18px 36px);
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 24px;
+  color: #77776f;
+}
+
+/* ---------- cierre: el nombre, la frase y el enlace */
+.cierre .nombre {
+  color: var(--texto);
+}
+.cierre .frase {
+  font-weight: 500;
+  opacity: 0.8;
+}
+.boton {
+  display: inline-block;
+  padding: 22px 46px 25px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre_acento);
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.boton .cursor {
+  position: absolute;
+  left: 58%;
+  top: 46%;
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+}
+.boton .onda {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 3px solid var(--acento);
+  pointer-events: none;
+}
+.vertical .boton {
+  font-size: 40px;
+}
+.cierre .autor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 80px;
+  text-align: center;
+  font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+  font-size: 28px;
+  opacity: 0.55;
+}
+.vertical .cierre .autor {
+  bottom: 140px;
+  font-size: 32px;
+}

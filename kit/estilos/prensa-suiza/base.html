@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Generado por trailer.py con el estilo neon. No lo edites a mano: se sobrescribe. -->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width={{W}}, height={{H}}" />
+    <script src="{{GSAP}}"></script>
+    <style>
+{{CSS}}
+    </style>
+  </head>
+  <body class="{{FORMATO}}">
+    <div id="root" class="{{FORMATO}}" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="{{W}}" data-height="{{H}}">
+      {{AUDIO}}
+      <div id="escenario">
+{{ESCENAS}}
+      </div>
+      <div id="cortina" aria-hidden="true"></div>
+      <div id="marco-editorial" aria-hidden="true">
+        <div class="me-linea me-top"></div>
+        <div class="me-linea me-bot"></div>
+        <div class="me-linea me-izq"></div>
+        <div class="me-linea me-der"></div>
+        <span class="me-cruz me-tl"></span>
+        <span class="me-cruz me-tr"></span>
+        <span class="me-cruz me-bl"></span>
+        <span class="me-cruz me-br"></span>
+        <div class="me-barra-sup">
+          <div class="me-marca">
+            <i class="me-cuadro"></i>
+            <span class="me-app"></span>
+            <span class="me-sep">/</span>
+            <span class="me-sub"></span>
+          </div>
+          <div class="me-meta-der">
+            <span class="me-cap"></span>
+            <span class="me-autor"></span>
+          </div>
+        </div>
+        <div class="me-barra-inf">
+          <div class="me-progreso">
+            <div class="me-progreso-fill"></div>
+          </div>
+          <div class="me-enlace"></div>
+        </div>
+      </div>
+      <div id="grano" aria-hidden="true"></div>
+    </div>
+    <script>
+      window.TRAILER = {{DATOS}};
+    </script>
+    <script>
+{{JS}}
+    </script>
+  </body>
+</html>
