@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>os regalo mi portátil · competición de tráilers</title>
+<meta name="description" content="competición express de tráilers, 48 horas. el mejor tráiler se lleva mi portátil. empieza el sábado 5/12 a las 00:00.">
+<meta property="og:title" content="os regalo mi portátil · competición de tráilers">
+<meta property="og:description" content="48 horas. el mejor tráiler de tu app se lleva mi portátil. empieza el sábado a las 00:00.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f8f6f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff4b3a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Display: Quadrant Text (Matter of Sorts) si hay licencia; mientras, Roboto Serif -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400;8..144,500;8..144,600&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8f6f1;--card:#fff;--ink:#0f0f0f;--ink2:#4d4a44;--mut:#8a857c;--line:#e7e2d7;
+  --red:#d8261c;--hot:#ff4b3a;--green:#3ddc84;--violet:#7d5cff;--blue:#1a57e6;--yellow:#ffe36e;
+  --display:"Quadrant Text","Roboto Serif",Georgia,serif;
+  --sans:Poppins,system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --shadow:0 24px 44px -10px rgba(60,45,20,.22),0 2px 6px rgba(0,0,0,.06);
+  --fs:calc((clamp(50px,17vw,150px))*.62);
+}
+html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+em,i,cite,blockquote,address,figcaption{font-style:normal}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column}
+.wrap>*{order:5}
+.obj{-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+
+/* cabecera */
+.top{order:0;display:flex;justify-content:space-between;align-items:center;padding:14px 0 4px}
+.brand{font:600 15px var(--sans);letter-spacing:-.01em;text-decoration:none}
+.live{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.live .lg{display:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(216,38,28,.5);animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(216,38,28,0)}100%{box-shadow:0 0 0 0 rgba(216,38,28,0)}}
+
+/* hero */
+.hero{display:contents}
+.htext{order:1;padding-top:16px}
+.eyebrow,.kicker{display:flex;align-items:center;gap:10px;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before,.kicker::before{content:"";width:22px;height:2px;background:var(--red);flex:none}
+h1{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 120;font-size:clamp(42px,13vw,54px);line-height:.94;letter-spacing:-.04em;margin-top:12px}
+h1 .u{position:relative;display:inline-block;white-space:nowrap}
+h1 .u::after{display:none;content:"";position:absolute;left:0;right:0;bottom:-.03em;height:.075em;background:var(--red);border-radius:2px}
+h1 .g{display:block;font-size:.58em;line-height:1.06;letter-spacing:-.03em;color:var(--ink2);margin-top:.34em;text-wrap:balance}
+.hsub{order:3;margin-top:26px}
+.lead{font-size:17px;line-height:1.45;color:var(--ink2);max-width:30em}
+.free{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--sans);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px 6px 7px}
+.chip b{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:3px 8px}
+
+/* collage: polaroid + portátil */
+.collage{order:4;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:end;margin-top:44px}
+.cl{text-align:center;min-width:0}
+.cl figcaption{font:500 15px/1.25 var(--sans);letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
+.cl figcaption b{font-weight:600}
+.pol{display:block;text-decoration:none;color:inherit;position:relative;background:#fff;padding:8px 8px 36px;box-shadow:var(--shadow);transform:rotate(-4deg);margin:0 4px 0 10px}
+.pol::before{content:"";position:absolute;inset:0;background:#fff;transform:rotate(-5deg) translate(-8px,6px);z-index:-1;box-shadow:0 10px 24px rgba(60,45,20,.12)}
+.pol img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pol .w{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:600 13px var(--sans);letter-spacing:-.02em}
+.clip{position:absolute;width:16px;height:46px;border:3px solid #a9adb3;border-radius:10px;top:-18px;right:22px;box-shadow:inset 0 0 0 2px #fff;z-index:2}
+.lap{display:block;position:relative;text-decoration:none}
+.lap img{width:108%;max-width:none;margin:0 -6% 0 -2%}
+.pol,.lap{transition:transform .2s}
+.lap:hover{transform:translateY(-3px)}
+.play{position:absolute;right:14px;bottom:44px;width:28px;height:28px;border-radius:50%;background:rgba(15,15,15,.84);color:#fff;display:grid;place-items:center;font:700 9px var(--sans);padding-left:2px;box-shadow:0 6px 14px rgba(0,0,0,.25);z-index:2}
+.ej{position:absolute;right:0;bottom:4px;font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:99px;padding:2px 8px;white-space:nowrap}
+
+/* cuenta atrás: flota sobre el fondo, sin caja */
+.cd{order:2;margin-top:24px}
+.cdh{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.cdh .l{display:flex;align-items:center;gap:9px;font:700 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cdh .r{font:500 11.5px var(--mono);color:var(--ink2)}
+.digits{display:flex;justify-content:center;gap:6px;margin:12px auto 0;max-width:900px}
+.dg{flex:1;min-width:0;text-align:center}
+.dg .n{position:relative;display:block;height:calc(var(--fs)*1.24);font:700 var(--fs)/1.24 var(--mono);letter-spacing:-.05em;text-indent:-.05em;font-variant-numeric:tabular-nums;color:var(--red);background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 30px -14px rgba(60,45,20,.28),0 2px 5px rgba(0,0,0,.05)}
+.dg .n::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.dg .k{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:10px}
+.sep{flex:none;width:calc(var(--fs)*.16);height:calc(var(--fs)*1.24);display:flex;align-items:center;justify-content:center;font:700 calc(var(--fs)*.5)/1 var(--mono);color:var(--ink);animation:blink 1s steps(2,jump-none) infinite}
+@keyframes blink{0%{opacity:1}100%{opacity:.25}}
+.cdf{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;padding:12px 20px;font:500 15px var(--sans);text-decoration:none;transition:transform .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.b{background:var(--blue);color:#fff;box-shadow:0 10px 22px -8px rgba(26,87,230,.7)}
+.btn.w{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.cdf .btn{flex:1 1 auto}
+.done{display:none;text-align:center;font-family:var(--display);font-weight:500;font-size:clamp(40px,11vw,96px);line-height:1;letter-spacing:-.03em;color:var(--red);margin:22px 0 10px}
+
+/* cinta */
+.tick{margin:54px calc(50% - 50vw) 0;background:var(--ink);color:var(--bg);overflow:hidden;transform:rotate(-1.4deg) scale(1.02);padding:11px 0}
+.tk{display:flex;width:max-content;animation:mq 26s linear infinite}
+.tk span{display:flex;align-items:center;font:500 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tk span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--hot);margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* secciones */
+section{margin-top:72px}
+h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;font-size:clamp(36px,10.5vw,60px);line-height:1;letter-spacing:-.035em;margin-top:10px;text-wrap:balance}
+.sub{color:var(--ink2);font-size:16px;line-height:1.45;margin-top:12px;max-width:34em}
+.pic img,.lap img,.lk .ob img{height:auto}
+
+/* qué va a pasar: línea de tiempo */
+.tl{margin-top:26px}
+.ev{position:relative;display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:start;padding-bottom:26px}
+.ev::before{content:"";position:absolute;left:37px;top:10px;bottom:-10px;width:2px;background:var(--line)}
+.ev:last-child{padding-bottom:0}
+.ev:last-child::before{display:none}
+.ev img{position:relative;width:76px;height:76px;object-fit:contain;background:var(--bg);border-radius:50%}
+.ev .t{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red);padding-top:6px}
+.ev .st{display:none;font:700 10px var(--mono);letter-spacing:.06em;border-radius:99px;padding:2px 8px}
+.ev.past .st{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--mut)}
+.ev.next .st{display:inline-block;background:var(--red);color:#fff}
+.ev h3{font:600 19px/1.2 var(--sans);letter-spacing:-.02em;margin-top:5px;text-wrap:balance}
+.ev p{color:var(--ink2);font-size:15px;line-height:1.45;margin-top:5px}
+.ev p a,.rules a,.sub a{color:var(--blue);font-weight:500;text-decoration:none}
+
+.when{display:grid;gap:16px;margin-top:26px}
+.gcal{background:#fff;border-radius:22px;padding:20px 20px 22px;box-shadow:var(--shadow)}
+.gcal .gt{display:flex;gap:12px;align-items:flex-start}
+.gcal .sq{flex:none;width:14px;height:14px;border-radius:4px;background:#4867e0;margin-top:7px}
+.gcal .tt{font:500 21px/1.25 var(--sans);letter-spacing:-.02em;color:#202124}
+.gcal .gd{font-size:14.5px;line-height:1.45;color:#5f6368;margin-top:6px}
+.gcal .gd b{color:#202124;font-weight:600}
+.gcal .btn{margin:16px 0 0 26px}
+.rules{background:#fff;border:1px solid var(--line);border-radius:22px;padding:4px 20px}
+.rules p{padding:13px 0;font-size:15px;line-height:1.45;color:var(--ink2);border-top:1px solid var(--line)}
+.rules p:first-child{border-top:0}
+.rules b{display:block;font:700 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+
+/* premio */
+.prize{display:grid;gap:22px;margin-top:10px}
+.pic{position:relative;display:grid;place-items:center}
+.pic img{width:min(100%,460px)}
+.pic .ej{right:6px;bottom:10px}
+.spec{font-family:var(--display);font-weight:500;font-size:clamp(30px,8.4vw,46px);line-height:1.05;letter-spacing:-.03em}
+.receipt{margin-top:20px;background:#0b0b14;border:2px solid var(--violet);border-radius:16px;padding:18px 20px;color:#e9e9f2;font:500 14.5px var(--mono);transform:rotate(-1.6deg);box-shadow:0 0 0 6px rgba(125,92,255,.16),0 24px 40px -16px rgba(20,10,40,.5)}
+.receipt .r{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.receipt .r b{color:#fff;font-weight:700}
+.receipt hr{border:0;border-top:1px dashed #3a3a52;margin:8px 0}
+.receipt .g{color:var(--green);font-weight:700}
+.note{position:relative;background:var(--yellow);padding:28px 22px 22px;font:500 16px/1.42 var(--sans);letter-spacing:-.01em;color:#2a2410;transform:rotate(1.3deg);box-shadow:0 20px 30px -14px rgba(90,70,0,.4);margin:6px 4px 0}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:rgba(255,255,255,.6);box-shadow:0 1px 2px rgba(0,0,0,.1);transform:rotate(-2deg)}
+
+/* recursos, con candado */
+.locks{display:grid;gap:12px;margin-top:22px}
+.lk{display:grid;grid-template-columns:104px 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.lk .ob{position:relative;background:var(--bg);display:grid;place-items:center;overflow:hidden;min-height:112px}
+.lk .ob img{width:92%;filter:blur(6px) saturate(.9)}
+.lk .ob i{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.lk .bd{padding:16px 16px 18px;align-self:center}
+.badge{display:inline-flex;align-items:center;gap:6px;font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--violet);background:#f1edff;border-radius:99px;padding:4px 9px}
+.lk h3{font:600 18px/1.25 var(--sans);letter-spacing:-.02em;margin-top:9px}
+.lk p{color:var(--mut);font-size:14px;line-height:1.4;margin-top:4px}
+.lk ul{list-style:none;margin-top:8px}
+.cr{margin-top:12px;background:#fff;border:1px dashed var(--ink);border-radius:20px;padding:18px 18px 16px}
+.crh{font:500 15px/1.4 var(--sans);color:var(--ink2)}
+.cr ul{list-style:none;margin-top:10px}
+.cr li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.cr li span{font:500 12px var(--mono);color:var(--mut);white-space:nowrap;align-self:center}
+.crf{margin-top:10px;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.fb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn.sh{background:var(--ink);color:#fff}
+.lk li{position:relative;padding:5px 0 5px 18px;font-size:15px;line-height:1.35;color:var(--ink2)}
+.lk li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--hot)}
+
+/* tráilers de la comunidad */
+.g8{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.slot{position:relative;aspect-ratio:10/9;min-width:0;border:1.5px dashed #cdc6b6;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--mut)}
+.slot .sn{font:700 24px/1 var(--mono);color:#cdc6b6}
+.slot .sx{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.slot.mine{border:0;border-radius:0;background:#fff;padding:7px 7px 0;box-shadow:var(--shadow);transform:rotate(2.5deg);text-decoration:none;color:var(--ink);align-items:stretch;justify-content:flex-start;gap:0;transition:transform .2s}
+.slot.mine:hover{transform:rotate(1deg) translateY(-3px)}
+.slot.mine img{flex:1;min-height:0;width:100%;object-fit:cover}
+.slot.mine .cap{flex:none;font:600 12.5px var(--sans);letter-spacing:-.02em;padding:7px 0 8px}
+.slot.mine .play{right:13px;bottom:40px}
+.more{margin-top:14px;border:1.5px dashed #cdc6b6;border-radius:99px;padding:13px 16px;text-align:center;font:500 15px var(--sans);letter-spacing:-.01em;color:var(--ink2)}
+
+/* origen */
+.origin{display:grid;gap:22px;margin-top:14px}
+.origin .q{font-family:var(--display);font-weight:500;font-size:clamp(26px,7vw,36px);line-height:1.12;letter-spacing:-.025em}
+.origin .q span{background:linear-gradient(transparent 62%,rgba(216,38,28,.24) 62%)}
+.tw{min-height:120px}
+.tw blockquote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px}
+.tw .twitter-tweet{margin:0 auto!important}
+
+/* cierre */
+.final{position:relative;margin-top:84px;text-align:center;padding:52px 26px 50px;border-radius:26px;background:var(--red);color:#fff;box-shadow:0 30px 50px -24px rgba(216,38,28,.7)}
+.final::before,.final::after{content:"";position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--bg)}
+.final::before{left:-17px}.final::after{right:-17px}
+.final h2{margin-top:0}
+.final p{margin-top:12px;color:#ffe3e0;font-size:17px}
+.final .btn{margin-top:22px;background:#fff;color:var(--ink);font-weight:600;padding:14px 26px}
+footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:30px 0 96px;font-size:13px;color:var(--mut)}
+
+/* barra fija con la cuenta atrás */
+.bar{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 7px 7px 16px;box-shadow:0 18px 36px -10px rgba(60,45,20,.38),0 2px 6px rgba(0,0,0,.06);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bar.show{transform:none}
+.bar .bl{display:flex;align-items:center;gap:10px;min-width:0}
+.bar .bt{font:700 17px var(--mono);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--red);white-space:nowrap}
+.bar .btn{padding:9px 14px;font-size:13px;box-shadow:none}
+#bgo{display:none}
+@media(max-width:400px){.bar{padding-left:13px;gap:8px}.bar .bl{gap:8px}.bar .bt{font-size:15px}.bar .btn{font-size:12px;padding:9px 11px;gap:7px}}
+@media(max-width:345px){.bar .dot{display:none}.eyebrow{font-size:10.5px;letter-spacing:.04em;gap:8px}.eyebrow::before{width:14px}}
+
+@media(min-width:900px){
+  .wrap{display:block;padding:0 40px}
+  .top{padding:22px 0 0}
+  .live .lg{display:inline}
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;grid-template-areas:"t c" "s c";column-gap:56px;align-items:center;padding-top:26px}
+  .htext{grid-area:t;align-self:end;padding-top:0}
+  .hsub{grid-area:s;align-self:start;margin-top:22px}
+  h1{font-size:clamp(64px,6.6vw,80px);margin-top:16px}
+  .lead{font-size:18px}
+  .collage{grid-area:c;margin-top:0;gap:40px;align-items:start}
+  .cl.q{padding-top:8px}.cl.l{padding-top:86px}
+  .lap img{width:118%;margin:0 -12% 0 -6%}
+  .cl figcaption{font-size:16px}
+  .pol{padding:10px 10px 44px;margin:0}
+  .play{width:34px;height:34px;font-size:11px;right:18px;bottom:54px}
+  .slot.mine .play{right:16px;bottom:52px}
+  .pol .w{font-size:15px;bottom:12px}
+  .clip{width:20px;height:56px;top:-22px;right:28px}
+  .cd{margin-top:44px}
+  .cdh .l{font-size:14px}.cdh .r{font-size:13.5px}
+  .digits{gap:12px;margin-top:20px}
+  .dg .n{border-radius:22px}
+  .dg .n::after{height:2px;margin-top:-1px}
+  .dg .k{font-size:12px;margin-top:12px}
+  .cdf{margin-top:22px}
+  .cdf .btn{flex:0 0 auto}
+  .tick{margin-top:84px;padding:14px 0}
+  .tk span{font-size:15px}
+  section{margin-top:104px}
+  .sub{font-size:17px}
+  .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 34px;margin-top:34px}
+  .ev{display:block;padding:0;border-top:1px solid var(--line)}
+  .ev::before{left:0;top:-5px;bottom:auto;width:9px;height:9px;border-radius:50%;background:var(--red)}
+  .ev:last-child::before{display:block}
+  .ev img{width:140px;height:140px;margin:4px 0 0 -12px;border-radius:0}
+  .ev .t{padding-top:0;font-size:13px}
+  .ev h3{font-size:21px}
+  .ev p{font-size:15.5px}
+  .when{grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;margin-top:34px}
+  .gcal{order:-1}
+  .gcal{transform:rotate(-1.4deg);padding:26px 26px 28px}
+  .gcal .tt{font-size:24px}
+  .prize{grid-template-columns:1.05fr .95fr;grid-template-areas:"pic tx" "pic note";column-gap:56px;row-gap:34px;align-items:center;margin-top:20px}
+  .pic{grid-area:pic}.pic img{width:100%;max-width:540px}
+  .tx{grid-area:tx;align-self:end}
+  .note{grid-area:note;align-self:start;max-width:440px;margin:0}
+  .locks{grid-template-columns:1.35fr 1fr;gap:18px;margin-top:30px}
+  .lk{grid-template-columns:190px 1fr}
+  .lk .ob img{width:78%}
+  .lk .bd{padding:24px 26px 26px}
+  .lk h3{font-size:21px}
+  .lk li{font-size:16px}
+  .g8{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
+  .slot .sn{font-size:30px}
+  .slot .sx{font-size:11.5px}
+  .slot.mine{padding:9px 9px 0}
+  .slot.mine .cap{font-size:14.5px;padding:10px 0 11px}
+  .more{margin-top:20px}
+  .origin{grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:20px}
+  .final{margin-top:110px;padding:76px 30px 72px}
+  .final::before,.final::after{width:46px;height:46px;margin-top:-23px}
+  .final::before{left:-23px}.final::after{right:-23px}
+}
+@media(prefers-reduced-motion:reduce){.tk,.sep,.dot{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a>
+  <div class="live"><span class="dot"></span><span><span class="lg">competición de tráilers · </span>5–6 dic</span></div>
+</header>
+
+<div class="hero">
+  <div class="htext">
+    <span class="eyebrow">competición express · 48 h · online</span>
+    <h1>os regalo <span class="u">mi portátil</span> <span class="g">no me lo vais a quitar, lo vais a ganar</span></h1>
+  </div>
+  <div class="hsub">
+    <p class="lead">al que haga el mejor tráiler de la app en la que esté currando. yo elijo 4 y lo votáis vosotros (como con quilla).</p>
+    <div class="free">
+      <span class="chip"><b>no</b> es un sorteo</span>
+      <span class="chip"><b>no</b> hay que seguirme</span>
+      <span class="chip"><b>no</b> hay que dar rt</span>
+    </div>
+  </div>
+  <div class="collage">
+    <figure class="cl q">
+      <a class="pol" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla en x"><span class="clip"></span><img src="img/quilla.jpg" alt="tráiler de quilla"><span class="play" aria-hidden="true">▶</span><div class="w">quilla · 29 nov</div></a>
+      <figcaption><b>122.989 visitas</b><br>con un tráiler</figcaption>
+    </figure>
+    <figure class="cl l">
+      <a class="lap" href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener" aria-label="ver el tweet donde regalo el portátil"><img src="img/hp.png" alt="mi portátil hp" width="1000" height="1008"></a>
+      <figcaption>un portátil,<br><b>en mano</b> al que gane</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="cd" id="cd">
+  <div class="cdh">
+    <div class="l"><span class="dot"></span><span id="cdl">empieza en</span></div>
+    <div class="r" id="cdr">sábado 5/12 · 00:00 hora peninsular</div>
+  </div>
+  <div class="digits" id="digits">
+    <div class="dg"><div class="n" id="h">--</div><div class="k">horas</div></div>
+    <div class="sep">:</div>
+    <div class="dg"><div class="n" id="m">--</div><div class="k">min</div></div>
+    <div class="sep">:</div>
+    <div class="dg"><div class="n" id="s">--</div><div class="k">seg</div></div>
+  </div>
+  <div class="done" id="done">ya ha empezado</div>
+  <div class="cdf">
+    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20la%20condici%C3%B3n%20y%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+    <a class="btn w" href="https://x.com/adrian_dev" target="_blank" rel="noopener">ir a @adrian_dev</a>
+  </div>
+</div>
+
+<div class="tick" aria-hidden="true"><div class="tk">
+  <span>competición express</span><span>48 h</span><span>online</span><span>no es un sorteo</span><span>no hay que seguirme</span><span>no hay que dar rt</span>
+  <span>competición express</span><span>48 h</span><span>online</span><span>no es un sorteo</span><span>no hay que seguirme</span><span>no hay que dar rt</span>
+  <span>competición express</span><span>48 h</span><span>online</span><span>no es un sorteo</span><span>no hay que seguirme</span><span>no hay que dar rt</span>
+  <span>competición express</span><span>48 h</span><span>online</span><span>no es un sorteo</span><span>no hay que seguirme</span><span>no hay que dar rt</span>
+</div></div>
+
+<section id="plan">
+  <div class="kicker">qué va a pasar</div>
+  <h2>el plan, hora a hora</h2>
+  <div class="tl">
+    <article class="ev" data-t="2026-12-04T13:00:00+01:00"><img class="obj" src="img/megaphone.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span><span class="dia" data-d="2026-12-04">viernes</span> · 13:00</span><span class="st"></span></div><h3>el anuncio</h3><p>se participa respondiendo a ese tweet. es el fijado en <a href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a>.</p></div></article>
+    <article class="ev" data-t="2026-12-04T21:00:00+01:00"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span><span class="dia" data-d="2026-12-04">viernes</span> · 21:00</span><span class="st"></span></div><h3>publico los recursos</h3><p>el código del tráiler de quilla, trucos y prompts para copiar a vuestro agente.</p></div></article>
+    <article class="ev" data-t="2026-12-05T00:00:00+01:00"><img class="obj" src="img/clapper.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>sábado · 00:00</span><span class="st"></span></div><h3>digo la condición y empieza</h3><p>desde aquí cuentan los tráilers.</p></div></article>
+    <article class="ev" data-t="2026-12-06T23:59:00+01:00"><img class="obj" src="img/popcorn.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>domingo · 23:59</span><span class="st"></span></div><h3>se cierra</h3><p>hasta aquí se pueden subir.</p></div></article>
+    <article class="ev" data-t="2026-12-07T19:00:00+01:00"><img class="obj" src="img/ballot.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>lunes · 19:00</span><span class="st"></span></div><h3>elijo 4 finalistas</h3><p>a las 19:00 abro una encuesta de 24 h y votáis vosotros.</p></div></article>
+    <article class="ev"><img class="obj" src="img/gift.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>el que gane</span><span class="st"></span></div><h3>se lo llevo en mano</h3><p>gana el más votado. el portátil se lo doy yo.</p></div></article>
+  </div>
+</section>
+
+<section id="bases">
+  <div class="kicker">las bases</div>
+  <h2>cortas</h2>
+  <div class="when">
+    <div class="rules">
+      <p><b>qué:</b> el tráiler de tu app (máx. 90 s) y una línea de qué hace</p>
+      <p><b>dónde:</b> respondiendo al tweet del anuncio, el fijado en <a href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a></p>
+      <p><b>cuándo:</b> solo cuentan los que se suban desde el sábado a las 00:00</p>
+      <p><b>cuál:</b> nuevo o uno que ya tengas, con la condición y que se vea la app</p>
+      <p><b>cuántos:</b> uno por persona</p>
+      <p><b>con qué:</b> cualquier herramienta. ia, código, editor</p>
+      <p><b>quién:</b> solo gente que viva en españa. el portátil lo llevo yo en mano</p>
+      <p><b>qué no:</b> nada ofensivo, copiado ni con votos comprados</p>
+      <p><b>y además:</b> tu tráiler puede salir en esta web, con tu nombre</p>
+    </div>
+    <div class="gcal">
+      <div class="gt"><span class="sq"></span><div><div class="tt">competición de tráilers</div><p class="gd"><b>cuándo:</b> del sábado 5/12 a las 00:00 al domingo 6/12 a las 23:59, hora peninsular</p></div></div>
+      <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20la%20condici%C3%B3n%20y%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">el premio</div>
+  <h2>mi portátil</h2>
+  <div class="prize">
+    <figure class="pic"><a href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener" aria-label="ver el tweet donde regalo el portátil"><img src="img/hp.png" alt="mi portátil hp" width="1000" height="1008" loading="lazy" decoding="async"></a></figure>
+    <div class="tx">
+      <div class="spec">hp, i7 de 13ª, 16 gb de ram, casi sin uso.</div>
+      <div class="receipt">
+        <div class="r"><span>premio</span><b>1 portátil</b></div>
+        <div class="r"><span>sorteo</span><b>no</b></div>
+        <div class="r"><span>seguir / rt</span><b>no</b></div>
+        <hr>
+        <div class="r g"><span>entrega</span><span>en mano</span></div>
+      </div>
+    </div>
+    <p class="note">los grandes podéis participar, claro, pero esto va pensado para quien esté empezando. si ganáis y no os hace falta, ojalá acabe en manos de alguien que sí.</p>
+  </div>
+</section>
+
+<section id="recursos">
+  <div class="kicker">recursos</div>
+  <h2>para que nadie empiece de cero</h2>
+  <div class="locks">
+    <div class="lk"><div class="ob"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i></div><div class="bd"><span class="badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> se abre <span class="dia" data-d="2026-12-04">el viernes</span> a las 21:00</span><h3>los recursos</h3><ul><li>el código del tráiler de quilla</li><li>trucos</li><li>prompts para tu agente</li></ul></div></div>
+    <div class="lk"><div class="ob"><img class="obj" src="img/gift.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i></div><div class="bd"><span class="badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> sábado · 00:00</span><h3>la condición</h3><p>lo que tiene que llevar tu tráiler. se dice el sábado a las 00:00.</p></div></div>
+  </div>
+  <div class="cr">
+    <div class="crh">y lo que me pasasteis el 19 de noviembre, cuando <a href="https://x.com/adrian_dev/status/2123476640659550399" target="_blank" rel="noopener">pregunté cómo se hacían</a></div>
+    <ul>
+      <li><b>launch-video-kit</b><span>de @borjaperfra</span></li>
+      <li><b>hyperframes</b><span>lo pasó @craviottx</span></li>
+      <li><b>javii.tools</b><span>lo pasó @seergio</span></li>
+      <li><b>un prompt para el guion</b><span>de @sergiverdugo_</span></li>
+    </ul>
+    <div class="crf">todo junto, a las 21:00, listo para copiar a tu agente</div>
+  </div>
+</section>
+
+<section id="comunidad">
+  <div class="kicker">tráilers de la comunidad</div>
+  <h2>para que veáis por dónde van los tiros</h2>
+  <p class="sub">los más chulos, de referencia. voy preguntando uno a uno antes de ponerlos aquí. y desde el sábado, los vuestros según vayan llegando.</p>
+  <div class="g8">
+    <div class="slot"><span class="sn">01</span><span class="sx">hueco reservado</span></div>
+    <div class="slot"><span class="sn">02</span><span class="sx">hueco reservado</span></div>
+    <div class="slot"><span class="sn">03</span><span class="sx">hueco reservado</span></div>
+    <div class="slot"><span class="sn">04</span><span class="sx">hueco reservado</span></div>
+    <div class="slot"><span class="sn">05</span><span class="sx">hueco reservado</span></div>
+    <div class="slot"><span class="sn">06</span><span class="sx">hueco reservado</span></div>
+    <div class="slot"><span class="sn">07</span><span class="sx">hueco reservado</span></div>
+    <a class="slot mine" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla en x"><img src="img/quilla.jpg" alt="tráiler de quilla" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">quilla · @adrian_dev</span></a>
+  </div>
+  <p class="more">+ y hay hueco para más</p>
+</section>
+
+<div class="final">
+  <h2>¿ya sabes con qué app vas?</h2>
+  <p>enséñamela en x :)</p>
+  <div class="fb"><a class="btn" href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a>
+  <a class="btn sh" id="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=me%20apunto%20con%20mi%20app%20a%20la%20competici%C3%B3n%20express%20de%20tr%C3%A1ilers%20de%20%40adrian_dev">me apunto, compartir</a></div>
+</div>
+
+<footer><span>organiza @adrian_dev</span><span>competición de tráilers · 5–6 dic 2026</span></footer>
+</div>
+
+<div class="bar" id="bar">
+  <div class="bl"><span class="dot"></span><span class="bt" id="bt">--:--:--</span></div>
+  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20la%20condici%C3%B3n%20y%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+  <a class="btn w" id="bgo" href="https://x.com/adrian_dev" target="_blank" rel="noopener">ir a @adrian_dev</a>
+</div>
+
+<script>
+// cuenta atrás hasta el sábado 5/12/2026 a las 00:00 de Madrid
+var HITOS = [
+  {t:"2026-12-04T21:00:00+01:00", l:"recursos en", r:"hoy · 21:00 · abro los recursos"},
+  {t:"2026-12-05T00:00:00+01:00", l:"empieza en", r:"sábado 5/12 · 00:00 · digo la condición"},
+  {t:"2026-12-06T23:59:00+01:00", l:"se cierra en", r:"domingo 6/12 · 23:59 hora peninsular"}
+];
+function objetivo(){ for (var i=0;i<HITOS.length;i++){ if (new Date(HITOS[i].t).getTime() > Date.now()) return HITOS[i]; } return null; }
+var fin = 0;
+function el(i){return document.getElementById(i)}
+function d2(n){return String(n).padStart(2,"0")}
+function tic(){
+  var o = objetivo();
+  if (o){ fin = new Date(o.t).getTime(); el("cdl").textContent = o.l; el("cdr").textContent = o.r; }
+  var r = o ? fin - Date.now() : 0;
+  if (r <= 0){
+    el("digits").style.display="none";
+    el("done").style.display="block";
+    el("done").textContent="se ha cerrado. el lunes, los 4 finalistas";
+    el("cdl").textContent="cerrado";
+    var c = document.querySelectorAll(".calbtn");
+    for (var i=0;i<c.length;i++) c[i].style.display="none";
+    el("bt").textContent="ya ha empezado";
+    el("bgo").style.display="inline-flex";
+    return;
+  }
+  var h = d2(Math.floor(r/3600000)), m = d2(Math.floor(r%3600000/60000)), s = d2(Math.floor(r%60000/1000));
+  el("h").textContent = h;
+  el("m").textContent = m;
+  el("s").textContent = s;
+  el("bt").textContent = h+":"+m+":"+s;
+  setTimeout(tic, 1000);
+}
+tic();
+(function(){ var a=el("share"); if(a && location.protocol.indexOf("http")===0 && location.hostname!=="localhost") a.href += "%20" + encodeURIComponent(location.href); })();
+// "hoy" en vez del día, y qué paso toca ahora
+(function(){
+  var hoy = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
+  var d = document.querySelectorAll(".dia");
+  for (var i=0;i<d.length;i++) if (d[i].getAttribute("data-d") === hoy) d[i].textContent = "hoy";
+  var e = document.querySelectorAll(".ev[data-t]"), sig = false;
+  for (var j=0;j<e.length;j++){
+    var st = e[j].querySelector(".st");
+    if (new Date(e[j].getAttribute("data-t")).getTime() <= Date.now()){ e[j].classList.add("past"); st.textContent = "hecho"; }
+    else if (!sig){ sig = true; e[j].classList.add("next"); st.textContent = "siguiente"; }
+  }
+})();
+// la barra fija aparece cuando la cuenta atrás grande ya no se ve
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(function(e){
+    el("bar").classList.toggle("show", !e[0].isIntersecting && e[0].boundingClientRect.top < 0);
+  }).observe(el("cd"));
+}
+</script>
+</body>
+</html>
