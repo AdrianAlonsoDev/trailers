@@ -179,17 +179,50 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 .lk li{position:relative;padding:5px 0 5px 18px;font-size:15px;line-height:1.35;color:var(--ink2)}
 .lk li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--hot)}.lk.op .ob{min-height:0;background:#2b8fe6}.lk.op .ob img{filter:none;width:100%;height:100%;object-fit:contain;-webkit-mask-image:none;mask-image:none}.lk.op .badge{color:#0b7a3b;background:#e2f5e9}.lk.op li a{color:var(--ink);text-decoration:underline;text-decoration-color:#cfc8b8;text-underline-offset:3px}
 
+/* fotogramas: un trozo de película con el momento fuerte de cada tráiler */
+.film{position:relative;display:block;background:#151413;border-radius:7px;padding:16px 9px;box-shadow:0 18px 32px -16px rgba(30,22,8,.55),0 2px 5px rgba(0,0,0,.08);text-decoration:none;color:#fff}
+.film::before,.film::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:radial-gradient(closest-side,rgba(248,246,241,.9) 62%,transparent 74%) 0 0/13px 6px repeat-x}
+.film::before{top:5px}.film::after{bottom:5px}
+.film img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;background:#26241f}
+.fn{position:absolute;left:10px;top:2px;font:700 9.5px/12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#f2c14e;background:#151413;padding:0 6px}
+.fn.me{color:#fff;background:var(--red);border-radius:3px}
+.pl{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(15,15,15,.8);color:#fff;display:grid;place-items:center;font:700 14px var(--sans);padding-left:3px;box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 10px 22px rgba(0,0,0,.35);opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s}
+.rl:hover .pl,.rl:focus-visible .pl,.film:hover .pl,.film:focus-visible .pl{opacity:1;transform:none}
+.who{font:500 12px var(--mono);letter-spacing:.01em;color:var(--mut)}
+
+/* participantes */
+.pzh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pzl{display:inline-flex;align-items:center;gap:8px;font:700 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.pzl i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pzp 1.8s infinite}
+@keyframes pzp{0%{box-shadow:0 0 0 0 rgba(216,38,28,.5)}70%{box-shadow:0 0 0 9px rgba(216,38,28,0)}100%{box-shadow:0 0 0 0 rgba(216,38,28,0)}}
+.pzc{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
+.closed .pzl{color:var(--mut)}.closed .pzl i{animation:none;background:var(--mut)}.closed .join{display:none}
+.pz{display:grid;gap:18px;margin-top:24px}
+.pc{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:10px 10px 18px;box-shadow:var(--shadow);min-width:0}
+.pc .film{border-radius:14px}
+.pb{display:flex;flex-direction:column;flex:1;padding:16px 8px 0}
+.pn{font:500 32px/1 var(--display);font-variation-settings:"opsz" 96;letter-spacing:-.03em}
+.pq{font-size:16px;line-height:1.4;color:var(--ink2);margin-top:8px;text-wrap:balance}
+.pm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
+.btn.sm{padding:9px 15px;font-size:14px}
+.pc.join{background:transparent;box-shadow:none;border:1.5px dashed #cdc6b6;align-items:center;justify-content:center;text-align:center;padding:30px 22px;gap:6px}
+.jn{font:700 46px/1 var(--mono);letter-spacing:-.04em;color:#cdc6b6}
+.join h3{font:500 30px/1.05 var(--display);letter-spacing:-.03em;margin-top:6px}
+.join p{color:var(--ink2);font-size:15px;line-height:1.4}
+.join .btn{margin-top:14px}
+
 /* tráilers de la comunidad */
-.g8{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.slot{position:relative;aspect-ratio:10/9;min-width:0;border:1.5px dashed #cdc6b6;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;color:var(--mut)}
-.slot .sn{font:700 24px/1 var(--mono);color:#cdc6b6}
-.slot .sx{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.slot.mine{border:0;border-radius:0;background:#fff;padding:7px 7px 0;box-shadow:var(--shadow);transform:rotate(2.5deg);text-decoration:none;color:var(--ink);align-items:stretch;justify-content:flex-start;gap:0;transition:transform .2s}
-.slot.mine:hover{transform:rotate(1deg) translateY(-3px)}.slot.mine.tw{transform:rotate(-2deg)}.slot.mine.tw img{object-position:top}.slot.mine.tw .play{display:none}.slot.mine.tw.t2{transform:rotate(1.5deg)}.slot.mine.tw.t3{transform:rotate(-1deg)}
-.slot.mine img{flex:1;min-height:0;width:100%;object-fit:cover}
-.slot.mine .cap{flex:none;font:600 12.5px var(--sans);letter-spacing:-.02em;padding:7px 0 8px}
-.slot.mine .play{right:13px;bottom:40px}
-.more{margin-top:14px;border:1.5px dashed #cdc6b6;border-radius:99px;padding:13px 16px;text-align:center;font:500 15px var(--sans);letter-spacing:-.01em;color:var(--ink2)}
+.reels{display:grid;gap:30px;margin-top:26px}
+.rl{display:block;min-width:0;text-decoration:none;color:var(--ink);transition:transform .2s}
+.rl:nth-child(odd){transform:rotate(-.6deg)}.rl:nth-child(even){transform:rotate(.5deg)}
+.rl:hover{transform:translateY(-4px)}
+.rc{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:14px 4px 0}
+.rn{font:500 24px/1.05 var(--display);font-variation-settings:"opsz" 72;letter-spacing:-.025em}
+.rl .rn::after{content:" ↗";font:500 15px var(--sans);color:var(--red)}
+.ghost{border:1.5px dashed #cdc6b6;border-radius:7px;padding:14.5px 7.5px}
+.ghost>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;aspect-ratio:3/1}
+.ghost i{display:grid;place-items:center;border:1.5px dashed #cdc6b6;border-radius:4px;font:700 22px/1 var(--mono);font-style:normal;color:#cdc6b6}
+.wait .rn{color:var(--mut)}
 
 /* origen */
 .origin{display:grid;gap:22px;margin-top:14px}
@@ -233,7 +266,6 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .cl figcaption{font-size:16px}
   .pol{padding:10px 10px 44px;margin:0}
   .play{width:34px;height:34px;font-size:11px;right:18px;bottom:54px}
-  .slot.mine .play{right:16px;bottom:52px}
   .pol .w{font-size:15px;bottom:12px}
   .clip{width:20px;height:56px;top:-22px;right:28px}
   .cd{margin-top:44px;display:grid;grid-template-columns:1.08fr .92fr;column-gap:56px;align-items:center}
@@ -273,18 +305,24 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .lk .bd{padding:24px 26px 26px}
   .lk h3{font-size:21px}
   .lk li{font-size:16px}
-  .g8{grid-template-columns:repeat(4,1fr);gap:18px;margin-top:30px}
-  .slot .sn{font-size:30px}
-  .slot .sx{font-size:11.5px}
-  .slot.mine{padding:9px 9px 0}
-  .slot.mine .cap{font-size:14.5px;padding:10px 0 11px}
-  .more{margin-top:20px}
+  .pz{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .pz>.pc:first-child:nth-last-child(2){grid-column:span 2}
+  .pn{font-size:40px}
+  .pq{font-size:17px}
+  .pc.join{padding:34px 26px}
+  .join h3{font-size:34px}
+  .reels{grid-template-columns:repeat(3,1fr);gap:44px 28px;margin-top:34px}
+  .rl:nth-child(3n+1){transform:rotate(-1deg)}.rl:nth-child(3n+2){transform:rotate(.8deg)}.rl:nth-child(3n){transform:rotate(-.4deg)}
+  .rl:hover{transform:translateY(-4px)}
+  .rn{font-size:26px}
   .origin{grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:20px}
   .final{margin-top:110px;padding:76px 30px 72px}
   .final::before,.final::after{width:46px;height:46px;margin-top:-23px}
   .final::before{left:-23px}.final::after{right:-23px}
 }
-@media(prefers-reduced-motion:reduce){.tk,.sep,.dot{animation:none}}
+@media(min-width:600px) and (max-width:899px){.reels,.pz{grid-template-columns:1fr 1fr;gap:34px 22px}}
+@media(min-width:600px){.ghost>div{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.tk,.sep,.dot,.pzl i{animation:none}}
 </style>
 </head>
 <body>
@@ -393,19 +431,39 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   
 </section>
 
+<section id="participantes">
+  <div class="pzh"><span class="pzl" id="pzl"><i aria-hidden="true"></i><span>en juego</span></span><span class="pzc" id="pzc">1 tráiler</span></div>
+  <h2>participantes</h2>
+  <p class="sub">los tráilers que vais dejando en el <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">tweet del anuncio</a>, hasta el domingo a las 23:59.</p>
+  <div class="pz">
+    <!-- para sumar una participación: copia este article antes de la tarjeta .join y cambia número, fotograma (img/f-*.webp, 960x540), app, su frase literal, @usuario, fecha y enlace -->
+    <article class="pc">
+      <a class="film" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener" aria-label="ver el tráiler de spainos, de @nicomenax, en x"><img src="img/f-spainos.webp" alt="fotograma del tráiler de spainos: el mapa de españa por municipios y el texto «todo el país en un mapa»" width="960" height="540" loading="lazy" decoding="async"><span class="fn">nº 01</span><span class="pl" aria-hidden="true">▶</span></a>
+      <div class="pb">
+        <h3 class="pn">spainos</h3>
+        <p class="pq">“SpainOS: el sistema operativo de datos de España”</p>
+        <div class="pm"><span class="who">@nicomenax · 4 dic</span><a class="btn w sm" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener">ver su tráiler ↗</a></div>
+      </div>
+    </article>
+    <div class="pc join">
+      <span class="jn" id="pzn">02</span>
+      <h3>¿el tuyo?</h3>
+      <p>+ los vuestros, según vayan llegando</p>
+      <a class="btn k" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">dejar mi tráiler</a>
+    </div>
+  </div>
+</section>
+
 <section id="comunidad">
   <h2>tráilers de la comunidad</h2>
-  <div class="g8">
-    <a class="slot mine tw" href="https://x.com/JustMicrock/status/2125624656132468805" target="_blank" rel="noopener" aria-label="ver el tráiler de openvector en x"><img src="img/t-microck.jpg" alt="tráiler de openvector, de @JustMicrock" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">openvector · @JustMicrock</span></a>
-    <a class="slot mine tw t2" href="https://x.com/disamdev/status/2124178078725177472" target="_blank" rel="noopener" aria-label="ver el tráiler de reforma digital en x"><img src="img/t-disamdev.jpg" alt="tráiler de reforma digital, de @disamdev y @hugojm_" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">reforma digital · @disamdev</span></a>
-    <a class="slot mine tw t3" href="https://x.com/borjaperfra/status/2123828378247495905" target="_blank" rel="noopener" aria-label="ver el tráiler del backoffice de borja en x"><img src="img/t-borjaperfra.jpg" alt="tráiler del backoffice de @borjaperfra" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">backoffice · @borjaperfra</span></a>
-    <a class="slot mine tw t2" href="https://x.com/luisgonzaleznf/status/2123428629560320247" target="_blank" rel="noopener" aria-label="ver el tráiler de renfe cli en x"><img src="img/t-luis.jpg" alt="tráiler de renfe cli, de @luisgonzaleznf" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">renfe cli · @luisgonzaleznf</span></a>
-    <div class="slot"><span class="sn">05</span></div>
-    <div class="slot"><span class="sn">06</span></div>
-    <div class="slot"><span class="sn">07</span></div>
-    <a class="slot mine" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla en x"><img src="img/quilla.jpg" alt="tráiler de quilla" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span><span class="cap">quilla · @adrian_dev</span></a>
+  <div class="reels">
+    <a class="rl" href="https://x.com/JustMicrock/status/2125624656132468805" target="_blank" rel="noopener" aria-label="ver el tráiler de openvector, de @JustMicrock, en x"><span class="film"><img src="img/f-openvector.webp" alt="fotograma del tráiler de openvector: el mismo jpeg de 128 px vectorizado con vtracer, imagetracerjs y openvector" width="960" height="540" loading="lazy" decoding="async"><span class="fn">01</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">openvector</span><span class="who">@JustMicrock</span></span></a>
+    <a class="rl" href="https://x.com/disamdev/status/2124178078725177472" target="_blank" rel="noopener" aria-label="ver el tráiler de reforma digital, de @disamdev y @hugojm_, en x"><span class="film"><img src="img/f-reforma.webp" alt="fotograma del tráiler de reforma digital: un chat con un agente que usa el mcp de renfe para proponer cómo ir a valencia" width="960" height="540" loading="lazy" decoding="async"><span class="fn">02</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">reforma digital</span><span class="who">@disamdev · @hugojm_</span></span></a>
+    <a class="rl" href="https://x.com/borjaperfra/status/2123828378247495905" target="_blank" rel="noopener" aria-label="ver el tráiler del backoffice de @borjaperfra en x"><span class="film"><img src="img/f-backoffice.webp" alt="fotograma del tráiler del backoffice: el panel de inicio con lo facturado, lo cobrado y lo que falta" width="960" height="540" loading="lazy" decoding="async"><span class="fn">03</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">backoffice</span><span class="who">@borjaperfra</span></span></a>
+    <a class="rl" href="https://x.com/luisgonzaleznf/status/2123428629560320247" target="_blank" rel="noopener" aria-label="ver el tráiler de renfe cli, de @luisgonzaleznf, en x"><span class="film"><img src="img/f-renfe.webp" alt="fotograma del tráiler de renfe cli: en la terminal sale el tren más barato de segovia a madrid, 13,90 €" width="960" height="540" loading="lazy" decoding="async"><span class="fn">04</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">renfe cli</span><span class="who">@luisgonzaleznf</span></span></a>
+    <div class="wait"><div class="ghost"><div><i>05</i><i>06</i><i>07</i></div></div><div class="rc"><span class="rn">próximamente</span></div></div>
+    <a class="rl" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla, el mío, en x"><span class="film"><img src="img/f-quilla.webp" alt="fotograma del tráiler de quilla: «pones tu viaje, ves el precio y contratas» junto a la calculadora del precio" width="960" height="540" loading="lazy" decoding="async"><span class="fn me">el mío</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">quilla</span><span class="who">@adrian_dev</span></span></a>
   </div>
-  <p class="more">+ los vuestros, según vayan llegando</p>
 </section>
 
 <div class="final">
@@ -459,6 +517,14 @@ function tic(){
 }
 tic();
 (function(){ var a=el("share"); if(a && location.protocol.indexOf("http")===0 && location.hostname!=="localhost") a.href += "%20" + encodeURIComponent(location.href); })();
+// participantes: cuántos hay, qué número toca y si ya se ha cerrado
+(function(){
+  var sec = el("participantes"); if (!sec) return;
+  var n = sec.querySelectorAll(".pc:not(.join)").length;
+  el("pzc").textContent = n + (n === 1 ? " tráiler" : " tráilers");
+  el("pzn").textContent = d2(n + 1);
+  if (Date.now() >= new Date("2026-12-06T23:59:00+01:00").getTime()){ sec.classList.add("closed"); el("pzl").lastChild.textContent = "cerrado"; }
+})();
 // "hoy" en vez del día, y qué paso toca ahora
 (function(){
   var hoy = new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Madrid"});
