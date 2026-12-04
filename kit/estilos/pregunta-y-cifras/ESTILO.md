@@ -16,9 +16,44 @@ Pon el sector dentro de la pregunta ("pólizas"): sin sonido, en el fotograma 0 
 
 **Regla de oro: las cifras tienen que ser de verdad.** Sácalas de tu app (de tu base de datos de ejemplo o de tus capturas). Si suman lo que enseña tu pantalla de respuesta, mejor: el vídeo deja de poder ser de otra app.
 
+## Con voz y una historia (la preview del kit)
+
+La preview de este estilo en el kit es el tráiler de la propia web de tráilers: 37,65 s, voz frase a frase, lo malo a oscuras, el giro y la luz. Así se hace en este estilo (todo lo que dibuja está en este estilo: `escenas.js`, parte 1, y `estilo.css`, bajo `.historia`; ver «Las piezas, para tu propia historia» más abajo):
+- **Tres fondos, una historia.** El gancho en el color de marca (rojo #d8261c) con el titular y el producto enorme; lo oscuro en granate casi negro (#1d0609) hasta el giro; la luz en el crema de la web (#f8f6f1). El giro es de este estilo: la etiqueta resaltada de la última frase oscura ("A VOSOTROS.", en crema) se abre hasta llenar la pantalla, y esa es la luz, justo en el golpe de la música.
+- **La pregunta que duele puede ser de verdad.** Si la historia tiene una pregunta real (el tweet "alguien puede ayudarme porfa?"), va enorme, en mayúsculas, con la palabra clave resaltada, y la captura real debajo con esa frase subrayada.
+- **Las cifras que caen, siempre reales:** la fecha ("19 NOV"), las respuestas ("27 RESPUESTAS"), las versiones (V1…V16, quietas antes de la siguiente cosa) y la cifra del tweet en grande ("125,7 MIL") saliendo de su contador.
+- **Cada frase, su titular.** El texto en pantalla dice lo mismo que la voz, arriba a la izquierda, y la etiqueta roja cae en la palabra que la voz dice en ese momento (los tiempos de cada palabra salen de whisper).
+- **La interfaz, grande y sin taparse.** Recortes de las capturas a 2x o 4x (las tarjetas de tweets se repintan a 4x), con el autor y la frase útil; si hay varias opciones que se eligen, van en fila y cada una se queda con su marca. Cada clic pasa de la captura de antes a la de después en el fotograma del clic, con el cursor en el centro de la caja medida.
+- **Un reloj de verdad no se queda clavado:** se capturan unos segundos seguidos de la cuenta atrás real.
+- **Sonido:** música desde el fotograma 0, filtrada (600 Hz) en lo oscuro, cero absoluto 0,55 s antes del giro y a volumen lleno al entrar la luz; golpe solo al empezar cada escena; "aparece" en cada respuesta; clic en cada clic; crt-off al final. Nunca el silbido de transición.
+
+### Las piezas, para tu propia historia
+
+La preview no sale de `trailer.json`: es una línea de tiempo de GSAP hecha a mano con las piezas de este estilo. Para un tráiler con voz y una historia, haz lo mismo: una página de HyperFrames con `estilo.css`, `<div id="root" class="historia">` y dentro `<div id="tele"></div>` y `<div class="punto" id="punto"></div>`, y después de `escenas.js`:
+
+```js
+const tl = gsap.timeline({ paused: true });
+const P = window.PreguntaYCifras.piezas(tl, { tele: document.getElementById("tele"), img: { "img/panel.png": { w: 2880, h: 1800 } } });
+const d = P.escena("noche", 2.6, 6.33);          // fondo "rojo", "noche" o "crema", visible de 2,6 a 6,33 s
+P.golpe(d, 2.6);                                  // el golpe de imagen, solo al empezar la escena
+const t = P.titular(d, ["HACE DOS SEMANAS", "NO SABÍA HACER", "[UN TRÁILER.]"], { size: 124 });
+P.slam(t.ls[2]._res[0], 4.1);                     // la etiqueta cae cuando la voz dice la palabra
+P.cifra(d, "19 NOV", { x: 1460, y: 250, t: 3.2 }); // una cifra de verdad que cae
+const p = P.pieza(d, "img/panel.png", [80, 80, 2400, 1010], { x: 520, y: 470, w: 1300 }); // un recorte de la captura
+window.__timelines = { main: tl };
+```
+
+- `titular(padre, líneas, { x, y, size, clara })`: lo que va entre `[corchetes]` es la etiqueta; `clara` la pone en crema (la del giro).
+- `entra`, `slam` y `fuera` (t): una línea que sube, la etiqueta que golpea torcida y lo que se va.
+- `pieza(padre, imagen, [x, y, ancho, alto], { x, y, w, extra })`: un recorte en px de la imagen; `extra` son las capturas del después, apiladas y transparentes. `punto(pieza, x, y)` dice dónde cae en pantalla un punto de la captura.
+- `anillo`, `cifra` (con `clase: "grande"`), `suelta` (una imagen sin tarjeta) y las clases `subraya`, `subraya linea` y `pegatina` para marcar.
+- `recorrido(padre, [{ t, p: [x, y], cambia: [imágenes] }], { t, p })`: un solo cursor; en cada clic deja la onda y enseña las imágenes de `cambia` en ese fotograma. Pon `p` en el centro de la caja medida del botón.
+- `giroALaLuz(etiqueta, [lo demás], segundo)` y `apagarTele(tele, punto, segundo, fin)`: el giro y el final de tele vieja.
+- Los segundos salen de tu voz (cuándo empieza cada frase y cada palabra) y del pulso de la canción; el sonido se mezcla aparte.
+
 ## Qué se ve, escena a escena
 
-Todo cae en el pulso de la canción. Con 122 BPM, un pulso son 0,49 s.
+Esta es la versión corta y sin voz que sale de `trailer.json` (la de Quilla). Todo cae en el pulso de la canción: un pulso son 60 / BPM segundos (0,47 s con la canción de la preview, a 128,5 BPM; los segundos de la tabla son de la muestra de Quilla, a 122 BPM).
 
 | escena | pulsos | qué pasa |
 | --- | --- | --- |
@@ -27,9 +62,11 @@ Todo cae en el pulso de la canción. Con 122 BPM, un pulso son 0,49 s.
 | respuesta 2 | 11 (5,41 s) | Otra cosa que hace la app, con su pantalla en estados reales. No se enseña la pantalla entera: solo tres piezas suyas, apiladas y grandes (el campo de destino, el de fecha de fin y el precio), para que en un móvil se lea España → Francia, 09 → 13 y el precio: un cursor pulsa el destino en el pulso 3,5 y la fecha de fin en el 7, se aparta y desaparece; el campo pulsado se marca 0,45 s con un anillo del acento y el precio cambia en ese instante (39,50 → 49,50 → 80,10 €, 1,7-2 s cada uno), con otro anillo alrededor del precio que se apaga a los 0,3 s. Etiqueta: "AL INSTANTE.", que es lo que se ve. |
 | cierre | 4 (1,97 s) | En el golpe sale todo entero (ya opaco): el logo con el nombre, muy grandes, la etiqueta resaltada ("CÓDIGO ABIERTO.") ya girada y el enlace en una pastilla grande (64 px); solo se asientan (escala 1,12-1,18 → 1). Sin cursor: no pulsa nada que cambie. |
 
-Total: 29 pulsos, 14,3 s. Para un tráiler más largo, añade escenas de respuesta (una idea por escena) y deja el gancho igual.
+Total: 29 pulsos (14,3 s a 122 BPM; 13,5 s a 128,5). Para un tráiler más largo, añade escenas de respuesta (una idea por escena) y deja el gancho igual.
 
 ## Tipografía
+
+Lo de esta sección son los valores del tráiler corto de `trailer.json`. Las piezas de la preview ya llevan los suyos (interlineado 0,93, espaciado −0,028 em, texto desde x 100, golpe de 1,05 y fundidos de 0,12-0,14 s entre titulares de una misma escena).
 
 - Una sola familia, muy gruesa: Geist a 900 (OFL, viene en el kit). Sirve cualquier sans gruesa con licencia libre (Archivo Black, Inter 900…).
 - Todo en mayúsculas, interlineado 0,9, espaciado −0,02 em.
@@ -41,7 +78,7 @@ Total: 29 pulsos, 14,3 s. Para un tráiler más largo, añade escenas de respues
 
 ## Colores
 
-Un solo fondo oscuro y saturado para todo el vídeo, sin saltos de color entre escenas (lo pidió Adrián: "parece como que da un salto"). La referencia cambia de fondo; este estilo no.
+Dentro de cada parte, un solo fondo oscuro y saturado, sin saltos de color entre escenas (lo pidió Adrián: "parece como que da un salto"). En el tráiler corto de `trailer.json` es un solo fondo para todo. Con voz y una historia hay tres, uno por parte: el gancho en el color de marca, lo oscuro hasta el giro y la luz; el único cambio fuerte es el giro.
 
 | papel | Quilla | cómo elegirlo para otra app |
 | --- | --- | --- |
@@ -52,6 +89,8 @@ Un solo fondo oscuro y saturado para todo el vídeo, sin saltos de color entre e
 | pastillas de las cifras | #14336f con borde blanco al 13 % | el fondo un punto más claro |
 
 ## Movimiento
+
+También aquí son los valores del tráiler corto de `trailer.json`. Las piezas de la preview ya llevan los suyos (interlineado 0,93, espaciado −0,028 em, texto desde x 100, golpe de 1,05 y fundidos de 0,12-0,14 s entre titulares de una misma escena).
 
 - Titular: está entero desde el fotograma 0; solo asienta de escala 1,03 a 1 en 0,5 s.
 - Cifras: en horizontal tienen su columna a la derecha (x 1.285-1.870), en dos columnas en zigzag que bajan 66 px por cifra; en vertical, debajo del texto. Caen 110 px con un giro de ±9° a ±3°, 0,34 s, `back.out(1.8)`. Una cada ~0,06 s. Así la etiqueta nunca las tapa.
@@ -76,7 +115,7 @@ Un solo fondo oscuro y saturado para todo el vídeo, sin saltos de color entre e
 
 ## Sonido
 
-- Canción: «Tech House vibes», de Alejandro Magaña, Mixkit id 130 (https://assets.mixkit.co/music/130/130.mp3), 122 BPM. Empieza en el segundo 62,995 de la canción, que es el principio de una frase de 8 compases y uno de sus tramos más llenos. A volumen lleno desde el fotograma 0, sin entrada.
+- Canción: la que elijas en el paso 2 del kit. La de la preview es «Minimal Emotion» (Mixkit 160), 128,5 BPM, desde su segundo 14,65: así su subida (el segundo 30 de la canción) cae justo en la luz. Busca en la tuya un punto así, que su subida caiga en el giro. (La muestra corta de Quilla usaba «Tech House vibes», Mixkit 130, desde el 62,995, a 122 BPM y a volumen lleno desde el fotograma 0.)
 - Efectos (los del kit, de Mixkit): pop suave (id 2356) cada dos cifras que caen, al 22 %, y otro al salir "13 PAGOS"; golpe (impact, id 1143) cuando entra la etiqueta de la pregunta, al entrar la respuesta y al entrar el cierre; pop al 45 % en cada fila; clic (id 2364) cada vez que el cursor pulsa.
 - Efectos: ninguno al cambiar de escena. Los cortes los marca el golpe.
 - El silencio, el momento clave: todo se calla 0,22 s (la música y también el máster, después del limitador, para que no queden colas) mientras las cifras vuelan, y vuelve de golpe con el impacto, que entra por su pico (se salta su subida: el archivo empieza en 0,48 s) cuando aparece la cifra de la app.
@@ -87,7 +126,7 @@ Un solo fondo oscuro y saturado para todo el vídeo, sin saltos de color entre e
 ```json
 {
   "estilo": "pregunta-y-cifras",
-  "sonido": { "musica": "sonido/musica.mp3", "musica_desde": 62.995, "bpm": 122, "filtrar_hasta_el_giro": false, "hueco": 1.0 },
+  "sonido": { "musica": "sonido/musica.mp3", "musica_desde": 14.65, "bpm": 128.5, "filtrar_hasta_el_giro": false, "hueco": 1.0 },
   "escenas": [
     { "tipo": "gancho", "pulsos": 6,
       "frases": [{ "texto": "sabes cuántas\npólizas has\nvendido." }, { "texto": "¿pero cuánto\nhas cobrado?" }],
@@ -119,11 +158,11 @@ Un solo fondo oscuro y saturado para todo el vídeo, sin saltos de color entre e
 - `silencio_antes` (segundos) en la escena que responde: el silencio, las cifras que vuelan y el golpe por su pico. `cifras_al_panel: true` hace que las cifras acaben en la pieza principal.
 - En el cierre, `"clic_enlace": true` pone el cursor sobre el enlace (por defecto no).
 - `momentos.py` coloca cada cosa en el pulso y da a `trailer.py` la lista de efectos y el silencio; `escenas.js` solo dibuja. Si cambias un tiempo, cámbialo en `momentos.py`.
-- La muestra completa está en `estilo-c-pregunta-y-cifras/muestra/trailer.json`.
-- Para sacarla: `python3 kit/plantilla/trailer.py render muestra` (horizontal 1920×1080) y `python3 kit/plantilla/trailer.py render muestra --vertical` (1080×1920). Con el mismo trailer.json salen las dos; en vertical el texto va a todo el ancho, las cifras caen debajo y el logo con su lema baja al pie.
+- Parte del `trailer.json` del kit (`plantilla/trailer.json`): ponle `"estilo": "pregunta-y-cifras"` y escenas como las de arriba, con tus frases, cifras y capturas.
+- Para sacarlo: `python3 plantilla/trailer.py render mi-app` (horizontal 1920×1080) y `python3 plantilla/trailer.py render mi-app --vertical` (1080×1920), con `mi-app` la carpeta de tu `trailer.json`. Con el mismo trailer.json salen las dos; en vertical el texto va a todo el ancho, las cifras caen debajo y el logo con su lema baja al pie.
 
 ## Lo que no se copia de la referencia
 
 - La mascota: Quilla no la tiene, y no se inventa. Su sitio lo ocupa la respuesta, que llega antes.
-- Los cambios de color de fondo entre escenas.
+- Los cambios de color de fondo entre escenas de una misma parte.
 - El fotograma 0 a medio aparecer: aquí está entero.

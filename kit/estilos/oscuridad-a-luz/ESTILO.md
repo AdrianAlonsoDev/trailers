@@ -8,20 +8,18 @@ sale del [tráiler de quilla](https://adrianalonsodev.github.io/quilla/#trailer)
 "estilo": "oscuridad-a-luz"
 ```
 
-la preview del estilo en la página del kit es el tráiler de la web de tráilers (37,65 s): `muestra/trailer-web-oscuridad-a-luz.mp4`, montado con `trailer-web/construir.py` sobre el guion común. ahí la luz es el papel de la propia web, lo oscuro es el punto rojo del icono de adrián latiendo despacio, y la mano es una silueta con dedos y pulgar a contraluz del rojo que tapa la cámara justo antes del giro.
+la preview de este estilo en la página del kit es el tráiler de la propia web de tráilers. ahí la luz es el papel claro de esa web, con el texto en negro. con el kit sale igual si pones un `colores.luz` claro (papel, crema: `#f3efe6`) y no pones `opciones.fondo_luz`: el texto de la luz, la cabecera y el cierre pasan a `tinta` y el acento a rojo. con un `luz` oscuro o saturado, o con una imagen de fondo, el texto de la luz va en blanco. la tabla de abajo es un ejemplo de 14,8 s sobre otra app.
 
-la muestra antigua (quilla, 14,8 s) sigue en `muestra/` con su `trailer.json` y explica la receta de abajo, pero ya no es la preview.
-
-## qué se ve, segundo a segundo (muestra de 14,8 s)
+## qué se ve, segundo a segundo (ejemplo de 14,8 s)
 
 | segundo | escena | qué se ve | qué suena |
 | --- | --- | --- | --- |
-| 0,0 | gancho | negro con un halo rojo. a la izquierda, lo que duele en letra enorme (168 px), con la palabra que duele en rojo y un cursor rojo que parpadea: «¿cotizas seguros *a mano?*». a la derecha, tu logo en rojo (su gemelo malo), a media luz, latiendo con la música. arriba, en mono pequeño, tu @ y qué es la app. **este fotograma ya es la miniatura**. | la canción, apagada detrás de un filtro. |
+| 0,0 | gancho | negro con un halo rojo. a la izquierda, lo que duele en letra enorme (168 px), con la palabra que duele en rojo y un cursor rojo que parpadea: «¿cotizas seguros *a mano?*». a la derecha, tu logo en rojo (su gemelo malo), a media luz, respirando despacio. arriba, en mono pequeño, tu @ y qué es la app. **este fotograma ya es la miniatura**. | la canción, apagada detrás de un filtro. |
 | 1,24 | gancho | la palabra que duele se desgarra: una tira de «a mano?» se desplaza 24 px durante 0,12 s. | un fallo de señal. |
 | 1,4 a 1,55 | gancho | **el destello**: 5 fotogramas de luz con la promesa entera en blanco y un primer plano del dato de tu app (aquí, 39,50 €), al mismo tamaño y en el mismo sitio en que lo enseñará la luz. entra y sale con un temblor. | un fallo corto al entrar y otro al salir. |
-| 1,5 a 2,45 | gancho | la ira: el logo rojo crece hasta 1,45, se enciende y se enfoca, un latido fuerte, la señal se rompe. desde 2,05, una mano (una sombra negra enorme y desenfocada, con el borde cálido) entra desde abajo a la derecha y tapa la cámara. | un latido y estática. |
+| 1,5 a 2,45 | gancho | la ira: el logo rojo crece hasta 1,45, se enciende y se enfoca, un latido fuerte, la señal se rompe. desde 2,05, una mano (la silueta de una palma con cuatro dedos y el pulgar, a contraluz del rojo) sube desde abajo a la derecha, se desenfoca al acercarse y tapa la cámara. | un latido y estática. |
 | 2,45 a 2,75 | giro | negro. | un latido sordo y cortado, y silencio: la canción se ha cerrado del todo. |
-| 2,75 | producto | la mano se aparta hacia arriba a la izquierda en 0,34 s, un blanco muy corto (22 %, 0,2 s) y **la luz**: debajo estaba el mismo dato del destello, enorme, opaco y del mismo tamaño, y la promesa «tu cliente se calcula el precio.» ya escrita. a los 3 s se lee entera. | **el drop de la canción, sin filtro, con un golpe**. |
+| 2,75 | producto | la mano se aparta hacia abajo a la izquierda en 0,32 s (su borde descubre la luz en unos 9 fotogramas), un blanco muy corto (12 %, 0,2 s) y **la luz**: debajo estaba el mismo dato del destello, enorme, opaco y del mismo tamaño, y la promesa «tu cliente se calcula el precio.» ya escrita. a los 3 s se lee entera. | **el drop de la canción, sin filtro, con un golpe**. |
 | 2,75 a 12,0 | producto | tres momentos de la app de verdad, uno por escena: la cámara se abre del dato al formulario, el cursor cambia el destino y el precio pasa a 74,50 € (se ilumina), «y contrata solo.» y clic en «Contratar ahora»; el panel entra directo en «Cobrado 1209,20 €», lo ilumina y se abre a «Pendientes» con sus filas; el editor: el cursor elige la base del taller de bicis y se abre su editor real, con el título «Plan anual de mantenimiento de bicicleta» de cerca y el campo del nombre iluminado. la frase de cada momento a la izquierda o arriba, en blanco. | un clic por pulsación y un «select» por cambio, y nada más. |
 | 12,0 | cierre | el nombre de la app con su logo en blanco, una frase corta y el enlace en una pastilla blanca a 52 px. | el sello. |
 | 13,0 y 13,9 | cierre | **el rojo pelea**: 3 fotogramas de señal rota y el cierre salta a negro con el logo rojo y el texto rojo (0,2 s la primera vez, 3 fotogramas la segunda). el enlace sigue en su pastilla clara: se lee siempre. | cada salto apaga la canción con el filtro y suena un fallo. |
@@ -33,7 +31,7 @@ la muestra antigua (quilla, 14,8 s) sigue en `muestra/` con su `trailer.json` y 
 - **la promesa se ve dos veces antes del segundo 3**: de refilón en el destello (1,4 s) y entera con la luz (2,75 s). el dato del destello y el primero de la luz son el mismo y están en el mismo sitio: la mano lo descubre.
 - **a los 3 s, sin sonido, se entiende**: la pregunta que duele, la promesa y la app haciéndolo.
 - **el fotograma 0 está terminado**: la frase completa, el logo rojo y el halo. nada entra desde la nada.
-- **todo va al compás.** la canción va a 129 bpm (un golpe cada 0,465 s) y el drop cae justo cuando se aparta la mano. los latidos, el destello, la mano, cada escena y cada salto del cierre caen en un golpe, contados hacia atrás y hacia delante desde la luz.
+- **todo va al compás.** la canción va a 129 bpm (un golpe cada 0,465 s) y el drop cae justo cuando se aparta la mano. el destello, la mano, cada escena y cada salto del cierre caen en un golpe, contados hacia atrás y hacia delante desde la luz. dentro de una escena no hay golpes de imagen: el logo rojo solo respira.
 - **un silencio antes del momento clave**: bajo la mano, la canción se cierra hasta desaparecer y solo queda un latido. el pico de volumen es la luz.
 - **un solo fondo luminoso para toda la parte buena**, con un zum lento y continuo: sin saltos entre escenas.
 - **la app de verdad, en el estilo del vídeo**: capturas reales en una ventana de cristal sobre la luz, y los cambios de estado son capturas reales de antes y de después. nada de interfaz dibujada. lo único añadido es el cursor y el brillo de lo que cambia.
@@ -43,9 +41,9 @@ la muestra antigua (quilla, 14,8 s) sigue en `muestra/` con su `trailer.json` y 
 
 ## tipografía y color
 
-- letra: Geist (OFL, viene en el kit). lo oscuro: 168 px, peso 400, tracking -0,05 em, interlineado 0,96, con un leve desdoble rojo/azul (sombra -3 px roja, +3 px azul). la luz: hasta 112 px, peso 500, tracking -0,045 em, en blanco con una sombra azul suave. cabeceras: Geist Mono 22 px en mayúsculas, tracking 0,12 em. el enlace del cierre: Geist Mono 52 px.
-- colores (en `trailer.json`, `colores`): `oscuro` #050505, `rojo` #ff2a2a, `rojo-claro` #ff4a4a (las palabras con `*acento*` en lo oscuro), `luz` (el color de la parte buena, sale de fondo si no hay imagen; por defecto azul cielo #1f7bea, y no hereda `acento`, que puede ser rojo), `luz-2` (el borde oscuro del degradado), `texto` #f4f3ef, `tinta` #111111.
-- encima de lo oscuro: líneas de barrido (1 px cada 3 px), grano, viñeta y un pulso rojo de pantalla entera con cada latido.
+- letra: Geist (OFL, viene en el kit). lo oscuro: 168 px, peso 400, tracking -0,05 em, interlineado 0,96, con un leve desdoble rojo/azul (sombra -3 px roja, +3 px azul). la luz: hasta 112 px, peso 500, tracking -0,045 em, en blanco con una sombra azul suave (con un `luz` claro y sin imagen, en `tinta` y sin sombra). cabeceras: Geist Mono 22 px en mayúsculas, tracking 0,12 em. el enlace del cierre: Geist Mono 52 px.
+- colores (en `trailer.json`, `colores`): `oscuro` #050505, `rojo` #ff2a2a, `rojo-claro` #ff4a4a (las palabras con `*acento*` en lo oscuro), `luz` (el color de la parte buena, sale de fondo si no hay imagen; por defecto azul cielo #1f7bea, y no hereda `acento`, que puede ser rojo), `luz-2` (el borde oscuro del degradado; con un `luz` claro, por defecto el mismo `luz`), `texto` #f4f3ef, `tinta` #111111.
+- encima de lo oscuro: líneas de barrido (1 px cada 3 px), grano y viñeta.
 
 ## el sonido
 
@@ -76,7 +74,7 @@ ffmpeg -i short-static-1456.wav -af "atrim=0:0.25,afade=t=out:st=0.15:d=0.1" tel
 ffmpeg -i tele-b.wav -i tele-a.wav -filter_complex "amix=inputs=2:normalize=0" tele.wav
 ```
 
-la mezcla la hace `sonido.py`, con ffmpeg: la canción por un filtro de paso bajo que se abre poco a poco (de 1,1 a 3,6 kHz) y que la mano cierra hasta 220 Hz; la copia limpia entra en la luz; en el cierre, una copia filtrada a 500 Hz suena en cada salto al rojo; todo se corta con la tele; y el total queda a -14 LUFS.
+la mezcla la hace `sonido.py`, con ffmpeg: la canción por un filtro de paso bajo que se abre poco a poco (de 1,1 a 3,6 kHz) y que la mano cierra hasta 220 Hz; la copia limpia entra en la luz; en el cierre, una copia filtrada a 500 Hz suena en cada salto al rojo; todo se corta con la tele; y el total queda a -14 LUFS con el pico real a -3 dBTP (un limitador suave y dos pasadas de loudnorm), porque HyperFrames baja el audio entero si al codificarlo pasa de -1 dBTP.
 
 ## el guion (`trailer.json`)
 
@@ -116,10 +114,10 @@ capturas: de la app funcionando, a 2x; la que va a salir en primer plano (el dat
 ## rehacerlo sin HyperFrames (Remotion, html y ffmpeg, o un editor)
 
 1. pon la canción y marca su drop. todo se cuenta desde ahí: la luz cae en el drop; lo de antes, en golpes hacia atrás (0,465 s a 129 bpm).
-2. lo oscuro: fondo #050505 con un degradado radial rojo oscuro (#2a0405) hacia la derecha; tu logo en #ff2a2a, 420 px, al 50 % y desenfocado 10 px, con un halo de 110 px al 34 %, que escala 1,035-1,07 en cada golpe y vuelve en 0,42 s; en la ira (el último segundo antes de la mano) crece hasta 1,45 y se enciende; la frase a 168 px a la izquierda; barrido, grano y viñeta encima.
+2. lo oscuro: fondo #050505 con un degradado radial rojo oscuro (#2a0405) hacia la derecha; tu logo en #ff2a2a, 420 px, al 50 % y desenfocado 10 px, con un halo de 110 px al 34 %, que respira despacio (de 1 a 1,04 y vuelta, cuatro golpes por respiración); en la ira (el último segundo antes de la mano) crece hasta 1,45 y se enciende; la frase a 168 px a la izquierda; barrido, grano y viñeta encima.
 3. los fallos de señal: 3-6 fotogramas en los que 5 barras rojas (6-24 px de alto, modo screen) saltan de sitio, dos tiras de la frase se desplazan en rojo y lo demás tiembla ±22 px.
 4. el destello: 6 fotogramas de la imagen de la luz con la promesa y un primer plano del dato de la app, recortado a la misma escala y en el mismo punto de la pantalla en que lo enseñará la primera escena de la luz, entrando con un temblor de ±16 px. 0,16 s antes, una tira de la palabra que duele se desplaza 24 px durante 0,12 s.
-5. la mano: un óvalo negro de 3000×2400 px desenfocado 36 px, con el borde rojizo cálido, que entra en 0,4 s (ease in, tarde: la frase se lee hasta el final) desde abajo a la derecha girando de -24° a -6°; tras 0,3 s de negro sale en 0,34 s hacia arriba a la izquierda con un blanco del 22 % que se va en 0,2 s (más blanco lava el dato). debajo, la primera captura ya está entera y con la cámara sobre el dato del destello.
+5. la mano: una silueta en svg (palma, cuatro dedos redondeados y el pulgar pegado a la palma), casi negra, con un resplandor rojo cálido alrededor (drop-shadow) para que se lea a contraluz del logo rojo. entra en 0,4 s (ease in, tarde: la frase se lee hasta el final) desde abajo a la derecha, de escala 0,85 a 4,4 y de -18° a -5°, y su desenfoque pasa de 3 a 26 px al acercarse; tapada, la palma queda centrada. sale en 0,32 s, lineal, hacia abajo a la izquierda, y su borde va descubriendo la luz; un blanco del 12 % se va en 0,2 s. debajo, la primera captura ya está entera y con la cámara sobre el dato del destello.
 6. la luz: tu fondo con un zum de 1,14 a 1,0 durante toda la parte buena; cada captura en una ventana de cristal (borde blanco al 70 %, 22 px de radio, sombra azul) que entra desde abajo con un giro en X de 14° en 0,9 s (expo out); la frase entra palabra a palabra (0,05 s entre palabras; la primera, de golpe: 0,02 s). la cámara se acerca al dato de cada escena y lo ilumina con un borde blanco brillante.
 7. el cierre: logo y nombre a 210 px en blanco, frase a 64 px, enlace en mono 52 px en una pastilla blanca que no cambia en los saltos al rojo. los saltos al rojo: fondo negro y rojo, logo rojo con brillo, texto con desdoble rojo/azul, barras. la tele: escala vertical a 0,004 en 0,2 s (power4 in) con un blanco que sube, luego una línea blanca de 6 px con brillo que se encoge en horizontal en 0,2 s, y un punto rojo de 14 px que se apaga en 0,28 s.
 8. el sonido, como en la tabla de arriba: en un editor, dos pistas de la misma canción (una con paso bajo automatizado, otra limpia) cortadas en el drop.

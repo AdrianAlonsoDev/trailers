@@ -400,6 +400,26 @@
       sube(vista, e, { entrada: false, y: 150 });
     },
 
+    // ---------- giro: la frase sola y grande en el centro, sobre lo oscuro; al final su *acento* pasa del
+    // gris al color de acento y crece una luz que da paso a la escena siguiente (la luz)
+    giro(sec, e) {
+      const n = nodo("div", "titular centro", sec);
+      Object.assign(n.style, { top: "50%", fontSize: `${e.tam_texto || 160}px`, zIndex: 3 });
+      tl.set(n, { yPercent: -50 }, 0);
+      e.frases.forEach((f, k) => {
+        if (k) n.appendChild(document.createElement("br"));
+        const l = frase(f, n, "linea-giro");
+        entrar(l, f.inicio, 0.12, 0.45);
+      });
+      const fin = e.inicio + e.dur;
+      const enciende = Math.max(e.inicio, fin - (e.encender_antes != null ? e.encender_antes : 0.4));
+      n.querySelectorAll(".a").forEach((a) => tl.fromTo(a, { color: "#8d939b" }, { color: colores.acento, duration: 0.25, immediateRender: true }, enciende));
+      const luz = nodo("div", "destello", sec);
+      Object.assign(luz.style, { left: `${W * 0.19}px`, top: `${H * 0.22}px`, width: `${W * 0.62}px`, height: `${H * 0.56}px`, background: `radial-gradient(closest-side, ${colores.brillo}, transparent)` });
+      tl.set(luz, { opacity: 0, scale: 0.6 }, 0);
+      tl.to(luz, { opacity: 0.9, scale: 1.6, duration: Math.max(0.2, fin - enciende), ease: "power2.in" }, enciende);
+    },
+
     // ---------- cierre: la marca, la etiqueta, el enlace como botón y un cursor que lo pulsa
     cierre(sec, e) {
       const b = nodo("div", "cierre-bloque", sec);
@@ -481,6 +501,45 @@
     tl.to("#fondo .tres", { opacity: 0.32, duration: 0.1, ease: "power2.out" }, t);
     tl.to("#fondo .tres", { opacity: 0, duration: 0.8, ease: "power2.out" }, t + 0.1);
   });
+  // de lo oscuro a la luz: si hay un giro, desde la segunda escena hasta el giro las luces se apagan, entra
+  // una viñeta y los acentos van en gris; al acabar el giro vuelve la luz de golpe y la escena siguiente se
+  // abre desde una raja horizontal ("oscuro": false en el giro para no hacerlo)
+  const ig = D.escenas.findIndex((e) => e.tipo === "giro");
+  if (ig > 1 && D.escenas[ig].oscuro !== false) {
+    const oscuro = D.escenas[1].inicio;
+    const luz = D.escenas[ig].inicio + D.escenas[ig].dur;
+    const vin = nodo("div", "vineta", root);
+    tl.set(vin, { opacity: 0 }, 0);
+    tl.to(vin, { opacity: 1, duration: 0.3 }, oscuro);
+    tl.to(vin, { opacity: 0, duration: 0.6, ease: "power2.out" }, luz);
+    tl.to(["#fondo .uno", "#fondo .dos"], { opacity: 0.04, duration: 0.3 }, oscuro);
+    tl.to("#fondo .uno", { opacity: 0.55, duration: 0.6, ease: "power2.out" }, luz);
+    tl.to("#fondo .dos", { opacity: 0.4, duration: 0.6, ease: "power2.out" }, luz);
+    tl.to("#fondo .tres", { opacity: 0.9, duration: 0.1, ease: "power2.out" }, luz);
+    tl.to("#fondo .tres", { opacity: 0, duration: 1.4, ease: "power2.out" }, luz + 0.1);
+    for (let i = 1; i < ig; i++) secciones[i].classList.add("en-lo-oscuro");
+    const sig = secciones[ig + 1];
+    const v = sig && (sig.querySelector(".vista") || sig);
+    if (v) {
+      tl.set(v, { clipPath: "inset(49.5% 0% 49.5% 0%)" }, 0);
+      tl.fromTo(v, { clipPath: "inset(49.5% 0% 49.5% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "expo.out", immediateRender: false }, luz);
+    }
+  }
+  // la tele vieja que se apaga: "apagar": segundo dentro del cierre. La imagen se aplasta en una raya
+  // blanca, luego en un punto, y negro
+  const ultima = D.escenas[D.escenas.length - 1];
+  if (ultima.tipo === "cierre" && ultima.apagar != null) {
+    const ap = ultima.inicio + ultima.apagar;
+    const blanco = nodo("div", "tele-blanco", root);
+    const punto = nodo("div", "tele-punto", root);
+    tl.set(blanco, { opacity: 0 }, 0);
+    tl.set(punto, { opacity: 0 }, 0);
+    tl.to(blanco, { opacity: 0.85, duration: 0.12, ease: "power2.in" }, ap);
+    tl.to(["#fondo", "#escenario", blanco], { scaleY: 0.006, duration: 0.14, ease: "power3.in" }, ap);
+    tl.to(["#fondo", "#escenario", blanco], { scaleX: 0, duration: 0.16, ease: "power3.in" }, ap + 0.15);
+    tl.set(punto, { opacity: 1, scale: 1 }, ap + 0.27);
+    tl.to(punto, { opacity: 0, scale: 0.2, duration: 0.5, ease: "power2.in" }, ap + 0.32);
+  }
   // el golpe de imagen va solo al empezar cada escena
   D.escenas.forEach((e, i) => {
     if (!i) return;

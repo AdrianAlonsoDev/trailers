@@ -13,12 +13,24 @@
   const O = D.opciones || {};
   const C = D.colores || {};
   const root = document.getElementById("root");
+  // ¿la luz es clara (papel, crema)? Entonces su texto va en tinta, no en blanco
+  const claro = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+    if (!m) return false;
+    const n = parseInt(m[1], 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
+      v /= 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5;
+  };
+  const luzClara = !O.fondo_luz && claro(C.luz);
   const colores = {
     oscuro: C.oscuro || "#050505",
     rojo: C.rojo || "#ff2a2a",
     "rojo-claro": C["rojo-claro"] || "#ff4a4a",
     luz: C.luz || "#1f7bea", // la parte buena: no hereda el acento, que puede ser rojo
-    "luz-2": C["luz-2"] || "#0b4bb0",
+    "luz-2": C["luz-2"] || (luzClara ? C.luz : "#0b4bb0"),
     texto: C.texto || "#f4f3ef",
     tinta: C.tinta || "#111111",
   };
@@ -26,6 +38,7 @@
     root.style.setProperty(`--${k}`, v);
     document.documentElement.style.setProperty(`--${k}`, v);
   }
+  if (luzClara) root.classList.add("luz-clara");
   const tl = gsap.timeline({ paused: true });
   const FPS = 30;
 
@@ -227,7 +240,8 @@
     previo = blk;
   });
 
-  // el logo rojo late con cada golpe de la canción; más fuerte cada cuatro
+  // el logo rojo respira despacio con la canción. Sin golpes dentro de la escena: el golpe de imagen
+  // solo va al empezar cada escena (regla del kit, 4/12)
   tl.fromTo(latido, { opacity: 0.7, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 0);
   tl.set(gemeloRojo, { opacity: 0.5 }, 0); // apagado: la frase manda hasta la ira
   const late = (t, s, brillo) => {
@@ -235,7 +249,10 @@
     tl.fromTo(pulso, { opacity: brillo }, { opacity: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
   };
   const ira = TOCA - 0.95; // el rojo se acerca antes de la mano
-  golpes.filter((t) => t < ira).forEach((t, i) => late(t, i % 4 === 0 ? 1.07 : 1.035, i % 4 === 0 ? 0.8 : 0.45));
+  for (let t = PULSO; t < ira - 2 * PULSO; t += 4 * PULSO) {
+    tl.fromTo(latido, { scale: 1 }, { scale: 1.04, duration: 2 * PULSO, ease: "sine.inOut", immediateRender: false }, t);
+    tl.to(latido, { scale: 1, duration: 2 * PULSO, ease: "sine.inOut" }, t + 2 * PULSO);
+  }
 
   // los destellos: la luz y la promesa se cuelan unos fotogramas
   fondo(destello);
@@ -289,17 +306,32 @@
   // la ira: el logo rojo crece con tres latidos y la señal se rompe
   tl.to(latido, { scale: 1.22, duration: TOCA - ira, ease: "power2.in" }, ira);
   tl.to(gemeloRojo, { filter: "blur(3px)", opacity: 0.95, duration: TOCA - ira, ease: "power2.in" }, ira);
-  golpes.filter((t) => t >= ira && t < TOCA + 0.05).forEach((t, i) => tl.fromTo(pulso, { opacity: 0.7 + 0.15 * i }, { opacity: 0, duration: 0.45, immediateRender: false }, t));
   fallo(TOCA - 0.42, 5, [], [latido, bloque]);
 
-  // la mano entra y tapa la cámara
+  // la mano entra y tapa la cámara: una silueta de mano (palma, cuatro dedos y pulgar) a contraluz del rojo,
+  // que sube desde abajo a la derecha, se desenfoca al acercarse y lo tapa todo
   const palma = nodo("div", "", manoCapa);
+  palma.innerHTML = `<svg viewBox="0 0 1000 1400" width="1000" height="1400" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="piel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140806"/><stop offset=".55" stop-color="#0a0403"/><stop offset="1" stop-color="#040202"/></linearGradient></defs>
+    <g fill="url(#piel)">
+      <rect x="262" y="214" width="118" height="560" rx="59" transform="rotate(-7 321 760)"/>
+      <rect x="398" y="124" width="124" height="640" rx="62"/>
+      <rect x="540" y="172" width="118" height="600" rx="59" transform="rotate(6 599 760)"/>
+      <rect x="676" y="330" width="102" height="460" rx="51" transform="rotate(15 727 780)"/>
+      <rect x="228" y="600" width="126" height="440" rx="63" transform="rotate(-32 291 1000)"/>
+      <path d="M262 700 Q262 640 330 640 L700 640 Q770 640 772 720 L776 980 Q776 1130 690 1190 L690 1400 L330 1400 L330 1190 Q262 1120 258 980 Z"/>
+    </g></svg>`;
   palma.id = "palma";
-  tl.set(palma, { x: 1500, y: 1250, rotation: -24, scale: 0.8 }, 0);
-  tl.to(palma, { x: 0, y: 0, rotation: -6, scale: 1, duration: 0.4, ease: "power2.in" }, TOCA - 0.4); // tarde y rápida: el gancho se lee hasta el final
+  const PX = W / 2, PY = H / 2 + 60; // donde queda el centro de la palma al tapar
+  tl.set(palma, { x: W * 0.72, y: H * 1.23, scale: 0.85, rotation: -18, filter: "drop-shadow(0 0 26px rgba(255,70,40,.75)) blur(3px)" }, 0);
+  // fuera de cuadro hasta que entra (si no, las puntas de los dedos asoman abajo durante el gancho)
+  tl.set(palma, { opacity: 0 }, 0);
+  tl.set(palma, { opacity: 1 }, TOCA - 0.4);
+  tl.set(palma, { opacity: 0 }, R + 0.3);
+  tl.to(palma, { x: PX, y: PY, scale: 4.4, rotation: -5, filter: "drop-shadow(0 0 40px rgba(255,70,40,.6)) blur(26px)", duration: 0.4, ease: "power2.in" }, TOCA - 0.4); // tarde y rápida: el gancho se lee hasta el final
   tl.set(negro, { opacity: 1 }, TOCA);
   tl.set([oscuro, fx], { opacity: 0 }, TOCA);
-  tl.to(palma, { x: -40, y: 12, duration: Math.max(0.06, R - 0.04 - TOCA), ease: "none" }, TOCA);
+  tl.to(palma, { x: PX - 20, y: PY + 12, duration: Math.max(0.06, R - 0.08 - TOCA), ease: "none" }, TOCA);
   // en lo negro, si el giro lleva frase, se dice bajito
   if (giro && giro.frases.length) {
     // encima de la palma (que tapa la cámara), no debajo
@@ -311,10 +343,10 @@
   }
 
   // ---------------------------------------------------------------- 2. la luz
-  // la mano se aparta en el drop: un destello blanco y el mundo luminoso
-  tl.to(palma, { x: -2900, y: -1400, rotation: 8, duration: 0.34, ease: "power3.out" }, R - 0.04);
+  // la mano se aparta en el drop: su borde descubre la luz en unos 9 fotogramas
+  tl.to(palma, { x: -2300, y: H * 1.16, rotation: -26, scale: 4.0, duration: 0.32, ease: "none" }, R - 0.08);
   tl.set(negro, { opacity: 0 }, R);
-  tl.fromTo(blanco, { opacity: 0.22 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, R);
+  tl.fromTo(blanco, { opacity: 0.12 }, { opacity: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, R);
   tl.set([luz, app], { opacity: 0 }, 0);
   tl.set([luz, app], { opacity: 1 }, R);
   const fondoLuz = fondo(luz);

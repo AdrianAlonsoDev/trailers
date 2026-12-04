@@ -50,11 +50,11 @@ Todo va en golpes de la canción: el guion se escribe en negras (`"golpes"` y `"
 
 ## Una historia con voz (el tráiler de la web de tráilers)
 
-Para un tráiler con voz y una historia (lo malo a oscuras, el giro y la luz), el estilo tiene una escena libre, `"vista": "lienzo"`, toda en segundos desde su inicio. La muestra es `muestra/web/` (la genera `muestra/web/generar.py` desde `compartido/`).
+Para un tráiler con voz y una historia (lo malo a oscuras, el giro y la luz), el estilo tiene una escena libre, `"vista": "lienzo"`, toda en segundos desde su inicio. Los campos de abajo se añaden al `trailer.json` de la app, con el formato de `plantilla/trailer.json`.
 
 - **Palabra a palabra con la voz**: cada frase lleva `"tiempos"` (el segundo de cada palabra desde su inicio, sacado de whisper), así cada palabra cae cuando se dice. `"tam_fijo"` y saltos de línea a mano (`\n`), a 80–92 px en la columna izquierda (120 px del borde, 830 de ancho) o a 150 px centrada. Con `"visibles"` y `"eco": true`, las palabras ya están en el fotograma 0 y dan un salto pequeño cuando la voz las dice. `"atenua"` la deja al 22 % cuando entra la siguiente; `"oculta": true` solo pone su voz (cuando lo que dice ya está en pantalla, como la etiqueta «no es un sorteo» de la web).
 - **Lo oscuro**: escenas con `"oscuro": true` pasan el lienzo a `#0e0e10` con el texto `#f2f0eb` (rejilla, rótulos y bordes se recalculan); vuelve al claro en la primera escena sin él. Las tarjetas blancas de los tweets resaltan solas sobre el oscuro.
-- **El giro, a la manera del estilo**: tras un silencio, la frase del giro grande y centrada; una negra antes de la luz, una caja de selección la rodea con su medida; en el golpe de luz la caja se llena del fondo claro y se estira hasta ocupar la pantalla en 0,26 s (`power3.in`), con la medida pasando a `1920 × 1080` (campo `"luz"` de la escena).
+- **El giro, a la manera del estilo**: tras un silencio, la frase del giro grande y centrada; una negra antes de la luz, una caja de selección la rodea con su medida; en el golpe de luz la caja se llena del fondo claro y se estira hasta ocupar la pantalla en 0,26 s (`power3.in`), con la medida pasando a `1920 × 1080` (campo `"luz"` de la escena). La frase queda encima y pasa a tinta oscura, así se sigue leyendo mientras la luz crece.
 - **`planos`**: imágenes colocadas en el lienzo (capturas, tarjetas de tweets, un recorte), cada una con `en`/`sale`, cómo `entra` (`angulo`, `corte`, `dibuja`, `pop` o `ya`), sus `tomas` (`caja` en px de la imagen que va al `foco` de la pantalla con su `zoom`; zoom 1,3–2,3 para que una línea de un tweet se lea en el móvil), su `sel` (la caja de selección y su `medida`) y sus `clics` (`x`, `y` y `estado`: la imagen cambia en el mismo fotograma del clic). `"suelto": true` quita el marco (tarjetas con su propia sombra, recortes). Se van volando hacia la derecha, para no pasar por encima de la frase.
 - **Los clics del kit**: cada paso es una captura real con la opción de antes elegida y otra con la pulsada; el cursor cae en el centro de la tarjeta (de `coordenadas.json`) y en ese fotograma cambia a la captura con esa tarjeta elegida. Entre pasos, corte seco con la tarjeta en el mismo sitio de la pantalla.
 - **La tele vieja**: `"apagar"` en el cierre (segundos desde su inicio): la imagen se aplasta en una raya blanca (0,15 s), luego en un punto (0,18 s) que se apaga, y negro. Con `crt-off.wav`.
@@ -112,6 +112,6 @@ Para un tráiler con voz y una historia (lo malo a oscuras, el giro y la luz), e
 - `destello` (primer nivel): cuántas negras dura la pantalla llena del golpe (1 por defecto).
 - `zoom` en una captura fuerza lo cerca que se ve (por defecto, entre 0,5 y 0,75 según el tamaño de la caja). Lo que tenga que leerse en un móvil (un importe, el nombre de un negocio) necesita 0,85–0,95.
 - Los tipos `problema`, `texto` y `giro` también funcionan: frases apiladas, o una frase grande.
-- La muestra completa está en `muestra/trailer.json` de la carpeta de trabajo del estilo.
+- El formato base del guion está en `plantilla/trailer.json`; los campos de este estilo se añaden a él.
 
-El estilo trae su `sonido.py` para que cada efecto caiga en el fotograma de su acción, y usa los cambios de `trailer.py` que explica `CAMBIOS-MOTOR.md` (golpes, campos de más, capturas en el gancho, silencios).
+El estilo trae su `sonido.py` para que cada efecto caiga en el fotograma de su acción, y usa estos campos de `plantilla/trailer.py`: golpes, campos de más, capturas en el gancho, silencios y `sin_filtro_hasta`.

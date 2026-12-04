@@ -14,6 +14,7 @@ carpeta del tráiler o en la plantilla; el que falta se salta y se avisa.
 
 Solo usa la biblioteca estándar de Python y ffmpeg, como trailer.py.
 """
+import json
 import re
 import subprocess
 
@@ -229,13 +230,22 @@ def mezclar(carpeta, plan, salida, kit):
     r = kit.ffmpeg(cmd, "mezclando el sonido")  # -nostdin, 90 s y hasta 3 intentos
     if r.returncode:
         raise kit.Fallo("ffmpeg no ha podido mezclar el sonido:\n" + r.stderr[-1500:])
-    # el volumen final, como en trailer.py: -14 LUFS sin aplastar la mezcla
-    r = subprocess.run(["ffmpeg", "-nostats", "-i", str(crudo), "-af", "ebur128", "-f", "null", "-"],
+    # el volumen final: -14 LUFS con el pico real a -3 dBTP. HyperFrames baja el audio entero si al codificarlo
+    # pasa de -1 dBTP (con un techo de -1 dBFS lo bajó 1,5 dB y el vídeo quedó a -15,7 LUFS).
+    # Un limitador suave y dos pasadas de loudnorm lineal.
+    lim = "alimiter=limit=0.6:attack=2:release=60:level=false"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(crudo), "-af",
+                        f"{lim},loudnorm=I=-14:TP=-3:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
-    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
-    gan = -14.0 - float(m[-1]) if m and float(m[-1]) > -70 else 0.0
-    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(crudo), "-af",
-                        f"volume={gan:.2f}dB,alimiter=limit=0.89:level=false", "-c:a", "pcm_s16le", str(salida)],
+    try:
+        med = json.loads(r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1])
+        af = (f"{lim},loudnorm=I=-14:TP=-3:LRA=11:measured_I={med['input_i']}:measured_TP={med['input_tp']}:"
+              f"measured_LRA={med['input_lra']}:measured_thresh={med['input_thresh']}:offset={med['target_offset']}:"
+              "linear=true,aresample=48000")
+    except (ValueError, KeyError):
+        af = f"{lim},loudnorm=I=-14:TP=-3:LRA=11,aresample=48000"
+    r = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(crudo), "-af", af, "-ar", "48000",
+                        "-c:a", "pcm_s16le", str(salida)],
                        capture_output=True, text=True)
     crudo.unlink()
     if r.returncode:

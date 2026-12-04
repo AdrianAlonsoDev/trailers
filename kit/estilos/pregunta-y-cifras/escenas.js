@@ -1,8 +1,142 @@
+// Estilo pregunta-y-cifras. Este archivo tiene dos partes:
+//  1. window.PreguntaYCifras.piezas(tl, …): las piezas con las que se dibuja el estilo (titular con la
+//     etiqueta resaltada, cifras que caen, recortes de interfaz, anillo, subrayado, pegatina, cursor con
+//     clics, el giro de la etiqueta a la luz y la tele que se apaga). Con ellas está hecha la preview del kit
+//     (el tráiler de la web de tráilers, con voz y una historia). Cómo usarlas: ESTILO.md, «Las piezas».
+//  2. El tráiler que sale de trailer.json con trailer.py (gancho, respuestas y cierre), más abajo.
+// Su css está en estilo.css: el de la parte 1 va todo bajo la clase .historia (en #root).
+
+// ================================================================ 1. las piezas del estilo
+window.PreguntaYCifras = {
+  // tl: la línea de tiempo de GSAP (en pausa). tele: el contenedor de las escenas.
+  // img: { "ruta": { w, h } } con la medida de cada imagen, para recortarla.
+  piezas(tl, { tele, img = {} }) {
+    const $ = (tag, cls, padre, txt) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (txt != null) n.textContent = txt;
+      if (padre) padre.appendChild(n);
+      return n;
+    };
+    const css = (n, o) => { for (const [k, v] of Object.entries(o)) n.style[k] = typeof v === "number" ? v + "px" : v; return n; };
+
+    // una escena: un fondo ("rojo", "noche" o "crema") que se ve de t0 a t1
+    function escena(clase, t0, t1) {
+      const e = $("div", "escena " + clase, tele);
+      const d = $("div", "dentro", e);
+      tl.set(e, { visibility: "visible" }, t0);
+      if (t1 != null) tl.set(e, { visibility: "hidden" }, t1);
+      return d;
+    }
+    // el golpe de imagen: solo al empezar cada escena, con el golpe de la música
+    const golpe = (d, t) => tl.fromTo(d, { scale: 1.05 }, { scale: 1, duration: 0.34, ease: "power3.out", immediateRender: t === 0 }, t);
+
+    // titular: líneas; lo que va entre [corchetes] es la etiqueta resaltada
+    function titular(padre, lineas, { x = 100, y = 90, size = 130, clara = false } = {}) {
+      const n = css($("div", "tit", padre), { left: x, top: y, fontSize: size });
+      const ls = lineas.map((l) => {
+        const s = $("span", "l", n);
+        s._res = [];
+        if (n.children.length > 1 && l.includes("[")) s.classList.add("cr");
+        l.split(/(\[[^\]]+\])/).forEach((p) => {
+          if (!p) return;
+          if (p.startsWith("[")) s._res.push($("span", "res" + (clara ? " clara" : ""), s, p.slice(1, -1)));
+          else s.appendChild(document.createTextNode(p));
+        });
+        return s;
+      });
+      return { n, ls };
+    }
+    const entra = (el, t, dy = 46) =>
+      tl.fromTo(el, { y: dy, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.22, ease: "power3.out" }, t);
+    // la etiqueta entra de golpe y se queda torcida
+    const slam = (el, t, rot = -2.5) =>
+      tl.fromTo(el, { autoAlpha: 0, scale: 1.16, rotation: 2.5, x: -34 }, { autoAlpha: 1, scale: 1, rotation: rot, x: 0, duration: 0.2, ease: "back.out(2)" }, t);
+    const fuera = (el, t, d = 0.14) => tl.to(el, { autoAlpha: 0, duration: d, ease: "power1.in" }, t);
+
+    // un trozo de una imagen real: crop = [x, y, ancho, alto] en px de la imagen; se enseña a w px de ancho.
+    // extra: otras capturas del mismo sitio (el estado después de un clic), apiladas y transparentes
+    function pieza(padre, src, crop, { x, y, w, radio = 26, extra = [] }) {
+      const s = w / crop[2], h = crop[3] * s;
+      const p = css($("div", "pieza", padre), { left: x, top: y, width: w, height: h, borderRadius: radio });
+      const pon = (fuente) => {
+        const J = img[fuente];
+        return css($("img", null, p), { width: J.w * s, height: J.h * s, left: -crop[0] * s, top: -crop[1] * s });
+      };
+      const im = pon(src); im.src = src;
+      p._otras = extra.map((f) => { const o = pon(f); o.src = f; o.style.opacity = 0; return o; });
+      Object.assign(p, { _s: s, _crop: crop, _x: x, _y: y, _w: w, _h: h });
+      return p;
+    }
+    // dónde cae en pantalla un punto de la imagen original de una pieza
+    const punto = (p, ix, iy) => [p._x + (ix - p._crop[0]) * p._s, p._y + (iy - p._crop[1]) * p._s];
+    // una imagen recortada (con transparencia), sin tarjeta
+    function suelta(padre, src, { x, y, h }) {
+      const I = img[src];
+      const im = css($("img", "suelta", padre), { left: x, top: y, height: h, width: (I.w * h) / I.h });
+      im.src = src;
+      return im;
+    }
+    // una cifra que cae, como en la referencia: 110 px, con giro, back.out
+    function cifra(padre, texto, { x, y, size = 56, rot = 3, t, clase = "" }) {
+      const c = css($("div", "chip " + clase, padre, texto), { left: x, top: y, fontSize: size });
+      tl.fromTo(c, { y: -120, rotation: rot * 3, autoAlpha: 0 }, { y: 0, rotation: rot, autoAlpha: 1, duration: 0.34, ease: "back.out(1.8)" }, t);
+      return c;
+    }
+    function anillo(padre, x, y, w, h, t, hasta) {
+      const a = css($("div", "anillo", padre), { left: x - 14, top: y - 12, width: w + 28, height: h + 24 });
+      tl.fromTo(a, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "back.out(2.2)" }, t);
+      if (hasta) fuera(a, hasta);
+      return a;
+    }
+    // el cursor: una sola flecha que va de un clic al siguiente; cada clic cae en el centro de la caja medida.
+    // clics: [{ t, p: [x, y], cambia: [imágenes que se ven desde el clic] }]; desde: { t, p }
+    const FLECHA = '<svg viewBox="0 0 24 24" width="78" height="78"><path d="M4 2 L4 19.2 L8.6 15.1 L11.6 22 L14.6 20.7 L11.7 14 L17.6 14 Z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    function recorrido(padre, clics, desde) {
+      const c = $("div", "cursor", padre);
+      c.innerHTML = FLECHA;
+      const tip = (p) => ({ x: p[0] - 13, y: p[1] - 6.5 });
+      tl.set(c, { autoAlpha: 0, ...tip(desde.p) }, 0);
+      tl.set(c, { autoAlpha: 1 }, desde.t);
+      let prev = desde.t;
+      clics.forEach((k) => {
+        const ir = Math.min(0.34, Math.max(0.16, k.t - prev - 0.1));
+        tl.to(c, { ...tip(k.p), duration: ir, ease: "power3.inOut" }, k.t - 0.05 - ir);
+        tl.to(c, { scale: 0.84, duration: 0.05, ease: "power1.out", transformOrigin: "17% 8%" }, k.t - 0.02);
+        tl.to(c, { scale: 1, duration: 0.1, ease: "power1.out" }, k.t + 0.04);
+        const o = css($("div", "onda", padre), { left: k.p[0], top: k.p[1] });
+        tl.set(o, { autoAlpha: 0 }, 0);
+        tl.fromTo(o, { scale: 0.3, autoAlpha: 0.95 }, { scale: 1.5, autoAlpha: 0, duration: 0.42, ease: "power2.out", immediateRender: false }, k.t);
+        if (k.cambia) k.cambia.forEach((f) => tl.set(f, { opacity: 1 }, k.t));
+        prev = k.t;
+      });
+      return c;
+    }
+    // el giro: la etiqueta clara (crema) de la última frase oscura se abre hasta llenar la pantalla, y esa es la luz.
+    // luz: el segundo en que entra (el pico de la música); otras: lo demás del titular, que se va
+    function giroALaLuz(lab, otras, luz) {
+      tl.to(lab, { color: "rgba(20,18,16,0)", duration: 0.05, ease: "none" }, luz - 0.1);
+      tl.to(lab, { scale: 16, rotation: 0, duration: 0.1, ease: "power3.in", transformOrigin: "45% 50%" }, luz - 0.1);
+      tl.to(otras, { autoAlpha: 0, duration: 0.08 }, luz - 0.08);
+    }
+    // crt-off: la imagen se aplasta en una raya, la raya en un punto, y negro (con el sonido crt-off en t)
+    function apagarTele(T, pt, t, fin) {
+      tl.fromTo(T, { scaleY: 1, filter: "brightness(1)" }, { scaleY: 0.008, filter: "brightness(2.6)", duration: 0.16, ease: "power2.in", immediateRender: false }, t);
+      tl.to(T, { scaleX: 0, duration: 0.16, ease: "power2.in" }, t + 0.17);
+      tl.set(pt, { autoAlpha: 1, scale: 1 }, t + 0.3);
+      tl.to(pt, { scale: 0.15, autoAlpha: 0, duration: fin - 0.12 - (t + 0.34), ease: "power2.in" }, t + 0.34);
+    }
+    return { $, css, escena, golpe, titular, entra, slam, fuera, pieza, punto, suelta, cifra, anillo, recorrido, giroALaLuz, apagarTele };
+  },
+};
+
+// ================================================================ 2. el tráiler desde trailer.json
 // Estilo pregunta-y-cifras: una pregunta enorme, cifras que caen y la app que responde.
 // Todos los tiempos vienen de momentos.py (en window.TRAILER): aquí solo se dibuja y se anima.
 // Una línea de tiempo de GSAP en pausa que HyperFrames recorre fotograma a fotograma; nada de azar.
 (() => {
   const D = window.TRAILER;
+  if (!D) return; // sin trailer.json (la preview usa solo las piezas de arriba)
   const V = D.formato === "vertical";
   const W = D.W, H = D.H;
   const P = D.pulso || 0.5;

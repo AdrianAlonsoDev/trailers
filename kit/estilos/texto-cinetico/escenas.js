@@ -652,11 +652,13 @@
         // (hacia la derecha: la frase está a la izquierda y no se le pasa por encima)
         else tl.to(P.p, { x: `+=${V ? 0 : 820}`, y: `-=${V ? 900 : 240}`, rotationY: ang.rotationY - 24, rotationZ: 6, opacity: 0, duration: 0.5, ease: "power3.in" }, sale - 0.45);
       });
+      const frs = [];
       (e.frases || []).forEach((f) => {
         if (f.oculta) return; // solo pone su voz: lo que dice ya está en pantalla (una etiqueta de la app, por ejemplo)
         const p = f.pos || {};
         const fr = frase(f, capa, { tam: p.tam || 92, grande: !!f.grande, x: p.x != null ? p.x : L.x0, y: p.y != null ? p.y : 300, ancho: p.ancho || 800, lineas: p.lineas || 5, centro: !!p.centro, tiradores: f.tiradores !== false });
         decir(fr, f, { grande: !!f.grande });
+        frs.push(fr);
         if (f.atenua != null) tl.to(fr.n, { opacity: 0.22, duration: 0.25 }, abs(f.atenua));
         if (f.corta) tl.set(fr.n, { opacity: 0 }, abs(f.sale, t1));
         else callar(fr, abs(f.sale, t1 + 0.05));
@@ -666,7 +668,10 @@
         const lz = e.luz;
         const b = lz.desde;
         const llena = abs(lz.llena);
-        const caja = nodo("div", "luz", root);
+        // va en la capa, debajo de la frase: al llenarse de luz, la frase sigue encima y pasa a tinta oscura
+        const caja = nodo("div", "luz", capa);
+        capa.insertBefore(caja, capa.firstChild);
+        caja.style.zIndex = 0;
         const relleno = nodo("i", "relleno", caja);
         relleno.style.background = luzColor;
         for (const [l, t] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
@@ -682,6 +687,7 @@
         tl.set(relleno, { opacity: 1 }, llena - dura);
         tl.set(m1, { opacity: 0 }, llena - dura);
         tl.set(m2, { opacity: 1 }, llena - dura);
+        frs.forEach((fr) => tl.set(fr.n, { color: C.texto }, llena - dura));
         tl.to(caja, { left: 0, top: 0, width: W, height: H, duration: dura, ease: "power3.in" }, llena - dura);
         tl.set(caja, { opacity: 0 }, llena + 0.04);
       }
@@ -788,7 +794,11 @@
     const punto = nodo("i", "punto", root);
     tl.set([negro, punto], { opacity: 0 }, 0);
     tl.set(negro, { opacity: 1 }, t);
-    tl.to([lienzo, hud], { scaleY: 0.006, filter: "brightness(5)", duration: 0.15, ease: "power3.in", transformOrigin: "50% 50%" }, t);
+    // el papel se aplasta con la imagen (si no, el fondo se vuelve negro de golpe)
+    tl.set(lienzo, { backgroundColor: C.fondo }, t);
+    tl.to([lienzo, hud], { scaleY: 0.006, duration: 0.15, ease: "power3.in", transformOrigin: "50% 50%" }, t);
+    // el brillo sube desde 1: desde "none", GSAP empezaba en brightness(0) y salía un fotograma negro
+    tl.fromTo([lienzo, hud], { filter: "brightness(1)" }, { filter: "brightness(5)", duration: 0.15, ease: "power3.in", immediateRender: false }, t);
     tl.to([lienzo, hud], { scaleX: 0.002, duration: 0.18, ease: "power3.in" }, t + 0.15);
     tl.set([lienzo, hud], { opacity: 0 }, t + 0.34);
     tl.set(punto, { opacity: 1, scale: 1 }, t + 0.33);

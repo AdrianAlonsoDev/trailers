@@ -2,7 +2,7 @@
 
 sale del tráiler que hizo Titouan Gillet para Emergent ([el tweet](https://x.com/titouangillet/status/2128551410031907328), 3/12/2026). la idea en una línea: **empieza a oscuras, con planos de cine y una palabra por plano, se funde en blanco y abre a un cielo claro donde tu app flota en tarjetas blancas**. la oscuridad es el problema; el cielo es tu app.
 
-se usa con `"estilo": "cielo"` en `trailer.json`. la muestra completa (quilla) está en `muestra/trailer.json` de la carpeta de trabajo; cópiala y cambia lo tuyo.
+se usa con `"estilo": "cielo"` en `trailer.json`: parte de `plantilla/trailer.json`, pon el estilo y añade los campos de abajo. el motor es `plantilla/trailer.py` y el estilo entero está en `estilos/cielo/`.
 
 ## la receta, para rehacerlo con lo que quieras (hyperframes, remotion, html + ffmpeg o un editor)
 
@@ -81,11 +81,11 @@ ffmpeg -ss 3.0 -i 402.mp4 -t 1.2 -an -vf "scale=1920:1080,fps=30" -c:v libx264 -
 elige los tuyos con este criterio: luz baja y cálida, un solo motivo, mucho espacio negro, y que cada plano diga algo de tu frase (la del robo: un ojo que mira su pantalla, unas manos que trabajan, el mismo ojo que parpadea y lo pierde, alguien solo). **nada de coches ni de calles con tráfico**: Adrián dijo de unos planos de coches que eran "muy normalitos"; el primer plano de la v1 (2017, un edificio con coches pasando) se cambió por eso.
 
 ## el tráiler de la web de tráilers (la preview del kit, 4/12)
-el mismo guion en los seis estilos (`GUION-TRAILER-WEB.md`), montado con la escena libre `montaje`. lo genera `trabajo/trailer-web.py` desde `compartido/` (tiempos, palabras de la voz y cajas del kit) y está en `trailer-web/`.
+es la preview de este estilo en la página del kit: el tráiler de la propia web de tráilers, el mismo guion en todos los estilos. va montado con escenas de `piezas` (abajo): cada pieza lleva sus segundos, sacados de cuándo dice la voz cada palabra, y cada clic, la caja de la tarjeta medida en su captura.
 - **0 a 2,6 s**: el portátil real enorme sobre negro con luz cálida y "os regalo mi portátil." en caja blanca (el fotograma 0 ya es la miniatura); "no es un sorteo" con la etiqueta de la web rehecha grande.
 - **2,6 a 15,35 s, lo oscuro**: un plano de cine por idea con su palabra grande (reloj de arena, alguien a oscuras, manos en el teclado, un reloj, una ventana), y entre medias las tarjetas reales de los tweets sobre negro: el del 19/11, las respuestas de @craviottx y @borjaperfra (una con su "aparece" cada una) y el de Quilla con un aro en sus 125,7 mil. la canción, filtrada; 0,55 s de silencio y "ahora os toca a vosotros." sobre la ventana, que se quema en blanco.
 - **15,35 s, el cielo**: la frase en una píldora blanca, la canción abierta y su pico. la web y el kit en una tarjeta blanca; los títulos van en píldoras blancas con letra azul oscuro de 100 a 130 px, nunca texto suelto sobre el cielo.
-- **el kit**: los pasos 1, 2, 4 y 8 en la misma tarjeta. el cursor "tú" cae en el centro exacto de la caja que da `coordenadas.json` y en ese fotograma se cambia a la captura con esa opción elegida; los clics suenan con la palabra (estilo, canción, voz, monta).
+- **el kit**: los pasos 1, 2, 4 y 8 en la misma tarjeta. el cursor "tú" pulsa dentro de la caja de la tarjeta que se elige, en un hueco que no tape su nombre, y en ese mismo fotograma se cambia a la captura con esa opción elegida: así cada clic marca justo lo que pulsa; los clics suenan con la palabra (estilo, canción, voz, monta).
 - **cierre**: el icono de Adrián (no su foto), @adrian_dev y la dirección en píldora; a los 35,62 s la tele vieja se apaga (la imagen se aplasta en una raya, la raya en un punto) con crt-off.
 - música: **Minimal Emotion, Mixkit 160**, desde su segundo 14,65 (su subida cae en la luz).
 

@@ -245,3 +245,66 @@ body.vertical,
   padding: 0.16em 0.5em 0.12em;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
+
+
+/* ================================================================ 1. las piezas del estilo (window.PreguntaYCifras en escenas.js)
+   La preview del kit (el tráiler de la web de tráilers) se dibuja con esto. Va todo bajo .historia (en #root), así no toca
+   el tráiler que sale de trailer.json. Tres fondos (.rojo, .noche, .crema): el gancho, lo oscuro hasta el giro y la luz. */
+.historia {
+  --rojo: #d8261c;
+  --crema: #f8f6f1;
+  --tinta: #141210;
+  --noche: #1d0609;
+  --luz-noche: #4a0d14;
+  --pastilla: #3a0d13;
+}
+#root.historia { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #000;
+  font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+.historia #tele { position: absolute; inset: 0; transform-origin: 50% 50%; overflow: hidden; }
+.historia .escena { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.historia .dentro { position: absolute; inset: 0; transform-origin: 28% 30%; }
+.historia .rojo { background: var(--rojo); color: var(--crema); }
+.historia .noche { background: radial-gradient(1400px 900px at 88% 6%, var(--luz-noche) 0%, transparent 70%), var(--noche); color: var(--crema); }
+.historia .crema { background: var(--crema); color: var(--tinta); }
+/* titular: mayúsculas, muy gruesas, arriba a la izquierda */
+.historia .tit { position: absolute; font-weight: 900; text-transform: uppercase; line-height: 0.93; letter-spacing: -0.028em; white-space: nowrap; z-index: 5; }
+.historia .tit .l { display: block; transform-origin: 0% 60%; }
+.historia .tit .l + .l { margin-top: 0.04em; }
+.historia .tit .l.cr { margin-top: 0.3em; }
+/* la palabra resaltada: una etiqueta de color fuerte, un poco torcida */
+.historia .res { display: inline-block; padding: 0.06em 0.2em 0.02em; transform-origin: 0% 50%; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+.historia .noche .res, .historia .crema .res { background: var(--rojo); color: var(--crema); }
+.historia .rojo .res { background: var(--tinta); color: var(--crema); }
+.historia .res.clara { background: var(--crema); color: var(--tinta); }
+/* trozos de interfaz real */
+.historia .pieza { position: absolute; overflow: hidden; border-radius: 26px; z-index: 3;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(0, 0, 0, 0.06); background: #fff; }
+.historia .crema .pieza { box-shadow: 0 30px 70px rgba(40, 20, 10, 0.22), 0 0 0 2px rgba(20, 18, 16, 0.08); }
+.historia .pieza img { position: absolute; display: block; max-width: none; }
+.historia .pieza .capa-img { position: absolute; inset: 0; }
+.historia .suelta { position: absolute; display: block; max-width: none; z-index: 3; }
+/* cifras que caen: pastillas en mono */
+.historia .chip { position: absolute; font-family: "Geist Mono", ui-monospace, monospace; font-weight: 700; letter-spacing: -0.01em;
+  color: var(--crema); background: var(--pastilla); border: 2px solid rgba(255, 255, 255, 0.16); border-radius: 18px;
+  padding: 0.2em 0.55em 0.22em; white-space: nowrap; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35); z-index: 2; }
+.historia .chip.grande { z-index: 6; }
+/* marcas sobre la interfaz */
+.historia .anillo { position: absolute; border: 7px solid var(--rojo); border-radius: 18px; z-index: 7; pointer-events: none; }
+.historia .subraya { position: absolute; background: var(--rojo); mix-blend-mode: multiply; z-index: 4; transform-origin: 0% 50%; border-radius: 6px; }
+.historia .subraya.linea { mix-blend-mode: normal; border-radius: 4px; }
+.historia .cursor { position: absolute; width: 78px; height: 78px; z-index: 20; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35)); }
+.historia .onda { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 6px solid var(--rojo); z-index: 19; }
+.historia .pegatina { position: absolute; z-index: 8; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; white-space: nowrap;
+  background: var(--rojo); color: var(--crema); padding: 0.08em 0.24em 0.04em; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); transform-origin: 50% 50%; }
+/* el giro: la etiqueta clara se abre y entra la luz */
+.historia .luz { position: absolute; background: var(--crema); z-index: 30; }
+/* cierre */
+.historia .firma { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 34px; }
+.historia .avatar { width: 176px; height: 176px; border-radius: 50%; overflow: hidden; }
+.historia .avatar img { width: 100%; height: 100%; display: block; }
+.historia .handle { font-family: "Geist Mono", monospace; font-weight: 600; font-size: 76px; letter-spacing: -0.01em; }
+.historia .url { position: absolute; left: 50%; margin-left: -850px; width: 1700px; text-align: center; font-family: "Geist Mono", monospace; font-weight: 700;
+  font-size: 76px; letter-spacing: -0.02em; white-space: nowrap; background: var(--rojo); color: var(--crema);
+  padding: 0.3em 0.6em 0.32em; box-shadow: 0 24px 50px rgba(40, 10, 5, 0.3); }
+.historia .punto { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 40px 18px rgba(255, 255, 255, 0.7); z-index: 50; opacity: 0; }

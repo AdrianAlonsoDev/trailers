@@ -328,3 +328,45 @@ body.vertical,
   letter-spacing: 0.04em;
   color: rgba(245, 245, 247, 0.5);
 }
+
+/* ---------- de lo oscuro a la luz (con una escena de giro) */
+.vineta {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(75% 70% at 50% 48%, transparent 30%, rgba(0, 0, 0, 0.82) 100%);
+  z-index: 30;
+}
+.en-lo-oscuro .a {
+  color: #8d939b;
+}
+.titular.centro {
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+/* ---------- la tele que se apaga al final */
+#fondo,
+#escenario {
+  transform-origin: 50% 50%;
+}
+.tele-blanco {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  z-index: 40;
+}
+.tele-punto {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 40px 18px rgba(255, 255, 255, 0.8);
+  z-index: 50;
+}

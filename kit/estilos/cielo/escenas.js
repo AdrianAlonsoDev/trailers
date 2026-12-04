@@ -743,6 +743,8 @@
     else if (de === "derecha") tl.fromTo(t, { opacity: 1, x: 1300 }, { x: 0, duration: ENTRA, ease: "power3.out", immediateRender: false }, p.desde);
     else if (de === "escala") tl.fromTo(t, { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, p.desde);
     else tl.set(t, { opacity: 1 }, p.desde);
+    // los filtros se animan desde brightness(1): desde "none", GSAP empieza en negro y se ve un parpadeo oscuro
+    if ((p.movs || []).some((m) => m.oscurece != null)) tl.set(t, { filter: "brightness(1)" }, 0);
     (p.movs || []).forEach((m) => {
       const v = {};
       ["x", "y", "scale", "rotation", "opacity"].forEach((k) => { if (m[k] != null) v[k] = m[k]; });
@@ -762,6 +764,7 @@
     const raya = nodo("div", "crt-raya", document.getElementById("root") || capa);
     const t0 = p.en;
     tl.set(raya, { opacity: 0, scaleX: 1, scaleY: 1 }, 0);
+    tl.set(esc, { filter: "brightness(1)" }, 0);
     tl.to(esc, { scaleY: 0.006, filter: "brightness(2.6)", duration: 0.13, ease: "power3.in" }, t0);
     tl.set(esc, { opacity: 0 }, t0 + 0.13);
     tl.set(raya, { opacity: 1 }, t0 + 0.13);

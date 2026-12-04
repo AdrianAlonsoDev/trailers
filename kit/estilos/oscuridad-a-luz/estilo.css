@@ -329,23 +329,20 @@ body.vertical,
   opacity: 0;
 }
 
-/* la mano que tapa la cámara: una sombra enorme y desenfocada con el borde cálido */
+/* la mano que tapa la cámara: una silueta de mano (svg) a contraluz del rojo. escenas.js la mueve con x/y
+   (el centro de la palma), la escala y el desenfoque */
 #palma {
   position: absolute;
-  left: -540px;
-  top: -660px;
-  width: 3000px;
-  height: 2400px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse closest-side at 50% 50%,
-    #000 0 70%,
-    #150504 78%,
-    rgba(110, 34, 18, 0.6) 87%,
-    rgba(190, 90, 50, 0.2) 94%,
-    transparent 100%
-  );
-  filter: blur(36px);
+  left: -500px;
+  top: -920px;
+  width: 1000px;
+  height: 1400px;
+  transform-origin: 500px 920px;
+}
+#palma svg {
+  display: block;
+  width: 1000px;
+  height: 1400px;
 }
 #negro {
   background: #000;
@@ -466,4 +463,31 @@ body.vertical,
   inset: 0;
   background: #fff;
   opacity: 0;
+}
+
+/* ---------- luz clara: con colores.luz claro (papel, crema) y sin opciones.fondo_luz, el texto de la luz
+   va en tinta y el acento en rojo, como en la preview del estilo. escenas.js pone la clase si hace falta */
+.luz-clara .texto-luz,
+.luz-clara #cierre:not(.rojo) .bloque {
+  color: var(--tinta);
+  text-shadow: none;
+}
+.luz-clara .texto-luz .a {
+  color: var(--rojo);
+  text-decoration: none;
+}
+.luz-clara #luz .cabecera {
+  color: var(--tinta);
+  opacity: 0.62;
+  text-shadow: none;
+}
+.luz-clara #luz .velo {
+  display: none;
+}
+.luz-clara #cierre:not(.rojo) .sello .marca .gemelo.luz {
+  background: var(--tinta);
+}
+/* la frase del giro va sobre negro: sigue blanca */
+.luz-clara #mano .texto-luz {
+  color: var(--texto);
 }
