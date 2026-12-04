@@ -94,7 +94,7 @@ h1 .g{display:block;font-size:.58em;line-height:1.06;letter-spacing:-.03em;color
 .btn:hover{transform:translateY(-1px)}
 .btn.b{background:var(--blue);color:#fff;box-shadow:0 10px 22px -8px rgba(26,87,230,.7)}
 .btn.w{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.cdf .btn{flex:1 1 auto}
+.cdf .btn{flex:1 1 auto}.cdp{margin-bottom:26px}.cdp .big{font:500 clamp(34px,9vw,52px)/1 var(--display);letter-spacing:-.03em;color:var(--ink)}.cdp .sub{color:var(--ink2);font-size:16px;line-height:1.4;margin-top:10px}.cdp .btn{margin-top:18px}.btn.k{background:var(--ink);color:#fff}
 .done{display:none;text-align:center;font-family:var(--display);font-weight:500;font-size:clamp(40px,11vw,96px);line-height:1;letter-spacing:-.03em;color:var(--red);margin:22px 0 10px}
 
 /* cinta */
@@ -235,7 +235,10 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .slot.mine .play{right:16px;bottom:52px}
   .pol .w{font-size:15px;bottom:12px}
   .clip{width:20px;height:56px;top:-22px;right:28px}
-  .cd{margin-top:44px}
+  .cd{margin-top:44px;display:grid;grid-template-columns:1.08fr .92fr;column-gap:56px;align-items:center}
+  .cdp{margin-bottom:0}
+  .cdp .big{font-size:clamp(44px,4.6vw,60px)}
+  .cdp .sub{font-size:18px}
   .cdh .l{font-size:14px}.cdh .r{font-size:13.5px}
   .digits{gap:12px;margin-top:20px}
   .dg .k{font-size:12px;margin-top:12px}
@@ -317,8 +320,14 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 </div>
 
 <div class="cd" id="cd">
+  <div class="cdp" id="cdp">
+    <p class="big">ya puedes participar</p>
+    <p class="sub">respondiendo al tweet del anuncio con tu tráiler</p>
+    <a class="btn k" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">dejar mi tráiler</a>
+  </div>
+  <div class="cdk">
   <div class="cdh">
-    <div class="l"><span class="dot"></span><span id="cdl">recursos en</span></div>
+    <div class="l"><span class="dot"></span><span id="cdl">el kit de tráilers sale en</span></div>
     <div class="r" id="cdr">sábado · 00:00</div>
   </div>
   <div class="digits" id="digits">
@@ -330,8 +339,8 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   </div>
   <div class="done" id="done">ya ha empezado</div>
   <div class="cdf">
-    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261206T225900Z&details=S%C3%A1bado%2000%3A00%20recursos.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
-    <a class="btn w" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">ir al tweet</a>
+    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261206T225900Z&details=S%C3%A1bado%2000%3A00%20kit%20de%20tr%C3%A1ilers.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+  </div>
   </div>
 </div>
 
@@ -409,14 +418,14 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 
 <div class="bar" id="bar">
   <div class="bl"><span class="dot"></span><span class="bt" id="bt">--:--:--</span></div>
-  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261206T225900Z&details=S%C3%A1bado%2000%3A00%20recursos.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261206T225900Z&details=S%C3%A1bado%2000%3A00%20kit%20de%20tr%C3%A1ilers.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
   <a class="btn w" id="bgo" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">ir al tweet</a>
 </div>
 
 <script>
 // cuenta atrás hasta el sábado 5/12/2026 a las 00:00 de Madrid
 var HITOS = [
-    {t:"2026-12-05T00:00:00+01:00", l:"recursos en", r:"sábado · 00:00"},
+    {t:"2026-12-05T00:00:00+01:00", l:"el kit de tráilers sale en", r:"sábado · 00:00"},
   {t:"2026-12-06T23:59:00+01:00", l:"se cierra en", r:"domingo · 23:59"}
 ];
 function objetivo(){ for (var i=0;i<HITOS.length;i++){ if (new Date(HITOS[i].t).getTime() > Date.now()) return HITOS[i]; } return null; }
@@ -432,6 +441,7 @@ function tic(){
     el("done").style.display="block";
     el("done").textContent="se ha cerrado. el lunes, los 4 finalistas";
     el("cdl").textContent="cerrado";
+    el("cdp").style.display="none";
     var c = document.querySelectorAll(".calbtn");
     for (var i=0;i<c.length;i++) c[i].style.display="none";
     el("bt").textContent="ya ha empezado";
