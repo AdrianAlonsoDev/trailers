@@ -176,7 +176,7 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 .fb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn.sh{background:var(--ink);color:#fff}
 .lk li{position:relative;padding:5px 0 5px 18px;font-size:15px;line-height:1.35;color:var(--ink2)}
-.lk li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--hot)}
+.lk li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--hot)}.lk.op .ob{min-height:0;background:#2b8fe6}.lk.op .ob img{filter:none;width:100%;height:100%;object-fit:contain;-webkit-mask-image:none;mask-image:none}.lk.op .badge{color:#0b7a3b;background:#e2f5e9}.lk.op li a{color:var(--ink);text-decoration:underline;text-decoration-color:#cfc8b8;text-underline-offset:3px}
 
 /* tráilers de la comunidad */
 .g8{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
@@ -260,7 +260,10 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .pic{grid-area:pic}.pic img{width:100%;max-width:540px}
   .tx{grid-area:tx;align-self:end}
   .note{grid-area:note;align-self:start;max-width:440px;margin:0}
-  .locks{grid-template-columns:1fr;gap:18px;margin-top:30px}
+  .locks{grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  .lk.op{order:2}
+  .lk.op .ob img{object-fit:cover}
+  .locks .lk{grid-template-columns:150px 1fr}
   .lk{grid-template-columns:190px 1fr}
   .lk .ob img{width:78%}
   .lk .bd{padding:24px 26px 26px}
@@ -373,6 +376,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 <section id="recursos">
   <h2>recursos</h2>
   <div class="locks">
+    <div class="lk op"><a class="ob" href="https://x.com/adrian_dev/status/2127428569802371189" target="_blank" rel="noopener" aria-label="ver cómo hice el tráiler de quilla"><img class="obj" src="img/quilla.jpg" alt="" loading="lazy" decoding="async"></a><div class="bd"><span class="badge">ya disponible</span><h3>cómo hice el tráiler de quilla</h3><ul><li><a href="https://x.com/adrian_dev/status/2127428569802371189" target="_blank" rel="noopener">el tweet de cómo lo hice</a></li><li><a href="https://adrianalonsodev.github.io/quilla/#trailer" target="_blank" rel="noopener">la web, paso a paso</a></li><li><a href="https://github.com/AdrianAlonsoDev/quilla/tree/main/trailer" target="_blank" rel="noopener">el código: vídeo en html, mezcla, guion y autoprompter</a></li><li><a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">hecho con hyperframes</a></li></ul></div></div>
     <div class="lk"><div class="ob"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i></div><div class="bd"><span class="badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> se abre el sábado a las 00:00</span><ul><li>un kit nuevo para hacer tráilers</li><li>pensado para que sean originales y enganchen</li><li>listo para pasárselo a tu agente</li><li>no hace falta esperarlo: puedes empezar ya</li></ul></div></div>
   </div>
   
