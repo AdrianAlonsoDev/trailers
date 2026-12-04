@@ -142,7 +142,9 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 .pic{position:relative;display:grid;place-items:center}
 .pic img{width:min(100%,460px)}
 .pic .ej{right:6px;bottom:10px}
-.spec{font-family:var(--display);font-weight:500;font-size:clamp(30px,8.4vw,46px);line-height:1.05;letter-spacing:-.03em}
+.spec{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.spec li{display:flex;align-items:center;gap:.4em;font-family:var(--display);font-weight:500;font-size:clamp(26px,7.2vw,40px);line-height:1.05;letter-spacing:-.03em}
+.spec li::before{content:"";flex:none;width:.3em;height:.3em;border-radius:50%;background:var(--red)}
 .receipt{margin-top:20px;background:#0b0b14;border:2px solid var(--violet);border-radius:16px;padding:18px 20px;color:#e9e9f2;font:500 14.5px var(--mono);transform:rotate(-1.6deg);box-shadow:0 0 0 6px rgba(125,92,255,.16),0 24px 40px -16px rgba(20,10,40,.5)}
 .receipt .r{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
 .receipt .r b{color:#fff;font-weight:700}
@@ -258,7 +260,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .pic{grid-area:pic}.pic img{width:100%;max-width:540px}
   .tx{grid-area:tx;align-self:end}
   .note{grid-area:note;align-self:start;max-width:440px;margin:0}
-  .locks{grid-template-columns:1.35fr 1fr;gap:18px;margin-top:30px}
+  .locks{grid-template-columns:1fr;gap:18px;margin-top:30px}
   .lk{grid-template-columns:190px 1fr}
   .lk .ob img{width:78%}
   .lk .bd{padding:24px 26px 26px}
@@ -325,7 +327,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   </div>
   <div class="done" id="done">ya ha empezado</div>
   <div class="cdf">
-    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20la%20condici%C3%B3n%20y%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
     <a class="btn w" href="https://x.com/adrian_dev" target="_blank" rel="noopener">ir a @adrian_dev</a>
   </div>
 </div>
@@ -343,7 +345,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   <div class="tl">
     <article class="ev" data-t="2026-12-04T13:00:00+01:00"><img class="obj" src="img/megaphone.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span><span class="dia" data-d="2026-12-04">viernes</span> · 13:00</span><span class="st"></span></div><h3>el anuncio</h3><p>se participa respondiendo a ese tweet. es el fijado en <a href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a>.</p></div></article>
     <article class="ev" data-t="2026-12-04T21:00:00+01:00"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span><span class="dia" data-d="2026-12-04">viernes</span> · 21:00</span><span class="st"></span></div><h3>publico los recursos</h3><p>el código del tráiler de quilla, trucos y prompts para copiar a vuestro agente.</p></div></article>
-    <article class="ev" data-t="2026-12-05T00:00:00+01:00"><img class="obj" src="img/clapper.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>sábado · 00:00</span><span class="st"></span></div><h3>digo la condición y empieza</h3><p>desde aquí cuentan los tráilers.</p></div></article>
+    <article class="ev" data-t="2026-12-05T00:00:00+01:00"><img class="obj" src="img/clapper.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>sábado · 00:00</span><span class="st"></span></div><h3>empieza</h3><p>desde aquí cuentan los tráilers.</p></div></article>
     <article class="ev" data-t="2026-12-06T23:59:00+01:00"><img class="obj" src="img/popcorn.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>domingo · 23:59</span><span class="st"></span></div><h3>se cierra</h3><p>hasta aquí se pueden subir.</p></div></article>
     <article class="ev" data-t="2026-12-07T19:00:00+01:00"><img class="obj" src="img/ballot.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>lunes · 19:00</span><span class="st"></span></div><h3>elijo 4 finalistas</h3><p>a las 19:00 abro una encuesta de 24 h y votáis vosotros.</p></div></article>
     <article class="ev"><img class="obj" src="img/gift.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>el que gane</span><span class="st"></span></div><h3>se lo llevo en mano</h3><p>gana el más votado. el portátil se lo doy yo.</p></div></article>
@@ -358,7 +360,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
       <p><b>qué:</b> el tráiler de tu app (máx. 90 s) y una línea de qué hace</p>
       <p><b>dónde:</b> respondiendo al tweet del anuncio, el fijado en <a href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a></p>
       <p><b>cuándo:</b> solo cuentan los que se suban desde el sábado a las 00:00</p>
-      <p><b>cuál:</b> nuevo o uno que ya tengas, con la condición y que se vea la app</p>
+      <p><b>cuál:</b> nuevo o uno que ya tengas, que se vea la app</p>
       <p><b>cuántos:</b> uno por persona</p>
       <p><b>con qué:</b> cualquier herramienta. ia, código, editor</p>
       <p><b>quién:</b> solo gente que viva en españa. el portátil lo llevo yo en mano</p>
@@ -367,7 +369,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
     </div>
     <div class="gcal">
       <div class="gt"><span class="sq"></span><div><div class="tt">competición de tráilers</div><p class="gd"><b>cuándo:</b> del sábado 5/12 a las 00:00 al domingo 6/12 a las 23:59, hora peninsular</p></div></div>
-      <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20la%20condici%C3%B3n%20y%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+      <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
     </div>
   </div>
 </section>
@@ -378,7 +380,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   <div class="prize">
     <figure class="pic"><a href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener" aria-label="ver el tweet donde regalo el portátil"><img src="img/hp.png" alt="mi portátil hp" width="1000" height="1008" loading="lazy" decoding="async"></a></figure>
     <div class="tx">
-      <div class="spec">hp, i7 de 13ª, 16 gb de ram, casi sin uso.</div>
+      <ul class="spec"><li>hp laptop 15</li><li>i7 de 13ª generación</li><li>16 gb de ram</li></ul>
       <div class="receipt">
         <div class="r"><span>premio</span><b>1 portátil</b></div>
         <div class="r"><span>sorteo</span><b>no</b></div>
@@ -396,7 +398,6 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   <h2>para que nadie empiece de cero</h2>
   <div class="locks">
     <div class="lk"><div class="ob"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i></div><div class="bd"><span class="badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> se abre <span class="dia" data-d="2026-12-04">el viernes</span> a las 21:00</span><h3>los recursos</h3><ul><li>el código del tráiler de quilla</li><li>trucos</li><li>prompts para tu agente</li></ul></div></div>
-    <div class="lk"><div class="ob"><img class="obj" src="img/gift.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i></div><div class="bd"><span class="badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> sábado · 00:00</span><h3>la condición</h3><p>lo que tiene que llevar tu tráiler. se dice el sábado a las 00:00.</p></div></div>
   </div>
   <div class="cr">
     <div class="crh">y lo que me pasasteis el 19 de noviembre, cuando <a href="https://x.com/adrian_dev/status/2123476640659550399" target="_blank" rel="noopener">pregunté cómo se hacían</a></div>
@@ -439,7 +440,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 
 <div class="bar" id="bar">
   <div class="bl"><span class="dot"></span><span class="bt" id="bt">--:--:--</span></div>
-  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20la%20condici%C3%B3n%20y%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T200000Z/20261206T225900Z&details=21%3A00%20recursos.%20S%C3%A1bado%2000%3A00%20empieza.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
   <a class="btn w" id="bgo" href="https://x.com/adrian_dev" target="_blank" rel="noopener">ir a @adrian_dev</a>
 </div>
 
@@ -447,7 +448,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 // cuenta atrás hasta el sábado 5/12/2026 a las 00:00 de Madrid
 var HITOS = [
   {t:"2026-12-04T21:00:00+01:00", l:"recursos en", r:"hoy · 21:00 · abro los recursos"},
-  {t:"2026-12-05T00:00:00+01:00", l:"empieza en", r:"sábado 5/12 · 00:00 · digo la condición"},
+  {t:"2026-12-05T00:00:00+01:00", l:"empieza en", r:"sábado 5/12 · 00:00 · empieza"},
   {t:"2026-12-06T23:59:00+01:00", l:"se cierra en", r:"domingo 6/12 · 23:59 hora peninsular"}
 ];
 function objetivo(){ for (var i=0;i<HITOS.length;i++){ if (new Date(HITOS[i].t).getTime() > Date.now()) return HITOS[i]; } return null; }
