@@ -580,6 +580,10 @@
         const ini = { ...p0, ...ang, transformOrigin: "50% 50%", opacity: entra === "ya" || entra === "dibuja" ? 1 : 0 };
         if (entra === "angulo") Object.assign(ini, ENTRA, { x: p0.x + 420, y: p0.y + 520 });
         if (entra === "dibuja") ini.clipPath = "inset(-5% 100% -5% -5%)";
+        // "recorte" en una toma: solo se ve esa zona de la imagen (como un marco recortado en el lienzo)
+        const inset = (r) => (r ? `inset(${r[1]}px ${P.w - r[0] - r[2]}px ${P.h - r[1] - r[3]}px ${r[0]}px)` : "inset(0px 0px 0px 0px)");
+        const conRecorte = tomas.some((tm) => tm.recorte);
+        if (conRecorte && entra !== "dibuja") ini.clipPath = inset(tomas[0].recorte);
         tl.set(P.p, ini, 0);
         if (entra === "angulo") {
           // entra en ángulo desde abajo a la derecha y se asienta
@@ -596,6 +600,7 @@
         tomas.slice(1).forEach((tm) => {
           const at = abs(tm.en);
           const dest = pose(tm);
+          if (conRecorte) dest.clipPath = inset(tm.recorte);
           if (tm.corte) tl.set(P.p, dest, at);
           else tl.to(P.p, { ...dest, duration: tm.dur || 0.6, ease: tm.ease || "expo.inOut" }, at);
           if (tm.opacidad != null) tl.to(P.p, { opacity: tm.opacidad, duration: 0.3 }, at);
@@ -639,7 +644,9 @@
           tl.fromTo(K.onda, { opacity: 0.9, scale: 0.4 }, { opacity: 0, scale: 1.5, duration: 0.5, ease: "power2.out", immediateRender: false }, at);
           if (cd.estado != null && P.imgs[cd.estado]) P.imgs.forEach((img, i) => tl.set(img, { opacity: i === cd.estado || i === 0 ? 1 : 0 }, at));
         });
-        // sale: volando hacia arriba a la izquierda, o en seco
+        // "cambios": la imagen pasa a otro de sus estados sin que nadie pulse (un reloj que corre, por ejemplo)
+        (pd.cambios || []).forEach((cd) => P.imgs.forEach((img, i) => tl.set(img, { opacity: i === cd.estado || i === 0 ? 1 : 0 }, abs(cd.en))));
+        // sale: volando hacia arriba a la derecha, o en seco
         if (S) tl.to(S, { opacity: 0, duration: 0.15 }, sale - 0.3);
         if ((pd.salida || "vuela") === "corte") tl.set(P.p, { opacity: 0 }, sale);
         // (hacia la derecha: la frase está a la izquierda y no se le pasa por encima)
@@ -714,9 +721,9 @@
     // cierre: la firma (logo y nombre), la frase y el enlace que se escribe solo en un campo
     cierre(e, capa) {
       const t0 = e.inicio;
-      const tamN = Math.min(V ? 170 : 200, Math.round((W - 240) / (0.56 * (D.app.nombre || "").length + (D.app.logo ? 1.1 : 0))));
+      const tamN = guion.tam_firma || Math.min(V ? 170 : 200, Math.round((W - 240) / (0.56 * (D.app.nombre || "").length + (D.app.logo ? 1.1 : 0))));
       const firma = nodo("div", "firma", capa);
-      Object.assign(firma.style, { fontSize: `${tamN}px`, left: "50%", top: `${V ? 620 : 250}px` });
+      Object.assign(firma.style, { fontSize: `${tamN}px`, left: "50%", top: `${guion.y_firma || (V ? 620 : 250)}px` });
       tl.set(firma, { xPercent: -50 }, 0);
       const fm = nodo("span", "w", firma);
       Object.assign(fm.style, { display: "inline-flex", alignItems: "center", gap: "0.22em", overflow: "hidden", padding: "0.06em 0.04em 0.14em" });
@@ -737,10 +744,10 @@
       });
       if (D.app.enlace) {
         const txt = D.app.enlace;
-        const tam = V ? 40 : 58;
+        const tam = guion.tam_enlace || (V ? 40 : 58); // "tam_enlace": más grande si se tiene que leer en el móvil
         const ancho = Math.min(W - 120, Math.round(txt.length * tam * 0.6 + tam * 4.6));
         const campo = nodo("div", "campo", capa);
-        Object.assign(campo.style, { left: `${(W - ancho) / 2}px`, top: `${V ? 1040 : 660}px`, width: `${ancho}px`, height: `${tam * 2.5}px`, fontSize: `${tam}px`, paddingLeft: `${tam * 0.9}px` });
+        Object.assign(campo.style, { left: `${(W - ancho) / 2}px`, top: `${guion.y_enlace || (V ? 1040 : 660)}px`, width: `${ancho}px`, height: `${tam * 2.5}px`, fontSize: `${tam}px`, paddingLeft: `${tam * 0.9}px` });
         for (const [l, t] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
           const q = nodo("i", "esq", campo);
           Object.assign(q.style, { left: `${l ? ancho - 7 : -7}px`, top: `${t ? tam * 2.5 - 7 : -7}px` });

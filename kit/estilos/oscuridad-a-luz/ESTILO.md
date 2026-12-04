@@ -8,7 +8,9 @@ sale del [tráiler de quilla](https://adrianalonsodev.github.io/quilla/#trailer)
 "estilo": "oscuridad-a-luz"
 ```
 
-la muestra está en `muestra/` (quilla, 14,8 s): `trailer.json`, las capturas y el mp4.
+la preview del estilo en la página del kit es el tráiler de la web de tráilers (37,65 s): `muestra/trailer-web-oscuridad-a-luz.mp4`, montado con `trailer-web/construir.py` sobre el guion común. ahí la luz es el papel de la propia web, lo oscuro es el punto rojo del icono de adrián latiendo despacio, y la mano es una silueta con dedos y pulgar a contraluz del rojo que tapa la cámara justo antes del giro.
+
+la muestra antigua (quilla, 14,8 s) sigue en `muestra/` con su `trailer.json` y explica la receta de abajo, pero ya no es la preview.
 
 ## qué se ve, segundo a segundo (muestra de 14,8 s)
 

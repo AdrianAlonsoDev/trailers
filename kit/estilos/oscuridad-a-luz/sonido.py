@@ -226,7 +226,7 @@ def mezclar(carpeta, plan, salida, kit):
     crudo = salida.with_name("mezcla-cruda.wav")
     cmd = ["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex", ";".join(cadenas),
            "-map", "[out]", "-ac", "2", "-ar", "48000", "-c:a", "pcm_f32le", str(crudo)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = kit.ffmpeg(cmd, "mezclando el sonido")  # -nostdin, 90 s y hasta 3 intentos
     if r.returncode:
         raise kit.Fallo("ffmpeg no ha podido mezclar el sonido:\n" + r.stderr[-1500:])
     # el volumen final, como en trailer.py: -14 LUFS sin aplastar la mezcla
