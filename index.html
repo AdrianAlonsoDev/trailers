@@ -179,16 +179,39 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 .lk li{position:relative;padding:5px 0 5px 18px;font-size:15px;line-height:1.35;color:var(--ink2)}
 .lk li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:7px;border-radius:50%;background:var(--hot)}.lk.op .ob{min-height:0;background:#2b8fe6}.lk.op .ob img{filter:none;width:100%;height:100%;object-fit:contain;-webkit-mask-image:none;mask-image:none}.lk.op .badge{color:#0b7a3b;background:#e2f5e9}.lk.op li a{color:var(--ink);text-decoration:underline;text-decoration-color:#cfc8b8;text-underline-offset:3px}
 
-/* fotogramas: un trozo de película con el momento fuerte de cada tráiler */
-.film{position:relative;display:block;background:#151413;border-radius:7px;padding:16px 9px;box-shadow:0 18px 32px -16px rgba(30,22,8,.55),0 2px 5px rgba(0,0,0,.08);text-decoration:none;color:#fff}
-.film::before,.film::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:radial-gradient(closest-side,rgba(248,246,241,.9) 62%,transparent 74%) 0 0/13px 6px repeat-x}
-.film::before{top:5px}.film::after{bottom:5px}
-.film img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;background:#26241f}
-.fn{position:absolute;left:10px;top:2px;font:700 9.5px/12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#f2c14e;background:#151413;padding:0 6px}
-.fn.me{color:#fff;background:var(--red);border-radius:3px}
-.pl{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(15,15,15,.8);color:#fff;display:grid;place-items:center;font:700 14px var(--sans);padding-left:3px;box-shadow:0 0 0 1.5px rgba(255,255,255,.4),0 10px 22px rgba(0,0,0,.35);opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s}
-.rl:hover .pl,.rl:focus-visible .pl,.film:hover .pl,.film:focus-visible .pl{opacity:1;transform:none}
-.who{font:500 12px var(--mono);letter-spacing:.01em;color:var(--mut)}
+/* cada tráiler, dentro de su tweet */
+.tws{display:grid;gap:20px;margin-top:26px}
+.twc{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 16px 12px;box-shadow:0 16px 30px -18px rgba(60,45,20,.38),0 1px 3px rgba(0,0,0,.04);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+a.twc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.twh{display:flex;align-items:center;gap:10px;min-width:0}
+.av{flex:none;width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--tint)}
+.av.me{display:grid;place-items:center;background:#0b0b0f}
+.av.me::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--hot)}
+.twn{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.twn b{display:flex;align-items:center;gap:4px;min-width:0;font:600 15px var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.twn b svg{flex:none;width:16px;height:16px;color:var(--blue)}
+.twn>span{font:500 12px var(--mono);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{flex:none;margin-left:auto;align-self:flex-start;font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:5px 8px 4px}
+.tag.me{color:#fff;background:var(--red);border-color:var(--red)}
+.tag.on{color:var(--red);border-color:#f1c9c5}
+.twb{margin-top:10px;min-height:calc(15px*1.42*4)}
+.rto{font-size:13.5px;line-height:1.42;color:var(--mut)}
+.at{color:var(--blue)}
+.twt{font-size:15px;line-height:1.42;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.rto+.twt{-webkit-line-clamp:3}
+.twm{position:relative;margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1b1a18}
+.twm img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.twd{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:7px;background:rgba(15,15,15,.8);color:#fff;border-radius:99px;padding:4px 10px 4px 4px;font:600 12px/1 var(--mono);letter-spacing:.02em}
+.twd i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--ink);font:700 9px var(--sans);font-style:normal;padding-left:2px;transition:background .2s,color .2s}
+a.twc:hover .twd i{background:var(--red);color:#fff}
+.twf{display:flex;justify-content:space-between;gap:6px;margin-top:12px;padding:0 2px;font:500 12.5px var(--mono);color:var(--mut)}
+.twf span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.twf svg{width:17px;height:17px}
+.snap{margin-top:14px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.wait,.join{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;border:1.5px dashed #cdc6b6;border-radius:20px;padding:22px 18px;text-align:center}
+.ghost{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.ghost i{display:grid;place-items:center;aspect-ratio:3/4;border:1.5px dashed #cdc6b6;border-radius:10px;font:700 22px/1 var(--mono);font-style:normal;color:#cdc6b6}
+.wait p{margin-top:10px;font:500 24px/1.05 var(--display);letter-spacing:-.025em;color:var(--mut)}
 
 /* participantes */
 .pzh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -197,32 +220,10 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 @keyframes pzp{0%{box-shadow:0 0 0 0 rgba(216,38,28,.5)}70%{box-shadow:0 0 0 9px rgba(216,38,28,0)}100%{box-shadow:0 0 0 0 rgba(216,38,28,0)}}
 .pzc{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 9px}
 .closed .pzl{color:var(--mut)}.closed .pzl i{animation:none;background:var(--mut)}.closed .join{display:none}
-.pz{display:grid;gap:18px;margin-top:24px}
-.pc{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:10px 10px 18px;box-shadow:var(--shadow);min-width:0}
-.pc .film{border-radius:14px}
-.pb{display:flex;flex-direction:column;flex:1;padding:16px 8px 0}
-.pn{font:500 32px/1 var(--display);font-variation-settings:"opsz" 96;letter-spacing:-.03em}
-.pq{font-size:16px;line-height:1.4;color:var(--ink2);margin-top:8px;text-wrap:balance}
-.pm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:16px}
-.btn.sm{padding:9px 15px;font-size:14px}
-.pc.join{background:transparent;box-shadow:none;border:1.5px dashed #cdc6b6;align-items:center;justify-content:center;text-align:center;padding:30px 22px;gap:6px}
 .jn{font:700 46px/1 var(--mono);letter-spacing:-.04em;color:#cdc6b6}
 .join h3{font:500 30px/1.05 var(--display);letter-spacing:-.03em;margin-top:6px}
 .join p{color:var(--ink2);font-size:15px;line-height:1.4}
 .join .btn{margin-top:14px}
-
-/* tráilers de la comunidad */
-.reels{display:grid;gap:30px;margin-top:26px}
-.rl{display:block;min-width:0;text-decoration:none;color:var(--ink);transition:transform .2s}
-.rl:nth-child(odd){transform:rotate(-.6deg)}.rl:nth-child(even){transform:rotate(.5deg)}
-.rl:hover{transform:translateY(-4px)}
-.rc{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:14px 4px 0}
-.rn{font:500 24px/1.05 var(--display);font-variation-settings:"opsz" 72;letter-spacing:-.025em}
-.rl .rn::after{content:" ↗";font:500 15px var(--sans);color:var(--red)}
-.ghost{border:1.5px dashed #cdc6b6;border-radius:7px;padding:14.5px 7.5px}
-.ghost>div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;aspect-ratio:3/1}
-.ghost i{display:grid;place-items:center;border:1.5px dashed #cdc6b6;border-radius:4px;font:700 22px/1 var(--mono);font-style:normal;color:#cdc6b6}
-.wait .rn{color:var(--mut)}
 
 /* origen */
 .origin{display:grid;gap:22px;margin-top:14px}
@@ -305,27 +306,25 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .lk .bd{padding:24px 26px 26px}
   .lk h3{font-size:21px}
   .lk li{font-size:16px}
-  .pz{grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
-  .pz>.pc:first-child:nth-last-child(2){grid-column:span 2}
-  .pn{font-size:40px}
-  .pq{font-size:17px}
-  .pc.join{padding:34px 26px}
+  .tws{grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
   .join h3{font-size:34px}
-  .reels{grid-template-columns:repeat(3,1fr);gap:44px 28px;margin-top:34px}
-  .rl:nth-child(3n+1){transform:rotate(-1deg)}.rl:nth-child(3n+2){transform:rotate(.8deg)}.rl:nth-child(3n){transform:rotate(-.4deg)}
-  .rl:hover{transform:translateY(-4px)}
-  .rn{font-size:26px}
   .origin{grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:20px}
   .final{margin-top:110px;padding:76px 30px 72px}
   .final::before,.final::after{width:46px;height:46px;margin-top:-23px}
   .final::before{left:-23px}.final::after{right:-23px}
 }
-@media(min-width:600px) and (max-width:899px){.reels,.pz{grid-template-columns:1fr 1fr;gap:34px 22px}}
-@media(min-width:600px){.ghost>div{aspect-ratio:16/9}}
+@media(min-width:600px) and (max-width:899px){.tws{grid-template-columns:1fr 1fr;gap:22px}}
 @media(prefers-reduced-motion:reduce){.tk,.sep,.dot,.pzl i{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-re" viewBox="0 0 24 24"><path d="M4.5 5.5h15v10.5h-9l-4.5 3.5v-3.5h-1.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rt" viewBox="0 0 24 24"><path d="M4 11V8.5A2.5 2.5 0 0 1 6.5 6H18m0 0-3-3m3 3-3 3M20 13v2.5a2.5 2.5 0 0 1-2.5 2.5H6m0 0 3 3m-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lk" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vw" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V5M15 20v-9M20 20v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-v" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 <div class="wrap">
 
 <header class="top">
@@ -431,39 +430,50 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   
 </section>
 
+<section id="comunidad">
+  <h2>tráilers de la comunidad</h2>
+  <div class="tws">
+    <a class="twc" href="https://x.com/JustMicrock/status/2125624656132468805" target="_blank" rel="noopener" aria-label="ver el tráiler de openvector, de @JustMicrock, en x"><div class="twh"><img class="av" src="img/a-JustMicrock.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Microck<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@JustMicrock · 25 nov</span></span><span class="tag">01</span></div><div class="twb"><p class="twt">converting logos or assets to SVG usually means uploading files to a bad paid web tool or fightning messy output from free tracers
+
+introducing openvector
+
+run a command or open the native desktop app to trace images into clean and editable vectors locally</p></div><div class="twm"><img src="img/p-openvector.webp" alt="portada del tráiler de openvector: el logo, el nombre y «turn any image into clean vectors.»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:26</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>58</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>131</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>2 mil</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>73,7 mil</span></div></a>
+    <a class="twc" href="https://x.com/disamdev/status/2124178078725177472" target="_blank" rel="noopener" aria-label="ver el tráiler de reforma digital, de @disamdev y @hugojm_, en x"><div class="twh"><img class="av" src="img/a-disamdev.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Samuel<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@disamdev · 21 nov</span></span><span class="tag">02</span></div><div class="twb"><p class="twt">Introducing Reforma Digital MCPs 🚄🇪🇸
+
+Hace unos días <span class="at">@luisgonzaleznf</span> sacó Renfe CLI y me quedé dándole vueltas a cómo hacer que cualquier agente tenga eso siempre a mano, sin instalar nada en el ordenador ni depender de que tenga terminal</p></div><div class="twm"><img src="img/p-reforma.webp" alt="portada del tráiler de reforma digital: «introducing reforma digital mcps, una biblioteca de mcps para el ciudadano»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:26</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>64</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>173</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>1 mil</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>149,7 mil</span></div></a>
+    <a class="twc" href="https://x.com/borjaperfra/status/2123828378247495905" target="_blank" rel="noopener" aria-label="ver el tráiler del backoffice de @borjaperfra en x"><div class="twh"><img class="av" src="img/a-borjaperfra.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Borja Perez<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@borjaperfra · 20 nov</span></span><span class="tag">03</span></div><div class="twb"><p class="twt">👷‍♂️ Me he creado un backoffice para hacer mis movidas de freelance (1 unidad de proyecto) y lo he hecho open-source.
+
+Hace 10 años, cuando monté un estudio de diseño siempre quería tener mi espacio para cada cliente</p></div><div class="twm"><img src="img/p-backoffice.webp" alt="portada del tráiler del backoffice: «un backoffice para tus tareas administrativas de freelance. y open source.»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:45</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>17</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>20</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>142</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>19,2 mil</span></div></a>
+    <a class="twc" href="https://x.com/luisgonzaleznf/status/2123428629560320247" target="_blank" rel="noopener" aria-label="ver el tráiler de renfe cli, de @luisgonzaleznf, en x"><div class="twh"><img class="av" src="img/a-luisgonzaleznf.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Luis González<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@luisgonzaleznf · 19 nov</span></span><span class="tag">04</span></div><div class="twb"><p class="twt">Introducing Renfe CLI 🚅🚀🥳
+
+El ciudadano promedio español sufre navegar la web de la Renfe al menos un par de veces al año. Hoy eso se acabó</p></div><div class="twm"><img src="img/p-renfe.webp" alt="portada del tráiler de renfe cli: «renfe-cli, renfe desde la terminal, para ti y para tu agente»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:05</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>64</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>110</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>676</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>60,8 mil</span></div></a>
+    <div class="wait" aria-label="huecos 05, 06 y 07: próximamente"><div class="ghost" aria-hidden="true"><i>05</i><i>06</i><i>07</i></div><p>próximamente</p></div>
+    <a class="twc" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla, el mío, en x"><div class="twh"><span class="av me" aria-hidden="true"></span><span class="twn"><b>💻<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@adrian_dev · 29 nov</span></span><span class="tag me">el mío</span></div><div class="twb"><p class="twt">me han robado un proyecto y os dejé decidir qué hacía con ellos
+
+ganó subirlo gratis para todos, por mayoría absoluta
+
+hoy cumplo lo votado (alguien tenía que hacerlo :)
+
+aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div class="twm"><img src="img/p-quilla.webp" alt="portada del tráiler de quilla: «y hoy os lo regalo entero.» sobre un cielo azul, con el logo de quilla" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:53</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>37</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>117</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>1 mil</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>125,7 mil</span></div></a>
+  </div>
+  <p class="snap">cifras de x a 4 dic, 17:18</p>
+</section>
+
 <section id="participantes">
   <div class="pzh"><span class="pzl" id="pzl"><i aria-hidden="true"></i><span>en juego</span></span><span class="pzc" id="pzc">1 tráiler</span></div>
   <h2>participantes</h2>
   <p class="sub">los tráilers que vais dejando en el <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">tweet del anuncio</a>, hasta el domingo a las 23:59.</p>
-  <div class="pz">
-    <!-- para sumar una participación: copia este article antes de la tarjeta .join y cambia número, fotograma (img/f-*.webp, 960x540), app, su frase literal, @usuario, fecha y enlace -->
-    <article class="pc">
-      <a class="film" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener" aria-label="ver el tráiler de spainos, de @nicomenax, en x"><img src="img/f-spainos.webp" alt="fotograma del tráiler de spainos: el mapa de españa por municipios y el texto «todo el país en un mapa»" width="960" height="540" loading="lazy" decoding="async"><span class="fn">nº 01</span><span class="pl" aria-hidden="true">▶</span></a>
-      <div class="pb">
-        <h3 class="pn">spainos</h3>
-        <p class="pq">“SpainOS: el sistema operativo de datos de España”</p>
-        <div class="pm"><span class="who">@nicomenax · 4 dic</span><a class="btn w sm" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener">ver su tráiler ↗</a></div>
-      </div>
-    </article>
-    <div class="pc join">
+  <div class="tws">
+    <!-- para sumar una participación: copia la tarjeta .twc antes de .join y cambia avatar (img/a-usuario.jpg, 96 px), nombre, fecha, número, su texto literal, portada (img/p-*.webp, 960x540), duración, cifras y enlace -->
+    <a class="twc" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener" aria-label="ver el tráiler de spainos, de @nicomenax, en x"><div class="twh"><img class="av" src="img/a-nicomenax.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Nico Mena<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@nicomenax · 4 dic</span></span><span class="tag on">nº 01</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">SpainOS: el sistema operativo de datos de España</p></div><div class="twm"><img src="img/p-spainos.webp" alt="portada del tráiler de spainos: el logo y «el sistema operativo de datos de españa» sobre el mapa" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:44</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>10</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>501</span></div></a>
+    <div class="join">
       <span class="jn" id="pzn">02</span>
       <h3>¿el tuyo?</h3>
       <p>+ los vuestros, según vayan llegando</p>
       <a class="btn k" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">dejar mi tráiler</a>
     </div>
   </div>
-</section>
-
-<section id="comunidad">
-  <h2>tráilers de la comunidad</h2>
-  <div class="reels">
-    <a class="rl" href="https://x.com/JustMicrock/status/2125624656132468805" target="_blank" rel="noopener" aria-label="ver el tráiler de openvector, de @JustMicrock, en x"><span class="film"><img src="img/f-openvector.webp" alt="fotograma del tráiler de openvector: el mismo jpeg de 128 px vectorizado con vtracer, imagetracerjs y openvector" width="960" height="540" loading="lazy" decoding="async"><span class="fn">01</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">openvector</span><span class="who">@JustMicrock</span></span></a>
-    <a class="rl" href="https://x.com/disamdev/status/2124178078725177472" target="_blank" rel="noopener" aria-label="ver el tráiler de reforma digital, de @disamdev y @hugojm_, en x"><span class="film"><img src="img/f-reforma.webp" alt="fotograma del tráiler de reforma digital: un chat con un agente que usa el mcp de renfe para proponer cómo ir a valencia" width="960" height="540" loading="lazy" decoding="async"><span class="fn">02</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">reforma digital</span><span class="who">@disamdev · @hugojm_</span></span></a>
-    <a class="rl" href="https://x.com/borjaperfra/status/2123828378247495905" target="_blank" rel="noopener" aria-label="ver el tráiler del backoffice de @borjaperfra en x"><span class="film"><img src="img/f-backoffice.webp" alt="fotograma del tráiler del backoffice: el panel de inicio con lo facturado, lo cobrado y lo que falta" width="960" height="540" loading="lazy" decoding="async"><span class="fn">03</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">backoffice</span><span class="who">@borjaperfra</span></span></a>
-    <a class="rl" href="https://x.com/luisgonzaleznf/status/2123428629560320247" target="_blank" rel="noopener" aria-label="ver el tráiler de renfe cli, de @luisgonzaleznf, en x"><span class="film"><img src="img/f-renfe.webp" alt="fotograma del tráiler de renfe cli: en la terminal sale el tren más barato de segovia a madrid, 13,90 €" width="960" height="540" loading="lazy" decoding="async"><span class="fn">04</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">renfe cli</span><span class="who">@luisgonzaleznf</span></span></a>
-    <div class="wait"><div class="ghost"><div><i>05</i><i>06</i><i>07</i></div></div><div class="rc"><span class="rn">próximamente</span></div></div>
-    <a class="rl" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla, el mío, en x"><span class="film"><img src="img/f-quilla.webp" alt="fotograma del tráiler de quilla: «pones tu viaje, ves el precio y contratas» junto a la calculadora del precio" width="960" height="540" loading="lazy" decoding="async"><span class="fn me">el mío</span><span class="pl" aria-hidden="true">▶</span></span><span class="rc"><span class="rn">quilla</span><span class="who">@adrian_dev</span></span></a>
-  </div>
+  <p class="snap">cifras de x a 4 dic, 17:18</p>
 </section>
 
 <div class="final">
@@ -520,7 +530,7 @@ tic();
 // participantes: cuántos hay, qué número toca y si ya se ha cerrado
 (function(){
   var sec = el("participantes"); if (!sec) return;
-  var n = sec.querySelectorAll(".pc:not(.join)").length;
+  var n = sec.querySelectorAll(".twc").length;
   el("pzc").textContent = n + (n === 1 ? " tráiler" : " tráilers");
   el("pzn").textContent = d2(n + 1);
   if (Date.now() >= new Date("2026-12-06T23:59:00+01:00").getTime()){ sec.classList.add("closed"); el("pzl").lastChild.textContent = "cerrado"; }
