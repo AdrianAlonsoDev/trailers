@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>os regalo mi portátil · competición de tráilers</title>
-<meta name="description" content="competición express de tráilers. el mejor tráiler de la app en la que estés currando se lleva mi portátil. hasta el domingo 6/12 a las 23:59.">
-<meta property="og:title" content="os regalo mi portátil · competición de tráilers">
-<meta property="og:description" content="el mejor tráiler de la app en la que estés currando se lleva mi portátil. hasta el domingo a las 23:59.">
+<title>os regalo mi samsung fold y mi portátil · competición de tráilers</title>
+<meta name="description" content="competición express de tráilers de cualquier proyecto en el que estés currando. el 1º elige entre mi samsung fold y mi portátil, el 2º se lleva el otro. hasta el domingo 13/12 a las 23:59.">
+<meta property="og:title" content="os regalo mi samsung fold y mi portátil · competición de tráilers">
+<meta property="og:description" content="tráilers de cualquier proyecto en el que estés currando. el 1º elige entre mi samsung fold y mi portátil, el 2º se lleva el otro. hasta el domingo 13/12 a las 23:59.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://adrianalonsodev.github.io/trailers/img/og.jpg">
-<meta name="twitter:image" content="https://adrianalonsodev.github.io/trailers/img/og.jpg">
+<meta property="og:image" content="https://adrianalonsodev.github.io/trailers/img/og.jpg?v=2">
+<meta name="twitter:image" content="https://adrianalonsodev.github.io/trailers/img/og.jpg?v=2">
 <meta property="og:url" content="https://adrianalonsodev.github.io/trailers/">
 <meta name="theme-color" content="#f8f6f1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0f'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff4b3a'/%3E%3C/svg%3E">
@@ -58,6 +58,8 @@ h1 .g{display:block;font-size:.58em;line-height:1.06;letter-spacing:-.03em;color
 .free{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{display:inline-flex;align-items:center;gap:7px;font:500 13px var(--sans);background:var(--tint);border-radius:99px;padding:6px 13px 6px 7px}
 .chip b{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:3px 8px}
+.nuevo{flex:none;display:inline-block;vertical-align:middle;font:700 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--red);color:#fff;border-radius:99px;padding:5px 9px 4px;transform:rotate(-3deg)}
+.eyebrow{flex-wrap:wrap}h2 .nuevo{position:relative;top:-.5em;font-size:11.5px;margin-left:6px}
 
 /* collage: polaroid + portátil */
 .collage{order:4;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:end;margin-top:44px}
@@ -67,6 +69,7 @@ h1 .g{display:block;font-size:.58em;line-height:1.06;letter-spacing:-.03em;color
 .pol{display:block;text-decoration:none;color:inherit;position:relative;background:#fff;padding:8px 8px 36px;box-shadow:var(--shadow);transform:rotate(-4deg);margin:0 4px 0 10px}
 .pol::before{content:"";position:absolute;inset:0;background:#fff;transform:rotate(-5deg) translate(-8px,6px);z-index:-1;box-shadow:0 10px 24px rgba(60,45,20,.12)}
 .pol img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pol.pr{transform:rotate(3deg);margin:0 10px 0 4px}.pol.pr::before{transform:rotate(5deg) translate(8px,6px)}.pol.pr img{aspect-ratio:4/5;height:auto}
 .pol .w{position:absolute;left:0;right:0;bottom:9px;text-align:center;font:600 13px var(--sans);letter-spacing:-.02em}
 .clip{position:absolute;width:16px;height:46px;border:3px solid #a9adb3;border-radius:10px;top:-18px;right:22px;box-shadow:inset 0 0 0 2px #fff;z-index:2}
 .lap{display:block;position:relative;text-decoration:none}
@@ -144,6 +147,8 @@ h2{font-family:var(--display);font-weight:500;font-variation-settings:"opsz" 96;
 .pic{position:relative;display:grid;place-items:center}
 .pic img{width:min(100%,460px)}
 .pic .ej{right:6px;bottom:10px}
+.pz{display:grid;gap:16px}
+.pic.fd img{width:min(100%,380px);aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:var(--shadow);transform:rotate(-1.2deg)}
 .spec{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .spec li{display:flex;align-items:center;gap:.4em;font-family:var(--display);font-weight:500;font-size:clamp(26px,7.2vw,40px);line-height:1.05;letter-spacing:-.03em}
 .spec li.nn{font:500 15px var(--mono);letter-spacing:.02em;color:var(--mut);padding-left:.1em}
@@ -293,10 +298,9 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   .gcal{order:-1}
   .gcal{transform:rotate(-1.4deg);padding:26px 26px 28px}
   .gcal .tt{font-size:24px}
-  .prize{grid-template-columns:1.05fr .95fr;grid-template-areas:"pic tx" "pic note";column-gap:56px;row-gap:34px;align-items:center;margin-top:20px}
-  .pic{grid-area:pic}.pic img{width:100%;max-width:540px}
-  .tx{grid-area:tx;align-self:end}
-  .note{grid-area:note;align-self:start;max-width:440px;margin:0}
+  .prize{grid-template-columns:1fr 1fr;column-gap:56px;row-gap:40px;margin-top:28px}
+  .pz{grid-row:span 2;grid-template-rows:subgrid;row-gap:22px}.pz .pic{align-self:end}.pic img{width:100%;max-width:460px}.pic.fd img{max-width:380px}
+  .note{grid-column:1/-1;justify-self:center;max-width:440px;margin:0}
   .locks{grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
   .lk.op{order:2}
   .lk.op .ob img{object-fit:cover}
@@ -315,6 +319,7 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 }
 @media(min-width:600px) and (max-width:899px){.tws{grid-template-columns:1fr 1fr;gap:22px}}
 @media(prefers-reduced-motion:reduce){.tk,.sep,.dot,.pzl i{animation:none}}
+.pic.fo img{width:min(72%,320px)!important;max-width:320px!important}
 </style>
 </head>
 <body>
@@ -329,16 +334,16 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
 
 <header class="top">
   <a class="brand" href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a>
-  <div class="live"><span class="dot"></span><span>4–6 dic</span></div>
+  <div class="live"><span class="dot"></span><span>4–15 dic</span></div>
 </header>
 
 <div class="hero">
   <div class="htext">
-    <span class="eyebrow">competición express de tráilers</span>
-    <h1>os regalo <span class="u">mi portátil</span></h1>
+    <span class="eyebrow">competición express de tráilers <span class="nuevo">¡nuevo!</span></span>
+    <h1>os regalo mi samsung fold y <span class="u">mi portátil</span></h1>
   </div>
   <div class="hsub">
-    <p class="lead">al que haga el mejor tráiler de la app en la que esté currando.</p>
+    <p class="lead">a los dos mejores tráilers de cualquier proyecto en el que estéis currando. el 1º elige entre mi samsung fold y mi portátil, el 2º se lleva el otro.</p>
     <div class="free">
       <span class="chip"><b>no</b> es un sorteo</span>
       <span class="chip"><b>no</b> hay que seguirme</span>
@@ -351,8 +356,8 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
       <figcaption>mi tráiler de quilla:<br><b>122.989 visitas</b></figcaption>
     </figure>
     <figure class="cl l">
-      <a class="lap" href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener" aria-label="ver el tweet donde regalo el portátil"><img src="img/hp.png" alt="mi portátil hp" width="1000" height="1008"></a>
-      <figcaption><b>el premio</b></figcaption>
+      <a class="pol pr" href="#premios" aria-label="ver los premios"><img src="img/fold.jpg" alt="mi samsung fold encima de mi portátil, en una mesa frente al mar" width="800" height="1000"><div class="w">el fold y el portátil</div></a>
+      <figcaption><b>los premios</b></figcaption>
     </figure>
   </div>
 </div>
@@ -365,19 +370,19 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   </div>
   <div class="cdk">
   <div class="cdh">
-    <div class="l"><span class="dot"></span><span id="cdl">el kit de tráilers sale en</span></div>
-    <div class="r" id="cdr">sábado · 00:00</div>
+    <div class="l"><span class="dot"></span><span id="cdl">se cierra en</span></div>
+    <div class="r" id="cdr">domingo 13 · 23:59</div>
   </div>
   <div class="digits" id="digits">
-    <div class="dg"><div class="n" id="h">--</div><div class="k">horas</div></div>
+    <div class="dg"><div class="n" id="h">--</div><div class="k" id="kh">horas</div></div>
     <div class="sep">:</div>
-    <div class="dg"><div class="n" id="m">--</div><div class="k">min</div></div>
+    <div class="dg"><div class="n" id="m">--</div><div class="k" id="km">min</div></div>
     <div class="sep">:</div>
-    <div class="dg"><div class="n" id="s">--</div><div class="k">seg</div></div>
+    <div class="dg"><div class="n" id="s">--</div><div class="k" id="ks">seg</div></div>
   </div>
   <div class="done" id="done">ya ha empezado</div>
   <div class="cdf">
-    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261206T225900Z&details=S%C3%A1bado%2000%3A00%20kit%20de%20tr%C3%A1ilers.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+    <a class="btn b calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261213T225900Z&details=Se%20cierra%20el%20domingo%2013%2F12%20a%20las%2023%3A59.%20Premios%3A%20el%201%C2%BA%20elige%20entre%20mi%20Samsung%20Fold%20y%20mi%20port%C3%A1til%2C%20el%202%C2%BA%20se%20lleva%20el%20otro.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
     <a class="btn w" href="#recursos">más info ↓</a>
   </div>
   </div>
@@ -388,9 +393,9 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   <div class="tl">
     <article class="ev"><img class="obj" src="img/megaphone.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span><span class="dia" data-d="2026-12-04">viernes</span></span></div><h3>el anuncio</h3><p>se participa respondiendo a <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">ese tweet</a>. vale desde ya.</p></div></article>
     <article class="ev" data-t="2026-12-05T00:00:00+01:00"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>sábado · 00:00</span><span class="st"></span></div><h3>suelto el kit de tráilers</h3><p>para el que nunca ha hecho uno. no hace falta esperarlo.</p></div></article>
-    <article class="ev" data-t="2026-12-06T23:59:00+01:00"><img class="obj" src="img/popcorn.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>domingo · 23:59</span><span class="st"></span></div><h3>se cierra</h3></div></article>
-    <article class="ev" data-t="2026-12-07T19:00:00+01:00"><img class="obj" src="img/ballot.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>lunes · 19:00</span><span class="st"></span></div><h3>elijo 4 finalistas</h3><p>votáis vosotros en una encuesta de 24 h.</p></div></article>
-    <article class="ev"><img class="obj" src="img/gift.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>el que gane</span><span class="st"></span></div><h3>se lo llevo en mano</h3><p>gana el más votado.</p></div></article>
+    <article class="ev" data-t="2026-12-13T23:59:00+01:00"><img class="obj" src="img/popcorn.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>domingo 13 · 23:59</span><span class="st"></span></div><h3>se cierra</h3></div></article>
+    <article class="ev" data-t="2026-12-14T19:00:00+01:00"><img class="obj" src="img/ballot.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>lunes 14 · 19:00</span><span class="st"></span></div><h3>el jurado elige 4 finalistas</h3><p>luego votáis vosotros 24 h, y vuestro voto cuenta como uno más del jurado.</p></div></article>
+    <article class="ev" data-t="2026-12-15T19:00:00+01:00"><img class="obj" src="img/gift.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><div><div class="t"><span>martes 15 · 19:00</span><span class="st"></span></div><h3>los ganadores</h3><p>el 1º elige entre el fold y el portátil, el 2º se lleva el otro. se los llevo en mano.</p></div></article>
   </div>
 </section>
 
@@ -398,24 +403,31 @@ footer{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;pa
   <h2>las bases</h2>
   <div class="when">
     <div class="rules">
-      <p><b>qué:</b> el tráiler de tu app (máx. 90 s) y una línea de qué hace</p>
-      <p><b>dónde:</b> respondiendo al <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">tweet del anuncio</a>, el fijado en @adrian_dev</p>
-      <p><b>cuándo:</b> desde ya hasta el domingo a las 23:59</p>
-      <p><b>cuál:</b> nuevo o uno que ya tengas, que se vea la app</p>
+      <p><b>qué:</b> el tráiler de cualquier proyecto en el que estés currando (máx. 90 s) y una línea de qué hace</p>
+      <p><b>dónde:</b> respondiendo al tweet fijado en <a href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev</a></p>
+      <p><b>cuándo:</b> desde ya hasta el domingo 13/12 a las 23:59</p>
+      <p><b>cuál:</b> nuevo o uno que ya tengas, que se vea el proyecto. los que ya dejasteis en el primer tweet cuentan igual, pero subidlos también al fijado</p>
+      <p><b>cuéntanos:</b> qué te ha costado sacarlo: si no tenías las herramientas, el tiempo o el dinero, o si has usado una suscripción más barata. el jurado lo valora de verdad</p>
       <p><b>cuántos:</b> uno por persona</p>
       <p><b>con qué:</b> lo que quieras. un prompt a fable, código, un editor. el kit es opcional</p>
-      <p><b>quién:</b> gente que viva en españa</p>
+      <p><b>quién decide:</b> un jurado de gente de esta comunidad elige 4 finalistas y luego vota la comunidad 24 h, que cuenta como un voto más del jurado. no va por likes ni por seguidores. diré quiénes son a lo largo de la semana</p>
+      <p><b>quién:</b> gente que viva en españa. los premios los llevo en mano. no hace falta seguirme ni dar rt</p>
       <p><b>qué no:</b> nada ofensivo, copiado ni con votos comprados</p>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>el premio</h2>
+<section id="premios">
+  <h2>los premios <span class="nuevo">¡nuevo!</span></h2>
+  <p class="sub">ahora son dos: el 1º elige entre mi samsung fold y mi portátil, el 2º se lleva el otro. y se cierra una semana más tarde, el domingo 13/12 a las 23:59.</p>
   <div class="prize">
-    <figure class="pic"><a href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener" aria-label="ver el tweet donde regalo el portátil"><img src="img/hp.png" alt="mi portátil hp" width="1000" height="1008" loading="lazy" decoding="async"></a></figure>
-    <div class="tx">
-      <ul class="spec"><li>hp laptop 15</li><li>i7 de 13ª generación</li><li>16 gb de ram</li><li class="nn">(no es nuevo)</li></ul>
+    <div class="pz">
+      <figure class="pic fo"><img src="img/fold.png" alt="mi samsung fold" width="796" height="1000" loading="lazy" decoding="async"></figure>
+      <div class="tx"><ul class="spec"><li>mi samsung fold</li></ul></div>
+    </div>
+    <div class="pz">
+      <figure class="pic"><a href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener" aria-label="ver el tweet donde regalo el portátil"><img src="img/hp.png" alt="mi portátil hp" width="1000" height="1008" loading="lazy" decoding="async"></a></figure>
+      <div class="tx"><ul class="spec"><li>hp laptop 15</li><li>i7 de 13ª generación</li><li>16 gb de ram</li><li class="nn">(no es nuevo)</li></ul></div>
     </div>
     <p class="note">si ganas y no te hace falta, ojalá se lo des a alguien que lo necesite.</p>
   </div>
@@ -463,7 +475,7 @@ aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div cla
 <section id="participantes">
   <div class="pzh"><span class="pzl" id="pzl"><i aria-hidden="true"></i><span>en juego</span></span><span class="pzc" id="pzc">1 tráiler</span></div>
   <h2>participantes</h2>
-  <p class="sub">los tráilers que vais dejando en el <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">tweet del anuncio</a>, hasta el domingo a las 23:59.</p>
+  <p class="sub">los tráilers que vais dejando en el <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">tweet del anuncio</a>, hasta el domingo 13/12 a las 23:59.</p>
   <div class="tws">
     <!-- para sumar una participación: copia la tarjeta .twc antes de .join y cambia avatar (img/a-usuario.jpg, 96 px), nombre, fecha, número, su texto literal, portada (img/p-*.webp, 960x540), duración, cifras y enlace -->
     <a class="twc" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener" aria-label="ver el tráiler de spainos, de @nicomenax, en x"><div class="twh"><img class="av" src="img/a-nicomenax.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Nico Mena<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@nicomenax · 4 dic</span></span><span class="tag on">nº 01</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">SpainOS: el sistema operativo de datos de España</p></div><div class="twm"><img src="img/p-spainos.webp" alt="portada del tráiler de spainos: el logo y «el sistema operativo de datos de españa» sobre el mapa" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:44</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>10</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>501</span></div></a>
@@ -478,26 +490,26 @@ aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div cla
 </section>
 
 <div class="final">
-  <h2>¿ya sabes con qué app vas?</h2>
+  <h2>¿ya sabes con qué proyecto vas?</h2>
   <p>enséñamela en x :)</p>
   <div class="fb"><a class="btn" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">dejar mi tráiler</a>
-  <a class="btn sh" id="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=me%20apunto%20con%20mi%20app%20a%20la%20competici%C3%B3n%20express%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&url=https%3A%2F%2Fx.com%2Fadrian_dev%2Fstatus%2F2128835899844628576">compartir</a></div>
+  <a class="btn sh" id="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=me%20apunto%20con%20mi%20proyecto%20a%20la%20competici%C3%B3n%20express%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&url=https%3A%2F%2Fx.com%2Fadrian_dev%2Fstatus%2F2128835899844628576">compartir</a></div>
 </div>
 
-<footer><span>@adrian_dev</span><span>4–6 dic 2026</span></footer>
+<footer><span>@adrian_dev</span><span>4–15 dic 2026</span></footer>
 </div>
 
 <div class="bar" id="bar">
   <div class="bl"><span class="dot"></span><span class="bt" id="bt">--:--:--</span></div>
-  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261206T225900Z&details=S%C3%A1bado%2000%3A00%20kit%20de%20tr%C3%A1ilers.%20Domingo%2023%3A59%20se%20cierra.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
+  <a class="btn b calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261213T225900Z&details=Se%20cierra%20el%20domingo%2013%2F12%20a%20las%2023%3A59.%20Premios%3A%20el%201%C2%BA%20elige%20entre%20mi%20Samsung%20Fold%20y%20mi%20port%C3%A1til%2C%20el%202%C2%BA%20se%20lleva%20el%20otro.%20Se%20participa%20respondiendo%20al%20tweet%20fijado%20en%20x.com%2Fadrian_dev&location=x.com%2Fadrian_dev">▶ ponerlo en el calendario</a>
   <a class="btn w" id="bgo" href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">ir al tweet</a>
 </div>
 
 <script>
-// cuenta atrás hasta el sábado 5/12/2026 a las 00:00 de Madrid
+// cuenta atrás hasta el domingo 13/12/2026 a las 23:59 de Madrid
 var HITOS = [
-    {t:"2026-12-05T00:00:00+01:00", l:"el kit de tráilers sale en", r:"sábado · 00:00"},
-  {t:"2026-12-06T23:59:00+01:00", l:"se cierra en", r:"domingo · 23:59"}
+  {t:"2026-12-05T00:00:00+01:00", l:"el kit de tráilers sale en", r:"sábado · 00:00"},
+  {t:"2026-12-13T23:59:00+01:00", l:"se cierra en", r:"domingo 13 · 23:59"}
 ];
 function objetivo(){ for (var i=0;i<HITOS.length;i++){ if (new Date(HITOS[i].t).getTime() > Date.now()) return HITOS[i]; } return null; }
 var fin = 0;
@@ -515,15 +527,23 @@ function tic(){
     el("cdp").style.display="none";
     var c = document.querySelectorAll(".calbtn");
     for (var i=0;i<c.length;i++) c[i].style.display="none";
-    el("bt").textContent="ya ha empezado";
+    el("bt").textContent="cerrado";
     el("bgo").style.display="inline-flex";
     return;
   }
-  var h = d2(Math.floor(r/3600000)), m = d2(Math.floor(r%3600000/60000)), s = d2(Math.floor(r%60000/1000));
-  el("h").textContent = h;
-  el("m").textContent = m;
-  el("s").textContent = s;
-  el("bt").textContent = h+":"+m+":"+s;
+  // con más de un día: días, horas y min; con menos: horas, min y seg
+  var dd = Math.floor(r/86400000), h = d2(Math.floor(r%86400000/3600000)), m = d2(Math.floor(r%3600000/60000)), s = d2(Math.floor(r%60000/1000));
+  if (dd > 0){
+    el("h").textContent = d2(dd); el("kh").textContent = dd === 1 ? "día" : "días";
+    el("m").textContent = h; el("km").textContent = "horas";
+    el("s").textContent = m; el("ks").textContent = "min";
+    el("bt").textContent = dd+"d "+h+"h "+m+"m";
+  } else {
+    el("h").textContent = h; el("kh").textContent = "horas";
+    el("m").textContent = m; el("km").textContent = "min";
+    el("s").textContent = s; el("ks").textContent = "seg";
+    el("bt").textContent = h+":"+m+":"+s;
+  }
   setTimeout(tic, 1000);
 }
 tic();
@@ -540,7 +560,7 @@ tic();
   var n = sec.querySelectorAll(".twc").length;
   el("pzc").textContent = n + (n === 1 ? " tráiler" : " tráilers");
   el("pzn").textContent = d2(n + 1);
-  if (Date.now() >= new Date("2026-12-06T23:59:00+01:00").getTime()){ sec.classList.add("closed"); el("pzl").lastChild.textContent = "cerrado"; }
+  if (Date.now() >= new Date("2026-12-13T23:59:00+01:00").getTime()){ sec.classList.add("closed"); el("pzl").lastChild.textContent = "cerrado"; }
 })();
 // "hoy" en vez del día, y qué paso toca ahora
 (function(){
