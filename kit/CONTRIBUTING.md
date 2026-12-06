@@ -30,6 +30,8 @@ estilos/nombre-del-estilo/
   LEEME.md         quién lo hizo, qué cambia y el enlace al tráiler publicado con él
 ```
 
+si tu estilo no es html para la plantilla sino un proyecto de remotion (u otra herramienta), haz como `estilos/snap/`: el proyecto en `proyecto/` (sin `node_modules`), su `ESTILO.md` con los comandos para montarlo y una `muestra.mp4`.
+
 para usarlo, cualquiera pone `"estilo": "nombre-del-estilo"` en su `trailer.json`. lo más fácil es empezar copiando `plantilla/motor/escenas.js` y `plantilla/motor/estilo.css`.
 
 lo que tiene que cumplir `escenas.js`:

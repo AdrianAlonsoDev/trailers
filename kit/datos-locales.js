@@ -2,6 +2,19 @@
 window.DATOS_LOCALES = {
   "estilos": [
     {
+      "id": "snap",
+      "nombre": "snap",
+      "linea": "golpes de texto al ritmo de la canción, con los componentes gratis de snapcn. se monta con remotion.",
+      "muestra": "estilos/snap/muestra.mp4",
+      "poster": "estilos/snap/poster.jpg",
+      "disponible": true,
+      "referencia": {
+        "texto": "los componentes de snapcn",
+        "url": "https://snapcn.dev/docs/components"
+      },
+      "muestra_nota": "el tráiler de esta competición, en este estilo."
+    },
+    {
       "id": "web-oscura",
       "nombre": "web oscura",
       "linea": "tu app sobre fondo oscuro. un color de acento y cifras grandes.",
@@ -11,7 +24,8 @@ window.DATOS_LOCALES = {
       "referencia": {
         "texto": "el tráiler de buchi",
         "url": "https://x.com/Buchisitopp/status/2128499421197312031"
-      }
+      },
+      "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
     },
     {
       "id": "texto-cinetico",
@@ -23,7 +37,8 @@ window.DATOS_LOCALES = {
       "referencia": {
         "texto": "",
         "url": null
-      }
+      },
+      "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
     },
     {
       "id": "pregunta-y-cifras",
@@ -35,7 +50,8 @@ window.DATOS_LOCALES = {
       "referencia": {
         "texto": "el tráiler de @gonahmias",
         "url": "https://x.com/gonahmias/status/2102893439159251247"
-      }
+      },
+      "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
     },
     {
       "id": "oscuridad-a-luz",
@@ -47,7 +63,8 @@ window.DATOS_LOCALES = {
       "referencia": {
         "texto": "el tráiler de quilla",
         "url": "https://x.com/adrian_dev/status/2126994600220839968"
-      }
+      },
+      "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
     },
     {
       "id": "prensa-suiza",
@@ -59,7 +76,8 @@ window.DATOS_LOCALES = {
       "referencia": {
         "texto": "",
         "url": null
-      }
+      },
+      "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
     },
     {
       "id": "cielo",
@@ -71,7 +89,8 @@ window.DATOS_LOCALES = {
       "referencia": {
         "texto": "el tráiler de titouan gillet para emergent",
         "url": "https://x.com/titouangillet/status/2128551410031907328"
-      }
+      },
+      "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
     }
   ],
   "canciones": [
@@ -162,6 +181,14 @@ window.DATOS_LOCALES = {
         "descarga": "https://assets.mixkit.co/music/684/684.mp3",
         "nota": "piano y cuerdas llenos desde el segundo 2, más orquestal"
       }
+    },
+    {
+      "id": "propia",
+      "tipo": "tu canción",
+      "linea": "una que ya tengas. tu agente busca la subida y la corta para que caiga en tu frase clave.",
+      "nombre": null,
+      "fuente": "tuya",
+      "nota": "si no es libre, x o youtube pueden quitarle el sonido al vídeo."
     }
   ],
   "animaciones": [
@@ -169,6 +196,11 @@ window.DATOS_LOCALES = {
       "id": "cortes",
       "nombre": "cortes al compás",
       "linea": "cambia de plano con los golpes de la canción."
+    },
+    {
+      "id": "fundido",
+      "nombre": "fundido a negro",
+      "linea": "una viñeta se cierra desde las esquinas y abre el siguiente plano. sin giros ni círculos."
     },
     {
       "id": "zoom",

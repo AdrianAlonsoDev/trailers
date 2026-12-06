@@ -1,6 +1,6 @@
 # kit de tráilers
 
-un kit para hacer el tráiler de tu app: un vídeo escrito en html que [HyperFrames](https://github.com/heygen-com/hyperframes) convierte en un mp4, con su sonido mezclado. todo lo que cambia de una app a otra está en un solo archivo, `trailer.json`, y las capturas van en una carpeta, así que se le puede pasar entero a tu agente.
+un kit para hacer el tráiler de tu app: un vídeo escrito en html que [HyperFrames](https://github.com/heygen-com/hyperframes) convierte en un mp4, con su sonido mezclado. el estilo `snap` va aparte: es un proyecto de [remotion](https://www.remotion.dev) con los componentes gratis de [snapcn](https://snapcn.dev), y su receta está en `estilos/snap/ESTILO.md`. todo lo que cambia de una app a otra está en un solo archivo, `trailer.json`, y las capturas van en una carpeta, así que se le puede pasar entero a tu agente.
 
 sale de lo aprendido haciendo el [tráiler de quilla](https://adrianalonsodev.github.io/quilla/#trailer), pero no es ese tráiler: es una plantilla nueva y neutra para que cada uno haga el suyo. la plantilla ya trae puesto lo que funcionó allí:
 
@@ -20,7 +20,7 @@ sale de lo aprendido haciendo el [tráiler de quilla](https://adrianalonsodev.gi
 | `GANCHOS.md` | los trucos para que enganche, cada uno con su fuente |
 | `grabar-voz/` | el autoprompter: una web local que te enseña cada frase, graba y te avisa si no cabe en su escena |
 | `ejemplos/demo/` | un tráiler de prueba hecho con la plantilla sobre [la web de la competición](https://adrianalonsodev.github.io/trailers/) |
-| `estilos/` | seis estilos, cada uno con su receta (`ESTILO.md`), su animación (`escenas.js` y `estilo.css`) y su muestra: el tráiler de la competición hecho en ese estilo. también los que vaya mandando la gente (mira [CONTRIBUTING.md](CONTRIBUTING.md)) |
+| `estilos/` | siete estilos, cada uno con su receta (`ESTILO.md`) y su muestra. seis traen su animación para la plantilla (`escenas.js` y `estilo.css`), y su muestra es el tráiler del primer anuncio (4 de diciembre) hecho en ese estilo. el séptimo, `snap`, va con remotion y los componentes de snapcn: su proyecto está en `estilos/snap/proyecto/` y su muestra es el tráiler de esta competición. también los que vaya mandando la gente (mira [CONTRIBUTING.md](CONTRIBUTING.md)) |
 | `index.html` | [la página del kit](https://adrianalonsodev.github.io/trailers/kit/): eliges estilo, canción, animación, voz y formato, y te llevas el prompt para tu agente |
 
 ## en tres pasos
@@ -61,6 +61,7 @@ python3 plantilla/trailer.py frases mi-app             # cada frase con su segun
 - [ffmpeg](https://ffmpeg.org), con ffprobe.
 - python 3, sin nada más: no hace falta numpy.
 - internet al renderizar: `npx` y la librería de animación (GSAP) se bajan de la red.
+- el estilo `snap` necesita node y npm: su proyecto de remotion (`estilos/snap/proyecto/`) se instala con `npm install`. remotion es gratis para personas, empresas de hasta 3 personas y organizaciones sin ánimo de lucro; las empresas más grandes necesitan su licencia de empresa ([su licencia](https://www.remotion.dev/docs/license)).
 
 HyperFrames manda datos de uso anónimos; se apagan con `npx hyperframes@0.9.72 telemetry disable`.
 
@@ -122,6 +123,8 @@ están en [GANCHOS.md](GANCHOS.md): lo que funcionó en el tráiler de quilla y 
 
 - [HyperFrames](https://github.com/heygen-com/hyperframes), de HeyGen: lo que convierte el html en vídeo.
 - [launch-video-kit](https://github.com/borjaperfra/launch-video-kit), de @borjaperfra: locución, música, subtítulos y cámara para vídeos de producto hechos con Remotion.
+- [snapcn](https://snapcn.dev): componentes gratis y MIT para remotion. son los del estilo `snap`.
+- [remotion](https://www.remotion.dev): vídeo escrito en react. es con lo que se monta el estilo `snap`.
 - [el tráiler de quilla por dentro](https://github.com/AdrianAlonsoDev/quilla/tree/main/trailer): la página, la mezcla, el guion y la web con la que se grabó la voz.
 
 ## licencia

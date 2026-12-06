@@ -40,6 +40,42 @@ lo que aprendí haciendo el [tráiler de quilla](https://x.com/adrian_dev/status
 19. **míralo en el móvil antes de publicarlo.** en quilla la copia del móvil no se veía en alta definición: se renderizó a 4k y a x se subió una copia a 1080p.
 20. **míralo como alguien que no conoce tu app.** ¿en 3 segundos sé qué es y por qué me importa? ¿hay algún momento en el que me iría? ¿sé qué hacer al final? ¿se entiende con el sonido quitado?
 
+## lo que aprendí con los tráilers de los premios (5 de diciembre)
+
+ese día hice dos tráilers para anunciar los premios nuevos de esta competición, y entre los dos fueron 15 versiones. uno corto, a golpe de música, con los componentes gratis de [snapcn](https://snapcn.dev): es el estilo `snap` de este kit. otro más largo, que cuenta una historia con texto, un vídeo mío y una canción. lo de abajo son las correcciones que fui haciendo versión a versión. valen sobre todo para un tráiler que cuenta algo con texto y sin voz.
+
+### el texto en pantalla
+
+21. **que dé tiempo a leer cada frase entera.** fue la corrección que más repetí. cuenta lo que tardas tú en leerla dos veces y no la quites antes. si no cabe en la canción, empieza la canción antes; no recortes el texto.
+22. **una frase cada vez.** nunca dos frases a la vez, ni una frase larga entera de golpe. pártela en trozos que van entrando uno detrás de otro y se quedan en pantalla: "en esta mesa", después lo siguiente... cada trozo sube la expectación.
+23. **la letra, más pequeña y en el centro.** si el texto ocupa toda la pantalla, cuesta leerlo.
+24. **el gancho, escrito sobre negro y con tiempo.** "ya no voy a regalar un portátil..." se escribe letra a letra, los puntos suspensivos parpadean y se queda un rato antes de cambiar.
+25. **cada frase, algo que pasó de verdad, y todas juntas, una historia.** léelas en voz alta de seguido, del gancho al final. si una frase no lleva a la siguiente o no la dirías tú, fuera. nada de frases de anuncio.
+
+### la imagen
+
+26. **mejor una foto quieta con un zoom lento que un vídeo en bucle.** un vídeo corto que se repite da un salto en cada vuelta. usa la foto original (se ve con más calidad que un fotograma del vídeo) y acércate despacio hacia el centro, para que no parezca una foto estática.
+27. **el vídeo vertical, con su encuadre.** si lo metes en horizontal con los lados borrosos, queda fatal, y si lo recortas a cuadrado, se corta lo que importa. para que dure más, ralentízalo un 10 %; con ffmpeg, `minterpolate` hace la cámara lenta suave.
+28. **un clip que se acaba, fúndelo a negro.** si se queda congelado, parece un error.
+29. **que la imagen entre poco a poco.** primero negro, después la foto va cogiendo color y, cuando ya se ve entera, se oscurece y entra el texto. si oscureces en cuanto aparece, no da tiempo a verla.
+30. **lo importante, en el centro.** aunque tape algo de la foto.
+31. **si sales tú, al final y sin prisa.** primero negro, después la frase y, poco a poco, tu foto. si sale lo primero, parece que quieres todo el protagonismo.
+
+### las transiciones
+
+32. **fundido a negro.** una viñeta que se cierra desde las esquinas y se apaga. ni desenfocar ni girar la imagen, ni círculos que se comen la pantalla.
+
+### la música
+
+33. **épica, pero sentimental, si cuentas algo tuyo.** las canciones de tráiler de película se quedaron grandes. en el de la historia fue "Outro", de M83.
+34. **elige el trozo de la canción, no solo la canción.** córtala para que la subida caiga justo en la frase clave. en el de la historia cae en "así que voy a regalar mi portátil y mi samsung fold". para encontrarla, saca la curva de volumen de la canción (con ffmpeg, el filtro `ebur128`) y busca el salto.
+
+### cómo trabajarlo
+
+35. **no te cases con el primer guion ni con la primera canción.** las primeras versiones salieron mal porque todo se ajustaba a un texto y a una música que ya no servían. cuando algo no funciona, tira el texto y la música y empieza de cero.
+36. **los componentes hechos, más lo que hagas tú a mano.** si un componente no hace justo lo que quieres, hazlo a mano. lo bueno sale de mezclar las dos cosas.
+37. **cada cosa en su sitio, sin repetir planos.** ocho cortes seguidos de capturas casi iguales cansan. es mejor una tarjeta por tráiler, que van llenando huecos cada vez más rápido.
+
 ## de dónde sale todo esto
 
 - el paso a paso del tráiler de quilla y los prompts que funcionaron: https://adrianalonsodev.github.io/quilla/#trailer

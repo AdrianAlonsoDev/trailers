@@ -1,5 +1,18 @@
 [
   {
+    "id": "snap",
+    "nombre": "snap",
+    "linea": "golpes de texto al ritmo de la canción, con los componentes gratis de snapcn. se monta con remotion.",
+    "muestra": "estilos/snap/muestra.mp4",
+    "poster": "estilos/snap/poster.jpg",
+    "disponible": true,
+    "referencia": {
+      "texto": "los componentes de snapcn",
+      "url": "https://snapcn.dev/docs/components"
+    },
+    "muestra_nota": "el tráiler de esta competición, en este estilo."
+  },
+  {
     "id": "web-oscura",
     "nombre": "web oscura",
     "linea": "tu app sobre fondo oscuro. un color de acento y cifras grandes.",
@@ -9,7 +22,8 @@
     "referencia": {
       "texto": "el tráiler de buchi",
       "url": "https://x.com/Buchisitopp/status/2128499421197312031"
-    }
+    },
+    "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
   },
   {
     "id": "texto-cinetico",
@@ -21,7 +35,8 @@
     "referencia": {
       "texto": "",
       "url": null
-    }
+    },
+    "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
   },
   {
     "id": "pregunta-y-cifras",
@@ -33,7 +48,8 @@
     "referencia": {
       "texto": "el tráiler de @gonahmias",
       "url": "https://x.com/gonahmias/status/2102893439159251247"
-    }
+    },
+    "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
   },
   {
     "id": "oscuridad-a-luz",
@@ -45,7 +61,8 @@
     "referencia": {
       "texto": "el tráiler de quilla",
       "url": "https://x.com/adrian_dev/status/2126994600220839968"
-    }
+    },
+    "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
   },
   {
     "id": "prensa-suiza",
@@ -57,7 +74,8 @@
     "referencia": {
       "texto": "",
       "url": null
-    }
+    },
+    "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
   },
   {
     "id": "cielo",
@@ -69,6 +87,7 @@
     "referencia": {
       "texto": "el tráiler de titouan gillet para emergent",
       "url": "https://x.com/titouangillet/status/2128551410031907328"
-    }
+    },
+    "muestra_nota": "el tráiler del primer anuncio (4 de diciembre), en este estilo."
   }
 ]

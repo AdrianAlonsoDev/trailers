@@ -1,0 +1,9 @@
+# lo que se genera: no va al repositorio
+node_modules/
+out/
+renders/
+.DS_Store
+# tu canción: ni la de mixkit ni una con derechos se pueden redistribuir
+*.mp3
+*.wav
+*.m4a

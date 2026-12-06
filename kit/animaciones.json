@@ -5,6 +5,11 @@
     "linea": "cambia de plano con los golpes de la canción."
   },
   {
+    "id": "fundido",
+    "nombre": "fundido a negro",
+    "linea": "una viñeta se cierra desde las esquinas y abre el siguiente plano. sin giros ni círculos."
+  },
+  {
     "id": "zoom",
     "nombre": "zoom continuo",
     "linea": "acércate a lo que importa sin cortar el movimiento."

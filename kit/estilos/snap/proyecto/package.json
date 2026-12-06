@@ -1,0 +1,23 @@
+{
+  "name": "trailer-snap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "El estilo snap del kit de tráilers: un tráiler que corta a golpe de música, montado con Remotion y componentes gratis (MIT) de snapcn",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render src/index.ts Trailer out/trailer.mp4 --scale=1.5 --muted"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "culori": "^4.0.2",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  }
+}

@@ -86,5 +86,13 @@
       "descarga": "https://assets.mixkit.co/music/684/684.mp3",
       "nota": "piano y cuerdas llenos desde el segundo 2, más orquestal"
     }
+  },
+  {
+    "id": "propia",
+    "tipo": "tu canción",
+    "linea": "una que ya tengas. tu agente busca la subida y la corta para que caiga en tu frase clave.",
+    "nombre": null,
+    "fuente": "tuya",
+    "nota": "si no es libre, x o youtube pueden quitarle el sonido al vídeo."
   }
 ]

@@ -33,6 +33,7 @@ si no puedes preguntarle (trabajas sin la persona delante), saca las respuestas 
    - ningún hueco después de la primera frase.
    - frases cortas, para decirlas en voz alta. es un vídeo de lanzamiento, no un tweet.
    - el problema, con algo concreto que se vea, no con adjetivos.
+   - si el tráiler va sin voz, cada frase tiene que dar tiempo a leerse y entra una cada vez (`GANCHOS.md`, 21 a 25).
 3. enséñaselo como una tabla (segundo, escena, frase y qué se ve) y no sigas hasta que diga que sí.
 
 ## 3. consigue las capturas
@@ -51,6 +52,8 @@ si no puedes preguntarle (trabajas sin la persona delante), saca las respuestas 
 - si es una app de móvil, pídele las capturas o sácalas del simulador.
 
 ## 4. móntalo con la plantilla
+
+si el guion es para el estilo snap, se monta con remotion: sigue `estilos/snap/ESTILO.md` y su proyecto (`estilos/snap/proyecto/`) en vez de la plantilla.
 
 desde la carpeta `kit/`:
 
@@ -98,4 +101,4 @@ si alguna respuesta es no, corrige y vuelve a renderizar. el render final, sin `
 
 dale la ruta del mp4 (sale en `mi-app/renders/`) y un borrador del texto para publicarlo, corto y con sus palabras. no publiques nada por él.
 
-si es para la [competición express de tráilers](https://adrianalonsodev.github.io/trailers/): máximo 90 segundos, se participa respondiendo al tweet del anuncio con el vídeo y una línea de qué hace la app, hasta el domingo 6 de diciembre a las 23:59.
+si es para la [competición express de tráilers](https://adrianalonsodev.github.io/trailers/): máximo 90 segundos, uno por persona, de cualquier proyecto en el que esté currando, y vale uno ya hecho. se participa respondiendo al [tweet del anuncio](https://x.com/adrian_dev/status/2129261511059079390) con el vídeo y una línea de qué hace, hasta el domingo 13 de diciembre de 2026 a las 23:59 (hora de madrid). recuérdale que cuente en la respuesta qué le ha costado sacarlo (si no tenía las herramientas, el tiempo o el dinero, o si usó una suscripción más barata): el jurado lo valora. hay dos premios: el 1º elige entre el samsung fold s7 y el portátil de adrián, y el 2º se lleva el otro. un jurado de gente de la comunidad elige 4 finalistas el lunes 14 y luego vota la comunidad 24 h, y ese voto cuenta como uno más del jurado. solo para gente que viva en españa.

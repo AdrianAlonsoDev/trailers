@@ -1,31 +1,34 @@
 (() => {
   'use strict';
   const $ = (s) => document.querySelector(s);
-  const KEY = 'adrian-trailers-kit-v1';
+  const KEY = 'adrian-trailers-kit-v2';
   const REPO = 'https://github.com/AdrianAlonsoDev/trailers';
   const CLONE = `git clone --depth 1 ${REPO} && cd trailers/kit`;
-  const TWEET = 'https://x.com/adrian_dev/status/2128835899844628576';
+  const TWEET = 'https://x.com/adrian_dev/status/2129261511059079390';
   const labels = ['estilo', 'canción', 'animación', 'voz', 'motor', 'formato', 'tu app', 'tu kit'];
   const keys = ['estilo', 'cancion', 'animacion', 'voz', 'motor', 'formato'];
   const fields = ['nombre', 'descripcion', 'publico', 'enlace', 'codigo'];
-  const defaults = { estilo: 'web-oscura', cancion: 'minimal', animacion: 'cortes', voz: 'propia', motor: 'hyperframes', formato: 'horizontal', nombre: '', descripcion: '', publico: '', enlace: '', codigo: '', paso: 1 };
+  const defaults = { estilo: 'snap', cancion: 'minimal', animacion: 'cortes', voz: 'texto', motor: 'remotion', formato: 'horizontal', nombre: '', descripcion: '', publico: '', enlace: '', codigo: '', paso: 1 };
   const voices = [
     {id:'propia', nombre:'tu voz', linea:'graba frase a frase con el autoprompter del kit.', icon:'voz'},
     {id:'sintetica', nombre:'voz sintética', linea:'tu agente la genera con edge-tts. tú eliges cómo suena.', icon:'tts'},
     {id:'texto', nombre:'solo texto', linea:'sin locución. se entiende leyendo la pantalla.', icon:'abc'}
   ];
   const engines = [
+    {id:'remotion', nombre:'con remotion', linea:'el proyecto del estilo snap, con los componentes de snapcn dentro. tu agente cambia textos e imágenes y renderiza.', icon:'r'},
     {id:'hyperframes', nombre:'con hyperframes', linea:'la plantilla del kit y su trailer.json. tu agente la rellena y renderiza.', icon:'h'},
     {id:'sin-hyperframes', nombre:'sin hyperframes', linea:'tu agente sigue la receta con lo que tengas: html + gsap, remotion o un editor.', icon:'</>'}
   ];
+  // el estilo snap solo se monta con remotion; los demás, con hyperframes o sin él.
+  const enginesFor = (style) => engines.filter(e => (e.id === 'remotion') === (style === 'snap'));
   const formats = [
     {id:'horizontal', nombre:'horizontal', linea:'para x · 1920 × 1080'},
     {id:'vertical', nombre:'vertical', linea:'para tiktok, reels y shorts · 1080 × 1920'},
     {id:'ambos', nombre:'los dos', linea:'dos versiones, cada una con su encuadre.'}
   ];
   const headings = [
-    ['¿qué pinta tiene?', 'cada muestra es el mismo tráiler: el de esta competición.'],
-    ['¿a qué suena?', 'la canción sale de mixkit.'],
+    ['¿qué pinta tiene?', 'el primero es el tráiler de esta competición en el estilo snap. los otros seis son el del primer anuncio (4 de diciembre).'],
+    ['¿a qué suena?', 'la canción sale de mixkit. o traes la tuya.'],
     ['¿cómo se mueve?', 'cómo se pasa de una escena a otra.'],
     ['¿quién lo cuenta?', ''],
     ['¿con qué lo montas?', 'el kit vale con hyperframes y sin él.'],
@@ -38,7 +41,7 @@
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeURL = (v) => { try { const u = new URL(v); return ['https:','http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
   const safeAsset = (v) => typeof v === 'string' && /^estilos\/[a-z0-9-]+\/[a-zA-Z0-9_.-]+$/.test(v) ? v : '';
-  const listFor = (key) => ({estilo:data.estilos,cancion:data.canciones,animacion:data.animaciones,voz:voices,motor:engines,formato:formats}[key]);
+  const listFor = (key, style = state?.estilo) => ({estilo:data.estilos,cancion:data.canciones,animacion:data.animaciones,voz:voices,motor:enginesFor(style),formato:formats}[key]);
   const selected = (key) => listFor(key).find(v => v.id === state[key]);
   const displayName = (key) => selected(key)?.tipo || selected(key)?.nombre || '';
   const hasApp = () => fields.some(k => state[k].trim());
@@ -47,8 +50,9 @@
   function normalise(raw) {
     const s = {...defaults};
     for (const key of keys) {
-      const list = listFor(key);
-      s[key] = list.some(v => v.id === raw[key]) ? raw[key] : list[0].id;
+      // el estilo va antes que el motor en keys: los motores posibles salen del estilo ya corregido.
+      const list = listFor(key, s.estilo);
+      s[key] = list.some(v => v.id === raw[key]) ? raw[key] : list.some(v => v.id === defaults[key]) ? defaults[key] : list[0].id;
     }
     for (const key of fields) if (typeof raw[key] === 'string') s[key] = raw[key].slice(0, key === 'nombre' ? 100 : 500);
     if (!['','si','no'].includes(s.codigo)) s.codigo = '';
@@ -123,10 +127,19 @@
       io.observe(v);
     });
   }
+  // devuelve el aviso si, al cambiar de estilo, ha habido que cambiar también el motor.
   function choose(key, value) {
-    state[key] = value; persist();
+    state[key] = value;
+    let note = '';
+    if (key === 'estilo' && !listFor('motor').some(v => v.id === state.motor)) {
+      state.motor = listFor('motor')[0].id;
+      note = value === 'snap' ? 'el estilo snap se monta con remotion: he cambiado el motor.' : 'este estilo no se monta con remotion: el motor pasa a hyperframes.';
+    }
+    persist();
     document.querySelectorAll(`[data-key="${key}"]`).forEach(b=>{const on=b.dataset.value===value;b.setAttribute('aria-pressed',String(on));b.closest('.choice').classList.toggle('selected',on);});
     summary();
+    if (note) announce(note);
+    return note;
   }
   function openViewer(id) {
     const item = data.estilos.find(s => s.id === id), src = item && safeAsset(item.muestra);
@@ -135,6 +148,7 @@
     lastFocus = document.activeElement;
     d.dataset.id = id;
     $('#visor-titulo').textContent = item.nombre;
+    $('#visor-nota').textContent = item.muestra_nota || 'una muestra de este estilo.';
     $('#visor-elegir').textContent = state.estilo === id ? 'seguir con este' : 'elegir este estilo';
     document.querySelectorAll('.preview video').forEach(p => p.pause());
     v.src = src; v.muted = false;
@@ -178,7 +192,7 @@
       sintetica: hf
         ? `quiero voz sintética con edge-tts. ${tts} configúrala en mi-app/trailer.json con "voz_sintetica": {"voz": "es-ES-AlvaroNeural", "velocidad": "+15%", "tono": "+0Hz", "dice": {}}. "dice" cambia lo que se oye en una frase, por su id, sin cambiar lo que se lee: úsalo para enlaces, siglas o nombres que la voz lea mal. después genera la voz con .venv/bin/python plantilla/voz_sintetica.py mi-app: deja un archivo por frase en mi-app/voz/<id>.mp3 y ajusta los tiempos. no clones la voz de otra persona.`
         : `quiero voz sintética con edge-tts, a mano: sin hyperframes no uses plantilla/voz_sintetica.py. ${tts} genera un archivo por frase con .venv/bin/edge-tts --voice es-ES-AlvaroNeural --rate=+15% --text "<frase>" --write-media mi-app/voz/<id>.mp3, respeta los ids y ajusta los tiempos al audio real. no clones la voz de otra persona.`,
-      texto:'sin locución ni archivos de voz. cuenta todo con texto en pantalla. conserva la música elegida y deja tiempo para leer.'
+      texto:'sin locución ni archivos de voz. cuenta todo con texto en pantalla. conserva la música elegida. cada frase se queda hasta que dé tiempo a leerla dos veces, y entra una cada vez: nunca dos a la vez (GANCHOS.md, 21 a 23).'
     }[state.voz];
     const desde = song.musica_desde ?? 0;
     const rise = song.subida == null
@@ -186,13 +200,23 @@
       : song.subida_en_el_giro
         ? `musica_desde: ${desde}. subida: ${song.subida} s. haz que la subida caiga en el giro: cuando el guion tenga sus tiempos finales, ${hf ? `pon en "sonido" de mi-app/trailer.json "musica_desde": ${song.subida} menos el segundo en que empieza el giro (míralo con python3 plantilla/trailer.py frases mi-app)` : `empieza la canción en el segundo ${song.subida} menos el segundo en que empieza el giro`}. si sale negativo, deja 0.`
         : `musica_desde: ${desde}. subida: ${song.subida} s. empieza la canción desde el principio.`;
-    const songText = song.mixkit_id && safeURL(song.descarga)
+    const own = song.id === 'propia';
+    // framelog=verbose escondería las líneas de volumen: con el filtro tal cual, ffmpeg escribe una cada 0,1 s.
+    const songText = own
+      ? `voy a usar una canción mía: pídeme el archivo y guárdalo en mi-app/sonido/musica.mp3. avísame de que, si no es libre, x o youtube pueden quitarle el sonido. busca la subida con ffmpeg (ffmpeg -i mi-app/sonido/musica.mp3 -af ebur128 -f null -: el salto del volumen momentáneo, la M de cada línea) y elige desde qué segundo empieza la canción para que la subida caiga en la frase clave del guion${hf ? ' (ese segundo va en "musica_desde", dentro de "sonido", en mi-app/trailer.json)' : ''}. enséñame el trozo antes de montar.`
+      : song.mixkit_id && safeURL(song.descarga)
       ? [`canción: «${song.nombre}», de mixkit, id ${song.mixkit_id}.${song.autor ? ` autor: ${song.autor}.` : ''} se escucha en ${song.url}.`,
          `descárgala de ${song.descarga} y guárdala como mi-app/sonido/musica.mp3. si no puedes descargarla, pídeme el archivo; no la sustituyas sin preguntarme.`,
          song.nota || '', rise,
          alt ? `si no encaja, la alternativa es «${alt.nombre}», id ${alt.mixkit_id} (${alt.descarga}). ${alt.nota}. pregúntame antes de cambiarla.` : ''].filter(Boolean).join('\n')
       : 'la canción concreta está pendiente. busca una canción real de este tipo en mixkit y acuerda conmigo su nombre, id y enlace antes de bajarla. no inventes una canción ni un id. guárdala en mi-app/sonido/musica.mp3.';
-    const engine = state.motor === 'hyperframes' ? `motor: hyperframes.
+    const engine = state.motor === 'remotion' ? `motor: remotion, con el proyecto del estilo snap.
+no uses hyperframes, la plantilla de vídeo ni plantilla/trailer.py. copia estilos/snap/proyecto/ a mi-app/ (sin node_modules ni out) y trabaja ahí: npm install y npx remotion studio para verlo.
+lee estilos/snap/ESTILO.md: qué componente va en cada plano, cómo se cuadra cada uno con los pulsos de la canción y qué se cambia. lo que cambia de una app a otra está arriba de src/Trailer.tsx (textos, imágenes de public/ y pulsos).
+el render y el sonido, desde mi-app: bash herramientas/sonido.sh sonido/musica.mp3 <segundo de la canción por el que empieza> (lee su cabecera: renderiza sin sonido, corta la canción, la deja a -14 LUFS y lo junta).
+formato: el proyecto es horizontal (1920 × 1080)${state.formato === 'horizontal' ? '. si quiero vertical, crea una composición de 1080 × 1920 en src/Root.tsx y revisa el encuadre de cada plano.' : state.formato === 'vertical' ? ' y lo quiero vertical: crea una composición de 1080 × 1920 en src/Root.tsx y revisa el encuadre de cada plano.' : ' y quiero los dos: crea también una composición de 1080 × 1920 en src/Root.tsx, revisa el encuadre de cada plano y entrega los dos vídeos.'}
+si hay voz, cada archivo de voz va con <Audio> de remotion en el plano de su frase; si no, solo texto. si uso mi voz, el autoprompter necesita mi-app/trailer.json: escribe ahí solo las escenas y las frases, con sus ids y el formato del README.md, para grabar con python3 grabar-voz/servidor.py mi-app y limpiar las tomas con python3 grabar-voz/procesar_tomas.py mi-app.`
+      : state.motor === 'hyperframes' ? `motor: hyperframes.
 usa la plantilla del kit y el esquema real de plantilla/trailer.json. prepara mi-app/trailer.json con "estilo": "${state.estilo}" y las elecciones de abajo. el json de arranque conserva textos y rutas de captura de ejemplo: sustitúyelos tras aprobar el guion, no los presentes como datos reales.
 comprueba estilos/${state.estilo}/escenas.js y estilo.css (o su subcarpeta motor/). si faltan, crea el motor del estilo adaptando plantilla/motor/ a la receta. el campo estilo por sí solo no crea las animaciones.
 lee los requisitos del README.md y comprueba python3, ffmpeg, ffprobe y node. desactiva la telemetría de hyperframes con npx hyperframes@0.9.72 telemetry disable.
@@ -205,12 +229,13 @@ ${state.formato==='ambos'?'entrega dos vídeos y revisa ambos encuadres: horizon
 
 empieza ejecutando el comando anterior. si ya existe la carpeta trailers, comprueba que es el repositorio correcto y entra en kit sin sobrescribir trabajo.
 lee AGENTE.md, GANCHOS.md, README.md y estilos/${state.estilo}/ESTILO.md. si falta esta receta en el repositorio, dímelo y pídemela antes de montar el vídeo. no finjas haberla leído.
+en GANCHOS.md, del 21 al 37 es lo más reciente del kit: que cada frase dé tiempo a leerse, una frase cada vez, la letra más pequeña y en el centro, fundidos a negro y la subida de la canción en la frase clave. úsalo.
 
 quiero hacer contigo el tráiler de mi app. no inventes cifras, usuarios, testimonios, pantallas ni promesas. pregunta lo que falte. las elecciones de este prompt mandan sobre las recomendaciones generales del kit.
 
-estilo: ${style.nombre} (${style.id}). ${style.linea}
+estilo: ${style.nombre}${style.nombre === style.id ? '' : ` (${style.id})`}. ${style.linea}
 animación: ${animation.nombre}. ${animation.linea}
-tipo de canción: ${song.tipo}. ${song.linea}
+${own ? 'canción: una mía.' : `tipo de canción: ${song.tipo}. ${song.linea}`}
 ${songText}
 la música no se redistribuye con el kit. revisa su licencia y descarga los efectos que vayas a usar desde su fuente.
 efectos: solo cuando pasa algo en pantalla (un clic, algo que aparece, un golpe). el cambio de escena lo marca la música, sin efecto. si un efecto silba o suena a aire que pasa, quítalo.
@@ -224,7 +249,7 @@ si la carpeta en la que empezaste es el repositorio de mi app, léelo, y mira su
 propón tres ganchos. enséñame el guion por escenas y espera a que lo apruebe antes de animar. usa capturas reales. el primer fotograma ya debe decir algo y la promesa debe llegar antes del segundo cuatro.
 comprueba que el texto se lea en el móvil, que la música no tape la voz y que el vídeo se entienda sin sonido. entrégame el mp4 y un borrador corto del texto para publicarlo. no publiques nada por mí.
 
-si lo presento a la competición express de tráilers: el mejor tráiler de la app en la que esté currando se lleva el portátil de adrián alonso. máximo 90 segundos. se participa respondiendo al tweet ${TWEET} con el vídeo y una línea de qué hace la app, hasta el domingo 6 de diciembre de 2026 a las 23:59 (hora de madrid).
+si lo presento a la competición express de tráilers: los dos mejores tráilers de cualquier proyecto en el que esté currando se llevan el samsung fold s7 y el portátil de adrián alonso; el 1º elige cuál quiere y el 2º se lleva el otro. máximo 90 segundos, uno por persona, y vale uno ya hecho. se participa respondiendo al tweet ${TWEET} con el vídeo y una línea de qué hace. recuérdame contar en la respuesta qué me ha costado sacarlo (herramientas, tiempo, dinero o una suscripción más barata): el jurado lo valora. un jurado de gente de la comunidad elige 4 finalistas y luego vota la comunidad 24 h, y ese voto cuenta como uno más del jurado. solo para gente que viva en españa. hasta el domingo 13 de diciembre de 2026 a las 23:59 (hora de madrid).
 web de la competición: https://adrianalonsodev.github.io/trailers/
 repositorio: ${REPO}
 `;
@@ -259,14 +284,16 @@ repositorio: ${REPO}
     minimal:[12,18,12,18,12,18,12,18,12,18,12,18,12,18,12,18,12,18,12,18,12,18,12,18],
     epica:[4,5,6,6,8,9,10,12,13,15,16,18,20,22,24,26,28,30,32,33,34,35,36,36],
     electronica:[22,8,30,12,26,6,34,14,24,8,32,10,28,6,36,12,22,8,30,14,26,8,34,10],
-    piano:[8,12,16,14,10,8,10,14,18,16,12,9,8,11,15,19,16,12,9,8,10,13,11,8]
+    piano:[8,12,16,14,10,8,10,14,18,16,12,9,8,11,15,19,16,12,9,8,10,13,11,8],
+    propia:[8,10,8,11,9,12,10,13,11,14,12,17,30,34,36,32,35,31,34,30,33,31,34,30]
   };
   const icons = {
     propia:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
     sintetica:'<svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>',
     texto:'<span class="glyph">Aa</span>',
     hyperframes:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M3 15h18M8 5v4M13 5v4M8 15v4M13 15v4"/></svg>',
-    'sin-hyperframes':'<span class="glyph mono">&lt;/&gt;</span>'
+    'sin-hyperframes':'<span class="glyph mono">&lt;/&gt;</span>',
+    remotion:'<svg viewBox="0 0 24 24"><path d="M5.5 4v16l14-8z"/><path d="M10 9.4v5.2l4.5-2.6z"/></svg>'
   };
   function render() {
     const step = state.paso;
@@ -274,7 +301,7 @@ repositorio: ${REPO}
     $('#pasos').innerHTML = labels.map((l,i)=>`<li><button type="button" class="step-button ${i+1<step?'done':''}" data-step="${i+1}" aria-label="paso ${i+1}: ${l}" ${step===i+1?'aria-current="step"':''}><span class="step-number">${String(i+1).padStart(2,'0')}</span><span class="step-name">${l}</span></button></li>`).join('');
     $('#contador').textContent = `paso ${step} de 8 · ${labels[step-1]}`;
     $('#titulo').textContent = headings[step-1][0];
-    $('#descripcion').textContent = headings[step-1][1];
+    $('#descripcion').textContent = step === 5 && state.estilo === 'snap' ? 'el estilo snap se monta con remotion.' : headings[step-1][1];
     $('#avance').textContent = `${step} / 8`;
     $('#anterior').disabled = step === 1;
     $('#siguiente').textContent = step === 8 ? 'copiar prompt' : step === 7 ? (hasApp() ? 'ver mi kit' : 'saltar · ver mi kit') : `seguir · ${labels[step]}`;
@@ -339,18 +366,18 @@ repositorio: ${REPO}
   // visor de la muestra en grande, con sonido
   $('#visor').addEventListener('click',e=>{ if (e.target === e.currentTarget) e.currentTarget.close(); });
   $('#visor-cerrar').addEventListener('click',()=>$('#visor').close());
-  $('#visor-elegir').addEventListener('click',()=>{ const id=$('#visor').dataset.id; if (state.estilo!==id) { choose('estilo',id); announce(`estilo elegido: ${selected('estilo').nombre}.`); } $('#visor').close(); });
+  $('#visor-elegir').addEventListener('click',()=>{ const id=$('#visor').dataset.id; if (state.estilo!==id) { const note=choose('estilo',id); announce(`estilo elegido: ${selected('estilo').nombre}.${note?` ${note}`:''}`); } $('#visor').close(); });
   $('#visor').addEventListener('close',()=>{ const v=$('#visor-video'); v.pause(); v.removeAttribute('src'); v.load(); mediaState(); lastFocus?.focus?.({preventScroll:true}); });
   $('#reset').addEventListener('click',()=>{state=normalise({});persist();render();announce('kit reiniciado.');});
   window.addEventListener('hashchange',()=>{if(data){state=readState();render();}});
   // el bloque rojo del final cambia solo al cerrarse la competición, como en la web
-  const CIERRE = new Date('2026-12-06T23:59:00+01:00').getTime();
+  const CIERRE = new Date('2026-12-13T23:59:00+01:00').getTime();
   function competicion() {
     const r = CIERRE - Date.now();
     if (r > 0) { setTimeout(competicion, Math.min(r + 500, 2147483000)); return; }
     document.body.classList.add('cerrada');
     $('#fin-titulo').textContent = 'se ha cerrado';
-    $('#fin-texto').textContent = 'el lunes, los 4 finalistas.';
+    $('#fin-texto').textContent = 'el lunes 14, el jurado elige 4 finalistas.';
     $('#fin-tweet').hidden = true;
   }
   competicion();
