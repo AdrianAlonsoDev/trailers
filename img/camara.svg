@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 540" fill="#191713">
+  <title>cámara de cine a la carrera</title>
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(18)">
+      <circle cx="3" cy="3" r="1.45" fill="#191713"/>
+    </pattern>
+    <g id="reel">
+      <circle r="71" fill="#191713"/>
+      <circle r="63" stroke="#fff9e9" stroke-width="2.5" fill="none"/>
+      <g fill="#fff9e9">
+        <circle cy="-40" r="17"/>
+        <circle cx="38" cy="-12" r="17"/>
+        <circle cx="23.5" cy="32.5" r="17"/>
+        <circle cx="-23.5" cy="32.5" r="17"/>
+        <circle cx="-38" cy="-12" r="17"/>
+        <circle r="12"/>
+      </g>
+      <circle r="6"/>
+    </g>
+    <g id="eye" stroke="#191713" stroke-width="4.3">
+      <ellipse rx="21.5" ry="36" fill="#fffaf0"/>
+      <path d="M19-8Q18-26 8-26C-8-26-14 27 3 28Q16 30 19 2L8-2Z" stroke="none"/>
+    </g>
+    <path id="star" d="M0-29Q2-3 21 0Q3 3 0 29Q-3 3-21 0Q-3-3 0-29"/>
+    <style>
+      @media (prefers-reduced-motion:no-preference) {
+        .spool{animation:roll 1.15s cubic-bezier(.15,.66,.2,1) both}
+        @keyframes roll{from{transform:rotate(-150deg)}to{transform:rotate(0)}}
+      }
+    </style>
+  </defs>
+
+  <!-- tinta, aire y sombra -->
+  <ellipse cx="314" cy="515" rx="205" ry="10" fill="url(#dots)"/>
+  <path d="M142 512Q322 501 488 512Q352 520 142 512"/>
+  <use href="#star" transform="translate(111 103) rotate(9) scale(.8)"/>
+  <use href="#star" transform="translate(468 84) rotate(10)"/>
+  <use href="#star" transform="translate(569 331) rotate(-5) scale(.65)"/>
+  <use href="#star" transform="translate(302 456) rotate(8) scale(.55)"/>
+  <path d="M484 132l31-31q9-7 11 0t-42 31m11 10 43-10q10 0 5 7t-48 3M43 366l-25 3q-12-3-6-8t31 5m9 10-24 19q-10 3-8-4t32-15"/>
+  <path d="M122 143 15 162l109-9zm-45 38L29 192l47-3zm75-60-40 11 41-3zm23 270-78 3 69 5zm21 41-67 4 63 4z"/>
+  <g stroke="#191713" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- piernas -->
+    <path fill="none" stroke-width="29" d="M275 307C273 358 262 448 159 388M308 311C348 318 370 320 394 354S423 401 428 413"/>
+    <!-- zapatilla de atrás -->
+    <g transform="translate(153 395) rotate(31)">
+      <path d="M-25-16q17 4 33-1c14-5 24 31 12 38q-22 8-44 10z" fill="#fffaf0"/>
+      <path d="M3-14Q17-4 12 23M-7-14Q6-5 2 24" fill="none" stroke="#ed3b23" stroke-width="4"/>
+      <path fill="#fffaf0" d="M-38-31C-60-38-67-18-71 15l-16 77c-3 21 9 32 25 28 31-7 52-57 43-105Z"/>
+      <path d="M-72 87q-7 4-14 0m18-14q-7 4-14 0m26-67q-7 4-13 0m17-12q-7 3-15 0" stroke-width="3"/>
+      <path fill="#ef3f25" d="M-32-31C-53-37-53-4-55 18c-2 37-22 64-16 87 4 16 26 9 43-2 23-15 24-39 16-58-4-11 20-11 11-27-4-7-12-4-18 2-1-12-3-25 5-35s-3-13-18-16Z"/>
+      <path d="M-51-6Q-39-11-23 4m-24 21q10-2 18 2" stroke-width="3.5" fill="none"/>
+      <path d="M-72 90q16-33 61-23c1 24-26 47-49 48q-18-3-12-25Z" fill="#fffaf0" stroke-width="4.5"/>
+      <path d="M-64 105q27-1 48-30" fill="none" stroke-width="3"/>
+      <path d="M-42 45l25-5m-23 17 26-5" fill="none" stroke-width="11"/>
+      <path d="M-42 45l25-5m-23 17 26-5" stroke="#fffaf0" stroke-width="5"/>
+    </g>
+    <!-- zapatilla de delante -->
+    <g transform="translate(427 402) rotate(-24)">
+      <path d="M-20 23l-5-26q0-12 13-13 30-7 36 2l-5 36z" fill="#fffaf0"/>
+      <path d="M-21-3Q0-8 22-4M-20 5Q2 1 21 4" stroke="#ef3f25" stroke-width="4" fill="none"/>
+      <path d="M-41 64q-4 18 17 20c57 1 117-1 148-17 26-13 15-61-7-65Z" fill="#fffaf0"/>
+      <path d="M-31 70v10m16-9v11M3 73v9m18-11v10m18-11v10m18-13v10m18-13v10m18-15v10m17-17v10" stroke-width="3.5"/>
+      <path d="M-42 64q-3-22 11-47 3-6 10-4C-8 20 8 20 20 10c13-12 14-24 27-21q10 1 6 11l-3 7C91-17 121-4 127 21q5 17-11 27-33 23-150 22Z" fill="#ef3f25"/>
+      <path d="M-39 50q72 10 124-7l29-30 10 25-11 11Q69 74-38 68Z" fill="url(#dots)" stroke="none"/>
+      <path d="M81-4c28-7 53 11 46 39q-6 14-24 17-2-29-33-46Z" fill="#fffaf0" stroke-width="4.5"/>
+      <path d="M83 11q21 8 27 33m-146-2 15-8 2-15" stroke-width="3" fill="none"/>
+      <path d="M36 9q12 4 13 17M20 17q10 3 13 14M4 23q10 2 11 12" fill="none" stroke-width="12"/>
+      <path d="M36 9q12 4 13 17M20 17q10 3 13 14M4 23q10 2 11 12" fill="none" stroke="#fffaf0" stroke-width="6"/>
+      <path d="M-34 51C9 61 74 51 98 44" fill="none" stroke-width="3.5"/>
+    </g>
+    <!-- brazo y guante delanteros -->
+    <path d="M350 289Q480 370 525 230" stroke-width="27" fill="none"/>
+    <g transform="translate(521 230) rotate(18)" fill="#fffaf0">
+      <path d="M-18 15c-14 1-15 21-4 23q22 0 37-8c11-6 3-21-5-19Z"/>
+      <path d="M-15 26c-4-22-35-20-32-54 1-10 3-21 19-28-1-13 12-24 22-22 7-14 29-19 40-9 13-5 32 2 33 18q22 10 8 33C68-15 46-5 30 1L12 21Z"/>
+      <path d="M-31-55q10-9 22-6l21 8c14 6 5 28-11 24l-14-2q18 5 16 21m-9-67q17 1 29 11m11-21q8 6 13 14m20 5q-14 8-18 22m26 6q-18 3-23 18" fill="none" stroke-width="4"/>
+      <path d="M-2-58q-4-12 6-14" stroke-width="3"/>
+    </g>
+    <!-- cámara -->
+    <g transform="rotate(-7 293 242)">
+      <g stroke="none">
+        <use href="#reel" transform="translate(221 114) scale(.94)"/>
+        <use href="#reel" transform="translate(345 98) scale(1.09)"/>
+      </g>
+      <g stroke="none" transform="translate(227 114) scale(.94)">
+        <use href="#reel" class="spool"/>
+      </g>
+      <g stroke="none" transform="translate(352 98) scale(1.09)">
+        <use href="#reel" class="spool"/>
+      </g>
+      <rect x="141" y="156" width="225" height="167" rx="34"/>
+      <rect x="154" y="156" width="216" height="167" rx="32" fill="#fffaf0"/>
+      <rect x="170" y="156" width="212" height="167" rx="32" fill="#ef3f25"/>
+      <path d="M182 178v113q0 17 25 19h141l-23 13H194q-23-4-23-42v-79Z" fill="url(#dots)" stroke="none"/>
+      <path d="M190 188q3-14 19-14h28m10 0h8" stroke="#fffaf0" stroke-width="5" fill="none"/>
+      <path d="M244 206q-12-4-21 0m18 9q-10-3-20 1m16 9q-9-2-17 1" stroke-width="4" fill="none"/>
+      <!-- objetivo -->
+      <rect x="373" y="204" width="51" height="63" rx="6" fill="#fffaf0"/>
+      <path d="M383 206v58m12-58v58m11-58v58" stroke-width="5"/>
+      <path d="M416 211l38-19v86l-38-17Z"/>
+      <ellipse cx="456" cy="235" rx="15" ry="44" fill="#fffaf0"/>
+      <ellipse cx="459" cy="235" rx="7" ry="33"/>
+      <path d="M423 222l17-9" stroke="#fffaf0" stroke-width="4"/>
+      <!-- cara -->
+      <g transform="translate(286 219) rotate(9)"><use href="#eye"/></g>
+      <g transform="translate(335 216) rotate(6) scale(.94 .96)"><use href="#eye"/></g>
+      <path d="M255 259Q301 281 351 254c-5 28-22 51-51 49q-30-2-45-44Z" stroke-width="4"/>
+      <path d="M282 293q8-11 20-7 14-7 26-3-18 24-46 10Z" fill="#ef3f25" stroke="none"/>
+      <path d="M251 264q0-7 8-10m88-5q8 2 9 10" fill="none" stroke-width="4"/>
+    </g>
+    <!-- brazo y guante traseros -->
+    <path d="M197 251C145 184 84 194 77 259" fill="none" stroke-width="27"/>
+    <path d="M213 241q3 14-21 25" stroke-width="5" fill="none"/>
+    <g transform="translate(77 259) rotate(14)" fill="#fffaf0">
+      <rect x="-32" y="-13" width="60" height="22" rx="11"/>
+      <path d="M-22 4C-42 18-56 44-38 59q0 24 26 21c7 12 33 12 40-3q17-1 18-19c23-2 22-28 4-36-17-8-23-14-34-18Z"/>
+      <path d="M43 58c-14 1-18-13-23-18q-10-5-17 2m25 35q-8-1-8-10m-32 13c-5-4-6-13-3-17m-23-5q-1-7 4-14M-23 31l7-9m4 10 6-7" fill="none" stroke-width="4"/>
+    </g>
+    <path d="M580 393q21 13 12 39m1-49q12 7 15 21M16 469q3 21 24 24m-26-5q0 7 9 10" stroke-width="4" fill="none"/>
+  </g>
+</svg>
