@@ -200,6 +200,7 @@ h1{grid-area:title;align-self:start;line-height:1;margin-left:-.25%}
 
 /* Las dos vistas usan el mismo enlace y las mismas cifras. */
 .section-top,.twh,.twn b,.twf,.twf span,.twd,.credits{display:flex;align-items:center}
+.vote{margin:28px 0 34px;padding:28px 26px;border-radius:26px;background:var(--white);border:1px solid var(--line)}.vote h3{font-family:Cartel,var(--display,serif);font-size:clamp(30px,6vw,42px);line-height:1;letter-spacing:-.02em;color:var(--ink)}.vote p{margin-top:12px;font-size:17px;line-height:1.45;color:var(--ink);max-width:40em}.vote .vote-note{font-size:14.5px;color:var(--soft)}.vote .vote-note a{color:inherit}.vote .vote-btn{margin-top:20px}
 .section-top,.credits{justify-content:space-between;gap:14px;flex-wrap:wrap}
 .section-top sup{display:inline-block;font:500 .37em/1 var(--sans);letter-spacing:-.042em;vertical-align:top;margin:.34em 0 0 -.16em;color:var(--soft)}
 .views:not([hidden]){display:inline-flex;align-items:center;gap:20px}
@@ -533,7 +534,7 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
       </div>
       <div class="intro after">
         <p class="lead">el lunes 14 el jurado elige <strong>4 finalistas.</strong></p>
-        <p class="how">luego votáis vosotros durante 24 h.<br>el martes 15, los ganadores.</p>
+        <p class="how">mientras, <a href="#votar">votad vuestro favorito</a>.<br>el martes 15 por la mañana, los ganadores.</p>
       </div>
       <div class="actions" id="cdp">
         <span id="digits" role="timer" aria-label="tiempo hasta el cierre" hidden></span>
@@ -554,6 +555,12 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
           <button type="button" aria-pressed="true" aria-controls="entries">portadas</button>
           <button type="button" aria-pressed="false" aria-controls="entries">tweets</button>
         </div>
+      </div>
+      <div class="vote" id="votar">
+        <h3>vota tu favorito</h3>
+        <p>responde al tweet de la votación con el nº del tráiler que más te guste (del 01 al 24). un voto por cuenta: si respondes varias veces, cuenta la última. hasta el martes 15 a las 8:00.</p>
+        <p class="vote-note">sirve para ver qué os gusta y ayuda al jurado a decidir: suma, pero no es un punto extra ni cuenta como un voto. deciden <a href="https://x.com/pedropalvareez" target="_blank" rel="noopener">@pedropalvareez</a> y <a href="https://x.com/borjitaea" target="_blank" rel="noopener">@borjitaea</a>. el recuento no se enseña hasta el final.</p>
+        <a class="btn vote-btn" id="vote-link" href="https://x.com/adrian_dev" target="_blank" rel="noopener">votar en x <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div class="tws" id="entries">
         <!--
@@ -770,10 +777,10 @@ Sí, también Mercadona.</p></div><div class="twm"><img src="img/p-mafw.jpg" alt
           <article class="ev" data-t="2026-12-14T19:00:00+01:00">
             <div class="t"><span><span class="dia">lunes 14</span> · 19:00</span><span class="st"></span></div>
             <h3>el jurado elige 4 finalistas</h3>
-            <p>luego votáis vosotros durante 24 h. vuestro voto cuenta como uno más del jurado.</p>
+            <p>mientras, votáis vuestro favorito respondiendo al tweet de la votación con su nº. sirve para ver qué os gusta y ayuda al jurado a decidir, pero no es un punto extra.</p>
           </article>
-          <article class="ev" data-t="2026-12-15T19:00:00+01:00">
-            <div class="t"><span><span class="dia">martes 15</span> · 19:00</span><span class="st"></span></div>
+          <article class="ev" data-t="2026-12-15T09:00:00+01:00">
+            <div class="t"><span><span class="dia">martes 15</span> · de 9:00 a 10:00</span><span class="st"></span></div>
             <h3>los ganadores</h3>
             <p>gracias a <a href="https://x.com/danimartin2811" target="_blank" rel="noopener">@danimartin2811</a>, <a href="https://x.com/Fsociety_17" target="_blank" rel="noopener">@Fsociety_17</a> y <a href="https://x.com/olafmeneses" target="_blank" rel="noopener">@olafmeneses</a> por sumar tres premios.</p>
           </article>
