@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>competición express de tráilers · 5 premios</title>
-<meta name="description" content="el 1º elige entre mi samsung fold s7 y mi portátil. el 2º se lleva el otro. la comunidad pone los otros tres premios. el jurado elige a los 5 ganadores. el martes 15, de 9:00 a 10:00, los ganadores.">
-<meta property="og:title" content="competición express de tráilers · 5 premios">
-<meta property="og:description" content="el 1º elige entre mi samsung fold s7 y mi portátil. el 2º se lleva el otro. la comunidad pone los otros tres premios. el jurado elige a los 5 ganadores. el martes 15, de 9:00 a 10:00, los ganadores.">
+<title>competición express de tráilers · ganadores</title>
+<meta name="description" content="ha ganado @InversorTactico. 24 tráilers y 5 ganadores: @InversorTactico, @JustMicrock, @larped, @JoseEstevez520 y @olafmeneses. y hoy... el reto gordo.">
+<meta property="og:title" content="competición express de tráilers · ganadores">
+<meta property="og:description" content="ha ganado @InversorTactico. 24 tráilers y 5 ganadores: @InversorTactico, @JustMicrock, @larped, @JoseEstevez520 y @olafmeneses. y hoy... el reto gordo.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://adrianalonsodev.github.io/trailers/img/og.jpg?v=6">
 <meta name="twitter:image" content="https://adrianalonsodev.github.io/trailers/img/og.jpg?v=6">
@@ -216,6 +216,7 @@ h1{grid-area:title;align-self:start;line-height:1;margin-left:-.25%}
 .twm img{width:100%;height:100%;object-fit:cover;transition:transform .44s var(--ease)}
 .nb{position:absolute;left:11px;top:11px;z-index:2;min-width:38px;padding:7px 9px;border-radius:8px;background:var(--red);color:#fff;font:800 18px/1 var(--sans);letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 2px 10px #0004}
 @media(max-width:700px){.posters .nb{left:6px;top:6px;min-width:30px;padding:5px 7px;font-size:15px;border-radius:6px}}
+.win{position:absolute;right:11px;top:11px;z-index:2;padding:7px 10px;border-radius:8px;background:var(--ink);color:#fff;font:800 15px/1 var(--sans);letter-spacing:-.01em}.win.men{background:var(--white);color:var(--ink);font-weight:700;font-size:13px}@media(max-width:700px){.posters .win{right:6px;top:6px;padding:5px 7px;font-size:12px;border-radius:6px}}.award .proj{color:var(--soft);font-weight:500}.tally{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;max-width:420px}.tally li{display:flex;align-items:baseline;gap:10px;font-size:17px}.tally b{color:var(--red);font-variant-numeric:tabular-nums}.tally span{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
 .twd{position:absolute;left:11px;bottom:11px;gap:7px;background:#100e0cd9;color:white;padding:6px 9px;border-radius:6px;font:600 12px/1 var(--sans);letter-spacing:0;font-variant-numeric:tabular-nums}
 .twd i{display:block;width:0;height:0;border-block:5px solid transparent;border-left:8px solid currentColor;font-size:0}
 .twh{margin:var(--pad) var(--pad) 0;gap:10px;line-height:1.24}
@@ -489,7 +490,7 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
 <script>
   // Elegir el cartel antes del primer pintado, incluso si hay que descargar el resto del HTML.
   const deadline = Date.parse('2026-12-13T23:59:00+01:00');
-  document.body.classList.add(Date.now() < deadline ? 'open' : 'closed');
+  document.body.classList.add('closed');
 </script>
 <a class="skip" href="#contenido">ir al contenido</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -507,16 +508,13 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
 
 <header class="wrap top">
   <a class="brand" href="https://x.com/adrian_dev" target="_blank" rel="noopener"><img src="img/a-adrian_dev.jpg?v=2" width="30" height="30" alt="">@adrian_dev</a>
-  <a class="shortcut" href="#premios">premios</a>
-  <a class="shortcut" href="#bases">bases</a>
+  <a class="shortcut" href="#ganadores">ganadores</a>
+  <a class="shortcut" href="#participantes">tráilers</a>
   <button type="button" class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="menú" hidden></button>
   <nav id="menu" aria-label="secciones">
+    <a href="#ganadores">ganadores</a>
+    <a href="#votar">votación</a>
     <a href="#participantes">tráilers</a>
-    <a href="#premios">premios</a>
-    <a href="#bases">bases</a>
-    <a href="#plan">el plan</a>
-    <a href="#porque">jurado</a>
-    <a href="#recursos">recursos</a>
     <a class="kitlink" href="kit/">kit gratis <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
 </header>
@@ -529,27 +527,80 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
         <img class="after" src="img/sala.svg" width="624" height="540" alt="" fetchpriority="high">
       </div>
       <h1><span class="sr">competición express de tráilers</span><img src="img/cartel.svg" alt="" width="680" height="222" fetchpriority="high"></h1>
-      <div class="intro before">
-        <p class="lead"><a href="#premios">5 premios<svg viewBox="0 0 124 8" aria-hidden="true" preserveAspectRatio="none"><path d="M1 5Q44-2 119 2q6 1 4 2Q54 3 3 8-1 8 1 5Z"/></svg></a>. el 1º elige entre <strong>mi samsung fold s7</strong> y <strong>mi portátil</strong>.</p>
-        <p class="how during">responde al tweet con el tráiler de tu proyecto <span>(máx. 90 s).</span></p>
-        <noscript><p class="how">el tráiler de tu proyecto en respuesta al tweet <span>(máx. 90 s).</span></p></noscript>
-      </div>
       <div class="intro after">
-        <p class="lead">el jurado elige a los <strong>5 ganadores.</strong></p>
-        <p class="how">mientras, <a href="#votar">votad vuestro favorito</a>.<br>el martes 15, de 9:00 a 10:00, los ganadores.</p>
+        <p class="lead">ha ganado <strong><a href="https://x.com/InversorTactico" target="_blank" rel="noopener">@InversorTactico</a>.</strong></p>
+        <p class="how">24 tráilers y 5 ganadores.<br>gracias a todos por el currazo &lt;3</p>
       </div>
       <div class="actions" id="cdp">
-        <span id="digits" role="timer" aria-label="tiempo hasta el cierre" hidden></span>
-        <a class="btn submit" href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener"><span class="during">dejar mi tráiler</span><noscript>ver el tweet</noscript> <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn after" href="#participantes"><span>ver <span data-count>los 24 tráilers</span></span> <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
-        <div class="deadline before">
-          <span id="cdl">cierre · 13/12 a las 23:59</span>
-          <a class="calendar calbtn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261213T225900Z&details=se%20cierra%20el%20domingo%2013%2F12%20a%20las%2023%3A59.%20ya%20van%205%20premios.%20el%201%C2%BA%20elige%20entre%20mi%20samsung%20fold%20s7%20y%20mi%20port%C3%A1til%2C%20el%202%C2%BA%20se%20lleva%20el%20otro%20y%20el%203%C2%BA%2C%20el%20samsung%20s24%20de%20%40danimartin2811.%20el%204%C2%BA%2C%20un%20mes%20de%20vps%20gratis%20de%20%40Fsociety_17%2C%20y%20el%205%C2%BA%2C%2025%20%E2%82%AC%20para%20la%20suscripci%C3%B3n%20de%20ia%20que%20elijas%2C%20de%20%40olafmeneses.%20se%20participa%20respondiendo%20a%20x.com%2Fadrian_dev%2Fstatus%2F2129261511059079390&location=x.com%2Fadrian_dev" aria-label="ponerlo en el calendario" title="ponerlo en el calendario"><svg aria-hidden="true" class="icon calendario"><use href="#calendario"/></svg></a>
-        </div>
-        <p class="status after">participación cerrada <a href="#plan">ver el plan <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a></p>
+        <a class="btn after" href="#ganadores"><span>ver los ganadores</span> <svg class="icon down" aria-hidden="true"><use href="#down"/></svg></a>
+        <p class="status after">y hoy... el reto gordo 😁 <a href="https://x.com/adrian_dev" target="_blank" rel="noopener">@adrian_dev <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a></p>
       </div>
     </div>
 
+  </div>
+
+  <section id="ganadores" class="block feature" aria-labelledby="win-title">
+    <div class="wrap prizes">
+      <div class="album">
+        <h2 id="win-title">los <svg class="five" aria-hidden="true"><use href="#cinco"/></svg><span class="sr">5</span> ganadores</h2>
+        <p class="byline">24 tráilers. jurado: <a href="https://x.com/borjitaea" target="_blank" rel="noopener">@borjitaea</a> y <a href="https://x.com/pedropalvareez" target="_blank" rel="noopener">@pedropalvareez</a>.</p>
+      </div>
+      <div class="awards">
+        <article class="award">
+          <span class="rank">1º</span>
+          <div>
+            <h3><a href="https://x.com/InversorTactico/status/2132232525409825001" target="_blank" rel="noopener">@InversorTactico</a> <span class="proj">· nido</span></h3>
+            <p>elige entre mi samsung fold s7 y mi portátil.</p><p>por cómo cuenta la historia y lo que te hace sentir.</p>
+          </div>
+        </article>
+        <article class="award">
+          <span class="rank">2º</span>
+          <div>
+            <h3><a href="https://x.com/JustMicrock/status/2129969068216103182" target="_blank" rel="noopener">@JustMicrock</a> <span class="proj">· micr-research</span></h3>
+            <p>se lleva el que no elija el 1º.</p><p>por la atención al detalle y lo bien montado que está.</p>
+          </div>
+        </article>
+        <article class="award">
+          <span class="rank">3º</span>
+          <div>
+            <h3><a href="https://x.com/larped/status/2131085536433439052" target="_blank" rel="noopener">@larped</a> <span class="proj">· bangers</span></h3>
+            <p>el samsung s24 que puso <a href="https://x.com/danimartin2811" target="_blank" rel="noopener">@danimartin2811</a>.</p><p>va al grano: en 20 segundos cuenta muchísimo y te atrapa.</p>
+          </div>
+        </article>
+        <article class="award">
+          <span class="rank">4º</span>
+          <div>
+            <h3><a href="https://x.com/JoseEstevez520/status/2132191992599732413" target="_blank" rel="noopener">@JoseEstevez520</a> <span class="proj">· kolmi</span></h3>
+            <p>un mes de vps gratis de <a href="https://x.com/Fsociety_17" target="_blank" rel="noopener">@Fsociety_17</a>.</p>
+          </div>
+        </article>
+        <article class="award">
+          <span class="rank">5º</span>
+          <div>
+            <h3><a href="https://x.com/olafmeneses/status/2132248178049130839" target="_blank" rel="noopener">@olafmeneses</a> <span class="proj">· mafw</span></h3>
+            <p>25 € para la suscripción de ia que elija.</p>
+          </div>
+        </article>
+        <article class="award">
+          <span class="rank">★</span>
+          <div>
+            <h3><a href="https://x.com/danimartin2811" target="_blank" rel="noopener">@danimartin2811</a> y <a href="https://x.com/InfraScaler" target="_blank" rel="noopener">@InfraScaler</a></h3>
+            <p>menciones especiales del jurado.</p>
+          </div>
+        </article>
+        <article class="award">
+          <span class="rank">♥</span>
+          <div>
+            <h3><a href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener">spainos</a>, de <a href="https://x.com/nicomenax" target="_blank" rel="noopener">@nicomenax</a></h3>
+            <p>el más votado por vosotros. mi mención especial.</p>
+          </div>
+        </article>
+      </div>
+      <p class="note">si un ganador no quiere su premio, elige él a qué participante se lo da.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
     <section id="participantes" class="gallery" aria-labelledby="pzt">
       <div class="section-top">
         <h2 id="pzt"><span class="before">tráilers <sup id="pzc" data-total>24</sup></span><span class="after">participantes</span></h2>
@@ -559,10 +610,16 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
         </div>
       </div>
       <div class="vote" id="votar">
-        <h3>vota tu favorito</h3>
-        <p>responde al tweet de la votación con el nº del tráiler que más te guste (del 01 al 24). un voto por cuenta: si respondes varias veces, cuenta la última. hasta el martes 15 a las 8:00.</p>
-        <p class="vote-note">sirve para ver qué os gusta y ayuda al jurado a decidir: suma, pero no es un punto extra ni cuenta como un voto. deciden <a href="https://x.com/pedropalvareez" target="_blank" rel="noopener">@pedropalvareez</a> y <a href="https://x.com/borjitaea" target="_blank" rel="noopener">@borjitaea</a>. el recuento no se enseña hasta el final.</p>
-        <a class="btn vote-btn" id="vote-link" href="https://x.com/adrian_dev/status/2132438279072981003" target="_blank" rel="noopener">votar en x <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h3>votación cerrada</h3>
+        <p>el más votado: <strong>01 · spainos</strong>, de <a href="https://x.com/nicomenax" target="_blank" rel="noopener">@nicomenax</a>. y esa es mi mención especial &lt;3</p>
+        <ol class="tally" data-recuento="provisional 15/12 04:10">
+          <li><b>01</b> spainos <span>3</span></li>
+          <li><b>08</b> micr-research <span>2</span></li>
+          <li><b>04</b> pachanga <span>1</span></li>
+          <li><b>13</b> bangers <span>1</span></li>
+          <li><b>21</b> javi <span>1</span></li>
+        </ol>
+        <p class="vote-note">8 votos válidos. un voto por cuenta (cuenta la última respuesta), solo cuentas creadas antes del 1/11 y con 10 seguidores o más. eso no lo dije al abrir la votación, así que aquí va también sin filtro: 9 votos, con el 01 y el 08 empatados a 3. los votos han orientado al jurado, pero no cambian el top 5. <a href="https://x.com/adrian_dev/status/2132438279072981003" target="_blank" rel="noopener">ver la votación</a></p>
       </div>
       <div class="tws" id="entries">
         <!--
@@ -576,7 +633,7 @@ footer a{margin-left:auto;font-weight:500;text-decoration:none;display:inline-fl
           La más reciente lleva class="twc", la anterior class="twc old". Ajusta las etiquetas
           y las fechas del selector. El enlace .v1 es opcional. Funciona incluso sin JS.
         -->
-        <a class="twc" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener" aria-label="ver el tráiler de spainos, de @nicomenax, en x"><div class="twh"><img class="av" src="img/a-nicomenax.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Nico Mena<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@nicomenax · 4 dic</span></span><span class="tag on">nº 01</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">SpainOS: el sistema operativo de datos de España</p></div><div class="twm"><span class="nb" aria-hidden="true">01</span><img src="img/p-spainos.webp" alt="portada del tráiler de spainos: el logo y «el sistema operativo de datos de españa» sobre el mapa" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:44</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>15</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>27</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>262</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>53,6 mil</span></div></a>
+        <a class="twc" href="https://x.com/nicomenax/status/2128841371297464405" target="_blank" rel="noopener" aria-label="ver el tráiler de spainos, de @nicomenax, en x"><div class="twh"><img class="av" src="img/a-nicomenax.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Nico Mena<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@nicomenax · 4 dic</span></span><span class="tag on">nº 01</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">SpainOS: el sistema operativo de datos de España</p></div><div class="twm"><span class="win men" aria-hidden="true">mención</span><span class="nb" aria-hidden="true">01</span><img src="img/p-spainos.webp" alt="portada del tráiler de spainos: el logo y «el sistema operativo de datos de españa» sobre el mapa" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:44</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>15</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>27</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>262</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>53,6 mil</span></div></a>
 
         <div class="twv">
           <input class="vtg" type="checkbox" id="v2-DanielFdeezz" aria-label="ver la v2 de daniel">
@@ -592,7 +649,7 @@ Muchas gracias Adrian.</p></div><div class="twm"><img src="img/p-macro-v2.jpg" a
           <a class="vold v1" href="https://x.com/DanielFdeezz/status/2128925180042838180" target="_blank" rel="noopener">y la v1 · 4 dic ↗</a>
         </div>
 
-        <a class="twc" href="https://x.com/InfraScaler/status/2128930020441600508" target="_blank" rel="noopener" aria-label="ver el tráiler de infrascaler, de @InfraScaler, en x"><div class="twh"><img class="av" src="img/a-InfraScaler.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>👾AI Khwarizmi👾<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@InfraScaler · 4 dic</span></span><span class="tag on">nº 03</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">No me hace falta el portátil, pero quería compartir mi trailer (no es una app tampoco xDD)</p></div><div class="twm"><span class="nb" aria-hidden="true">03</span><img src="img/p-infrascaler.jpg" alt="portada del tráiler de @infrascaler: cuatro amigos en un salón con un ordenador antiguo" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:35</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>227</span></div></a>
+        <a class="twc" href="https://x.com/InfraScaler/status/2128930020441600508" target="_blank" rel="noopener" aria-label="ver el tráiler de infrascaler, de @InfraScaler, en x"><div class="twh"><img class="av" src="img/a-InfraScaler.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>👾AI Khwarizmi👾<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@InfraScaler · 4 dic</span></span><span class="tag on">nº 03</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">No me hace falta el portátil, pero quería compartir mi trailer (no es una app tampoco xDD)</p></div><div class="twm"><span class="win men" aria-hidden="true">mención</span><span class="nb" aria-hidden="true">03</span><img src="img/p-infrascaler.jpg" alt="portada del tráiler de @infrascaler: cuatro amigos en un salón con un ordenador antiguo" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:35</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>227</span></div></a>
 
         <a class="twc" href="https://x.com/TRIX8130/status/2128985116881916124" target="_blank" rel="noopener" aria-label="ver el tráiler de pachanga, de @TRIX8130, en x"><div class="twh"><img class="av" src="img/a-TRIX8130.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>TRIX(COMS OPEN)</b><span>@TRIX8130 · 4 dic</span></span><span class="tag on">nº 04</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p></div><div class="twm"><span class="nb" aria-hidden="true">04</span><img src="img/p-trix.jpg" alt="portada del tráiler de pachanga: el logo y «el fútbol de los jueves, organizado.»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:58</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>146</span></div></a>
 
@@ -600,13 +657,13 @@ Muchas gracias Adrian.</p></div><div class="twm"><img src="img/p-macro-v2.jpg" a
 
         <a class="twc" href="https://x.com/danimartin2811/status/2129503882652869005" target="_blank" rel="noopener" aria-label="ver el tráiler de @danimartin2811 en x"><div class="twh"><img class="av" src="img/a-danimartin2811.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>danimartin2811<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@danimartin2811 · 6 dic</span></span><span class="tag on">nº 06</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">Buenos días por la mañana , mi aportación 👀
 
-Hecho con Opus5.5 y Gemini 4 Neón</p></div><div class="twm"><span class="nb" aria-hidden="true">06</span><img src="img/p-danimartin.jpg" alt="portada del tráiler de @danimartin2811: un portátil con «me han robado un proyecto.» en la pantalla" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:53</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>250</span></div></a>
+Hecho con Opus5.5 y Gemini 4 Neón</p></div><div class="twm"><span class="win men" aria-hidden="true">mención</span><span class="nb" aria-hidden="true">06</span><img src="img/p-danimartin.jpg" alt="portada del tráiler de @danimartin2811: un portátil con «me han robado un proyecto.» en la pantalla" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:53</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>250</span></div></a>
 
         <a class="twc" href="https://x.com/Nonillo8/status/2129721485157638388" target="_blank" rel="noopener" aria-label="ver el tráiler de @Nonillo8 en x"><div class="twh"><img class="av" src="img/a-Nonillo8.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Nonillo</b><span>@Nonillo8 · 7 dic</span></span><span class="tag on">nº 07</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">Estudio ciber (y soy dev) y no tenía un noticiario diario y además necesitaba una página de portfolio para ir abriendome hueco soo. Un poco de imaginación + claude, alguna automatización (gratuita por sino vamos mal) y cloudflare (el presupuesto de estudiante no da para más):</p></div><div class="twm"><span class="nb" aria-hidden="true">07</span><img src="img/p-nonillo.jpg" alt="portada del tráiler de @Nonillo8: «cada día salen nuevos cve.»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:56</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>4</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>224</span></div></a>
 
         <a class="twc" href="https://x.com/JustMicrock/status/2129969068216103182" target="_blank" rel="noopener" aria-label="ver el tráiler de micr-research, de @JustMicrock, en x"><div class="twh"><img class="av" src="img/a-JustMicrock.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Microck<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@JustMicrock · 7 dic</span></span><span class="tag on">nº 08</span></div><div class="twb"><p class="twt">native agent web search sucks. research is where your agent gets its answers from, so you need to give it the best tool... except the best one changes every week
 
-introducing micr-research skill</p></div><div class="twm"><span class="nb" aria-hidden="true">08</span><img src="img/p-micr-research.jpg" alt="portada del tráiler de micr-research: el buscador de google de los años 2000" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:23</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>7</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>11</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>194</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>32,3 mil</span></div></a>
+introducing micr-research skill</p></div><div class="twm"><span class="win" aria-hidden="true">2º</span><span class="nb" aria-hidden="true">08</span><img src="img/p-micr-research.jpg" alt="portada del tráiler de micr-research: el buscador de google de los años 2000" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:23</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>7</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>11</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>194</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>32,3 mil</span></div></a>
 
         <a class="twc" href="https://x.com/JMforIA_/status/2130356506059260260" target="_blank" rel="noopener" aria-label="ver el tráiler de la felicitación de escritorio, de @JMforIA_, en x"><div class="twh"><img class="av" src="img/a-JMforIA_.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Jorge Marín | Soul IA</b><span>@JMforIA_ · 8 dic</span></span><span class="tag on">nº 09</span></div><div class="twb"><p class="twt">🎄 La felicitación de Navidad que mandas a tus clientes, muchísimo más personalizada.
 
@@ -626,7 +683,7 @@ Una renovación del trailer que hice para AnimalDex, que publiqué hace un par d
 
         <a class="twc" href="https://x.com/larped/status/2131085536433439052" target="_blank" rel="noopener" aria-label="ver el tráiler de @larped para bangers, en x"><div class="twh"><img class="av" src="img/a-larped.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>void<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@larped · 10 dic</span></span><span class="tag on">nº 13</span></div><div class="twb"><p class="twt">hey @bangers_hq, your design...
 
-así que os he hecho este banger.</p></div><div class="twm"><span class="nb" aria-hidden="true">13</span><img src="img/p-bangers.jpg" alt="portada del tráiler de @larped: el logo de bangers en una tarjeta sobre fondo rojo" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:21</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>41</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>15</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>86</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>5,9 mil</span></div></a>
+así que os he hecho este banger.</p></div><div class="twm"><span class="win" aria-hidden="true">3º</span><span class="nb" aria-hidden="true">13</span><img src="img/p-bangers.jpg" alt="portada del tráiler de @larped: el logo de bangers en una tarjeta sobre fondo rojo" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:21</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>41</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>15</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>86</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>5,9 mil</span></div></a>
 
         <a class="twc" href="https://x.com/Evoluti0N11/status/2131453604242587785" target="_blank" rel="noopener" aria-label="ver el tráiler de @Evoluti0N11 en x"><div class="twh"><img class="av" src="img/a-Evoluti0N11.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Ciampichini Luca</b><span>@Evoluti0N11 · 11 dic</span></span><span class="tag on">nº 14</span></div><div class="twb"><p class="rto">en respuesta a <span class="at">@adrian_dev</span></p><p class="twt">No soy tan bueno como todos los que están aquí, y no trabajo mucho con la IA (ni tengo el Claude pagado), pero por el Adrian lo hago; lo he realizado con Sakana AI y Claude, jajaja</p></div><div class="twm"><span class="nb" aria-hidden="true">14</span><img src="img/p-evolution.jpg" alt="portada del tráiler de @Evoluti0N11: «los equipos no pierden por aim»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:30</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>36</span></div></a>
 
@@ -642,11 +699,11 @@ PD: a ver si me toca algo y lo pongo bajo el arbol ;P</p></div><div class="twm">
 Os presento Acompañante de Salud y espero que os ayude 🖤</p></div><div class="twm"><span class="nb" aria-hidden="true">18</span><img src="img/p-acompanante.jpg" alt="portada del tráiler de acompañante de salud: «¿todo esto en un solo lugar?» con un calendario, la tensión y la medicación" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:06</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>8</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>228</span></div></a>
         <a class="twc" href="https://x.com/JoseEstevez520/status/2132191992599732413" target="_blank" rel="noopener" aria-label="ver el tráiler de kolmi, de @JoseEstevez520, en x"><div class="twh"><img class="av" src="img/a-JoseEstevez520.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Jose<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@JoseEstevez520 · 13 dic</span></span><span class="tag on">nº 19</span></div><div class="twb"><p class="twt">we take notes on laptops but still use them like paper
 
-so i built kolmi 🐝</p></div><div class="twm"><span class="nb" aria-hidden="true">19</span><img src="img/p-kolmi.jpg" alt="portada del tráiler de kolmi: un ordenador antiguo con «1995»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:04</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>4</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>6</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>23</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>836</span></div></a>
+so i built kolmi 🐝</p></div><div class="twm"><span class="win" aria-hidden="true">4º</span><span class="nb" aria-hidden="true">19</span><img src="img/p-kolmi.jpg" alt="portada del tráiler de kolmi: un ordenador antiguo con «1995»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:04</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>4</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>6</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>23</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>836</span></div></a>
         <a class="twc" href="https://x.com/InversorTactico/status/2132232525409825001" target="_blank" rel="noopener" aria-label="ver el tráiler de @InversorTactico en x"><div class="twh"><img class="av" src="img/a-InversorTactico.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Inversor Táctico🪖⚔️<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@InversorTactico · 13 dic</span></span><span class="tag on">nº 20</span></div><div class="twb"><p class="twt">Me parece una locura para no haber hecho algo así antes...
 
 Hay muchas cosas que habría que corregir, pero me ha flipado.
-Espero que os guste.</p></div><div class="twm"><span class="nb" aria-hidden="true">20</span><img src="img/p-inversor.jpg" alt="portada del tráiler de @InversorTactico: «manuel tiene 79 años», en una cocina" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:29</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>38</span></div></a>
+Espero que os guste.</p></div><div class="twm"><span class="win" aria-hidden="true">1º</span><span class="nb" aria-hidden="true">20</span><img src="img/p-inversor.jpg" alt="portada del tráiler de @InversorTactico: «manuel tiene 79 años», en una cocina" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:29</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>38</span></div></a>
         <a class="twc" href="https://x.com/heyjvia/status/2132233831172210841" target="_blank" rel="noopener" aria-label="ver el tráiler de @heyjvia en x"><div class="twh"><img class="av" src="img/a-heyjvia.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Javi<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@heyjvia · 13 dic</span></span><span class="tag on">nº 21</span></div><div class="twb"><p class="twt">Llegando al límite, no sé ni si cumple lo necesario para participar pero no quería limitarme y a la vez quería poder aportar un tráiler.</p></div><div class="twm"><span class="nb" aria-hidden="true">21</span><img src="img/p-heyjvia.jpg" alt="portada del tráiler de @heyjvia: una persona con un sombrero blanco" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:43</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>2</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>86</span></div></a>
         <a class="twc" href="https://x.com/anasmldev/status/2132243620254097618" target="_blank" rel="noopener" aria-label="ver el tráiler de @anasmldev en x"><div class="twh"><img class="av" src="img/a-anasmldev.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Anas<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@anasmldev · 13 dic</span></span><span class="tag on">nº 22</span></div><div class="twb"><p class="twt">Estos días se lanza, estad atentos 👀</p></div><div class="twm"><span class="nb" aria-hidden="true">22</span><img src="img/p-anas.jpg" alt="portada del tráiler de @anasmldev: «llega en 01:54»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:29</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>94</span></div></a>
         <a class="twc" href="https://x.com/markyyFN/status/2132243977982075015" target="_blank" rel="noopener" aria-label="ver el tráiler de estudiapp, de @markyyFN, en x"><div class="twh"><img class="av" src="img/a-markyyFN.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>markyy</b><span>@markyyFN · 13 dic</span></span><span class="tag on">nº 23</span></div><div class="twb"><p class="twt">Aqui va mi tráiler: 
@@ -658,11 +715,7 @@ Estudiapp es una aplicación pensada para ayudar a cualquier estudiante a organi
 
 Alt+M en cualquier web, dices qué quieres y tu agente te la cambia: Claude Code, Codex o el que te dé la gana. Si la web cambia y lo rompe, lo arregla solo.
 
-Sí, también Mercadona.</p></div><div class="twm"><span class="nb" aria-hidden="true">24</span><img src="img/p-mafw.jpg" alt="portada del tráiler de mafw: «modify anything.» sobre los comentarios de youtube" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:34</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>225</span></div></a>
-        <div class="join">
-          <span class="jn">nº <span id="pzn">25</span></span>
-          <a class="join-link" aria-label="¿el tuyo? dejar mi tráiler en x" href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener">¿el tuyo? <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-        </div>
+Sí, también Mercadona.</p></div><div class="twm"><span class="win" aria-hidden="true">5º</span><span class="nb" aria-hidden="true">24</span><img src="img/p-mafw.jpg" alt="portada del tráiler de mafw: «modify anything.» sobre los comentarios de youtube" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:34</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>1</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>0</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>3</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>225</span></div></a>
       </div>
       <div class="credits">
         <a href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener">tweet del anuncio <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -671,216 +724,12 @@ Sí, también Mercadona.</p></div><div class="twm"><span class="nb" aria-hidden=
     </section>
   </div>
 
-  <section id="premios" class="block feature" aria-labelledby="prize-title">
-    <div class="wrap prizes">
-      <div class="album">
-        <h2 id="prize-title">los <svg class="five" aria-hidden="true"><use href="#cinco"/></svg><span class="sr">5</span> premios</h2>
-        <p class="byline">yo pongo dos. los otros tres, vosotros.</p>
-        <div class="prints">
-          <figure>
-            <img src="img/fold.jpg" alt="mi samsung fold s7 encima de mi portátil, en una mesa frente al mar" width="800" height="1000" loading="lazy" decoding="async">
-            <figcaption>el fold y el hp</figcaption>
-          </figure>
-          <figure>
-            <a href="https://x.com/adrian_dev/status/2130657275274568076" target="_blank" rel="noopener" aria-label="ver el tweet donde anuncio el samsung s24 de dani"><img src="img/s24-dani.jpg" alt="el samsung s24 de dani, boca abajo sobre un suelo de barro" width="800" height="1000" loading="lazy" decoding="async"></a>
-            <figcaption>el s24 de <a href="https://x.com/danimartin2811" target="_blank" rel="noopener">dani</a></figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="awards">
-        <article class="award">
-          <span class="rank">1º y 2º</span>
-          <div>
-            <h3><span>mi samsung fold s7</span> <span>y <a href="https://x.com/adrian_dev/status/2128766223550763305" target="_blank" rel="noopener">mi portátil</a></span></h3>
-            <p>el 1º elige y el 2º se lleva el otro.</p>
-            <p>hp laptop 15, i7 de 13ª generación y 16&nbsp;gb de ram. <span>no es nuevo.</span></p>
-          </div>
-        </article>
-        <article class="award">
-          <span class="rank">3º</span>
-          <div>
-            <h3>samsung s24</h3>
-            <p>lo pone <a href="https://x.com/danimartin2811" target="_blank" rel="noopener">un participante</a>. no es nuevo.</p>
-            <blockquote class="cita">"no necesito el movil ni el portatil, te parece si añadimos otro movil?"<cite>— <a href="https://x.com/danimartin2811" target="_blank" rel="noopener">@danimartin2811</a> · nº 06 · <a href="https://x.com/adrian_dev/status/2130657275274568076" target="_blank" rel="noopener">el anuncio ↗</a></cite></blockquote>
-          </div>
-        </article>
-        <article class="award">
-          <span class="rank">4º</span>
-          <div><h3>un mes de vps gratis</h3><p>lo pone <a href="https://x.com/Fsociety_17" target="_blank" rel="noopener">@Fsociety_17</a>.</p></div>
-        </article>
-        <article class="award">
-          <span class="rank">5º</span>
-          <div><h3>25 € para la suscripción de ia que elijas</h3><p>los pone <a href="https://x.com/olafmeneses" target="_blank" rel="noopener">@olafmeneses</a>.</p></div>
-        </article>
-      </div>
-      <p class="note">si ganas y no te hace falta, ojalá se lo des a alguien que lo necesite.</p>
-    </div>
-  </section>
-
-  <div class="wrap block split">
-    <section id="bases">
-      <h2>las bases</h2>
-      <div class="rules">
-        <div>
-          <h3>un tráiler por persona</h3>
-          <p>máx. 90 s. que se vea el proyecto en el que estás currando. vale uno que ya tengas.</p>
-        </div>
-        <div>
-          <h3>hasta el domingo 13/12</h3>
-          <p>el tráiler y una línea de qué hace tu proyecto, en respuesta a <a href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener">este tweet</a>. <span class="during">cierro</span><span class="after">cerré</span><noscript>cierre</noscript> a las 23:59 (madrid).</p>
-          <p>los del primer tweet cuentan igual.<span class="during"> subidlos también al fijado.</span></p>
-        </div>
-        <div>
-          <h3>qué te ha costado sacarlo</h3>
-          <p>cuéntanos si te faltaban herramientas, tiempo o dinero, o si has usado una suscripción más barata. el jurado lo valora de verdad.</p>
-        </div>
-        <div>
-          <h3>con lo que quieras</h3>
-          <p>un prompt a fable, código, un editor. el kit es opcional.</p>
-        </div>
-        <div>
-          <h3>solo si vives en españa</h3>
-          <p>los móviles y el portátil los llevo en mano.</p>
-        </div>
-        <div>
-          <h3>no es un sorteo</h3>
-          <p>deciden <a href="#porque">el jurado</a> y la comunidad. no hace falta seguirme ni dar rt. nada ofensivo, copiado ni con votos comprados.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="plan">
-      <h2>el plan</h2>
-      <div class="tl">
-          <article class="ev" data-date="2026-12-04">
-            <div class="t"><span><span class="dia">viernes 4</span></span><span class="st"></span></div>
-            <h3>el anuncio</h3>
-            <p>el <a href="https://x.com/adrian_dev/status/2128835899844628576" target="_blank" rel="noopener">primer tweet</a>.</p>
-          </article>
-          <article class="ev" data-t="2026-12-05T00:00:00+01:00">
-            <div class="t"><span><span class="dia">sábado 5</span> · 00:00</span><span class="st"></span></div>
-            <h3>suelto el kit de tráilers</h3>
-            <p>para el que nunca ha hecho uno.</p>
-          </article>
-          <article class="ev" data-t="2026-12-05T18:07:00+01:00">
-            <div class="t"><span><span class="dia">sábado 5</span> · 18:07</span><span class="st"></span></div>
-            <h3>subo la apuesta</h3>
-            <p>dos premios, un jurado y una semana más. <a href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener">el tweet</a>.</p>
-          </article>
-          <article class="ev" data-t="2026-12-09T14:30:00+01:00">
-            <div class="t"><span><span class="dia">miércoles 9</span></span><span class="st"></span></div>
-            <h3>un tercer premio</h3>
-            <p><a href="https://x.com/danimartin2811" target="_blank" rel="noopener">@danimartin2811</a> participa y pone su samsung s24. <a href="https://x.com/adrian_dev/status/2130657275274568076" target="_blank" rel="noopener">el anuncio</a>.</p>
-          </article>
-          <article class="ev" data-t="2026-12-13T23:59:00+01:00">
-            <div class="t"><span><span class="dia">domingo 13</span> · 23:59</span><span class="st"></span></div>
-            <h3>se cierra la participación</h3>
-          </article>
-          <article class="ev" data-t="2026-12-14T12:30:00+01:00">
-            <div class="t"><span><span class="dia">lunes 14</span> · 12:30</span><span class="st"></span></div>
-            <h3>votáis vuestro favorito</h3>
-            <p>mientras, votáis vuestro favorito respondiendo al tweet de la votación con su nº. sirve para ver qué os gusta y ayuda al jurado a decidir, pero no es un punto extra.</p>
-          </article>
-          <article class="ev" data-t="2026-12-15T09:00:00+01:00">
-            <div class="t"><span><span class="dia">martes 15</span> · de 9:00 a 10:00</span><span class="st"></span></div>
-            <h3>los ganadores</h3>
-            <p>gracias a <a href="https://x.com/danimartin2811" target="_blank" rel="noopener">@danimartin2811</a>, <a href="https://x.com/Fsociety_17" target="_blank" rel="noopener">@Fsociety_17</a> y <a href="https://x.com/olafmeneses" target="_blank" rel="noopener">@olafmeneses</a> por sumar tres premios.</p>
-          </article>
-      </div>
-    </section>
-  </div>
-
-  <section id="porque" class="block">
-    <div class="wrap">
-      <div>
-        <h2>por qué hay un jurado</h2>
-        <p class="jury">de momento, <a href="https://x.com/pedropalvareez" target="_blank" rel="noopener">@pedropalvareez</a> y <a href="https://x.com/borjitaea" target="_blank" rel="noopener">@borjitaea</a>. habrá más.</p>
-      </div>
-      <blockquote class="quote">
-    <p>esto nunca ha ido por me gustas, ni por seguidores.</p>
-    <p>esto es para que todo el mundo tenga la misma oportunidad, aunque tengas solo 12 seguidores.</p>
-    <p>vamos a valorar todo lo que os ha costado sacar el tráiler. si no tenéis las herramientas, el tiempo, la economía o habéis usado una suscripción más barata, queremos saberlo.</p>
-    <p>no os echéis para atrás y olvidaos de que lo vaya a ganar alguien solo por ser conocido.</p>
-    <p>todos hemos tenido que empezar de abajo en algún momento.</p>
-    <a class="qsrc" href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener">— del anuncio, 5 dic ↗</a>
-      </blockquote>
-    </div>
-  </section>
-
   <div class="wrap">
-    <section id="recursos" class="block">
-      <h2>recursos</h2>
-      <div class="resources">
-        <article class="kit" id="kit-abierto">
-          <a class="ob" href="kit/" aria-label="abrir el kit de tráilers"><img src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"></a>
-          <div>
-            <h3><a href="kit/">el kit de tráilers gratis ↗</a></h3>
-            <p>7 estilos para tu agente. el nuevo, snap, es el del tráiler de esta competición, con los componentes de snapcn.</p>
-            <p class="meta">actualizado el 6/12</p>
-            <ul>
-              <li><a href="https://github.com/AdrianAlonsoDev/trailers/tree/main/kit" target="_blank" rel="noopener">el kit en github</a></li>
-              <li><a href="https://github.com/AdrianAlonsoDev/trailers/blob/main/kit/GANCHOS.md#lo-que-aprendí-con-los-tráilers-de-los-premios-5-de-diciembre" target="_blank" rel="noopener">lo que aprendí con los tráilers de los premios</a></li>
-            </ul>
-          </div>
-        </article>
-        <div class="lk" id="kit-cerrado" hidden><div class="ob"><img class="obj" src="img/boxes.jpg" alt="" width="520" height="520" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i></div><div class="bd"><span class="badge"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> se abre el sábado a las 00:00</span><ul><li>un kit nuevo para hacer tráilers</li><li>pensado para que sean originales y enganchen</li><li>listo para pasárselo a tu agente</li><li>no hace falta esperarlo: puedes empezar ya</li></ul></div></div>
-        <article>
-          <a class="ob" href="https://x.com/adrian_dev/status/2127428569802371189" target="_blank" rel="noopener" aria-label="ver cómo hice el tráiler de quilla"><img src="img/quilla.jpg" width="960" height="540" alt="quilla" loading="lazy" decoding="async"></a>
-          <div>
-            <h3><a href="https://x.com/adrian_dev/status/2127428569802371189" target="_blank" rel="noopener">cómo hice el tráiler de quilla ↗</a></h3>
-            <p><a href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener">mi tráiler de quilla</a>, hecho con <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">hyperframes</a>.</p>
-            <p class="meta">29 nov · 122.989 visitas</p>
-            <ul>
-              <li><a href="https://adrianalonsodev.github.io/quilla/#trailer" target="_blank" rel="noopener">la web, paso a paso</a></li>
-              <li><a href="https://github.com/AdrianAlonsoDev/quilla/tree/main/trailer" target="_blank" rel="noopener">el código del vídeo en html, la mezcla, el guion y el autoprompter</a></li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="comunidad" class="block gallery" aria-labelledby="community-title">
-      <div class="section-top">
-        <h2 id="community-title">tráilers de la comunidad</h2>
-        <div class="views" role="group" aria-label="vista de los tráilers" hidden>
-          <button type="button" aria-pressed="true" aria-controls="more-trailers">portadas</button>
-          <button type="button" aria-pressed="false" aria-controls="more-trailers">tweets</button>
-        </div>
-      </div>
-      <div class="tws" id="more-trailers">
-    <a class="twc" href="https://x.com/JustMicrock/status/2125624656132468805" target="_blank" rel="noopener" aria-label="ver el tráiler de openvector, de @JustMicrock, en x"><div class="twh"><img class="av" src="img/a-JustMicrock.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Microck<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@JustMicrock · 25 nov</span></span><span class="tag">01</span></div><div class="twb"><p class="twt">converting logos or assets to SVG usually means uploading files to a bad paid web tool or fightning messy output from free tracers
-
-introducing openvector
-
-run a command or open the native desktop app to trace images into clean and editable vectors locally</p></div><div class="twm"><img src="img/p-openvector.webp" alt="portada del tráiler de openvector: el logo, el nombre y «turn any image into clean vectors.»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:26</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>58</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>131</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>2 mil</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>73,7 mil</span></div></a>
-    <a class="twc" href="https://x.com/disamdev/status/2124178078725177472" target="_blank" rel="noopener" aria-label="ver el tráiler de reforma digital, de @disamdev y @hugojm_, en x"><div class="twh"><img class="av" src="img/a-disamdev.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Samuel<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@disamdev · 21 nov</span></span><span class="tag">02</span></div><div class="twb"><p class="twt">Introducing Reforma Digital MCPs 🚄🇪🇸
-
-Hace unos días <span class="at">@luisgonzaleznf</span> sacó Renfe CLI y me quedé dándole vueltas a cómo hacer que cualquier agente tenga eso siempre a mano, sin instalar nada en el ordenador ni depender de que tenga terminal</p></div><div class="twm"><img src="img/p-reforma.webp" alt="portada del tráiler de reforma digital: «introducing reforma digital mcps, una biblioteca de mcps para el ciudadano»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:26</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>64</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>173</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>1 mil</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>149,7 mil</span></div></a>
-    <a class="twc" href="https://x.com/borjaperfra/status/2123828378247495905" target="_blank" rel="noopener" aria-label="ver el tráiler del backoffice de @borjaperfra en x"><div class="twh"><img class="av" src="img/a-borjaperfra.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Borja Perez<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@borjaperfra · 20 nov</span></span><span class="tag">03</span></div><div class="twb"><p class="twt">👷‍♂️ Me he creado un backoffice para hacer mis movidas de freelance (1 unidad de proyecto) y lo he hecho open-source.
-
-Hace 10 años, cuando monté un estudio de diseño siempre quería tener mi espacio para cada cliente</p></div><div class="twm"><img src="img/p-backoffice.webp" alt="portada del tráiler del backoffice: «un backoffice para tus tareas administrativas de freelance. y open source.»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:45</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>17</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>20</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>142</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>19,2 mil</span></div></a>
-    <a class="twc" href="https://x.com/luisgonzaleznf/status/2123428629560320247" target="_blank" rel="noopener" aria-label="ver el tráiler de renfe cli, de @luisgonzaleznf, en x"><div class="twh"><img class="av" src="img/a-luisgonzaleznf.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>Luis González<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@luisgonzaleznf · 19 nov</span></span><span class="tag">04</span></div><div class="twb"><p class="twt">Introducing Renfe CLI 🚅🚀🥳
-
-El ciudadano promedio español sufre navegar la web de la Renfe al menos un par de veces al año. Hoy eso se acabó</p></div><div class="twm"><img src="img/p-renfe.webp" alt="portada del tráiler de renfe cli: «renfe-cli, renfe desde la terminal, para ti y para tu agente»" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>1:05</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>64</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>110</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>676</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>60,8 mil</span></div></a>
-    <a class="twc" href="https://x.com/adrian_dev/status/2126994600220839968" target="_blank" rel="noopener" aria-label="ver el tráiler de quilla, el mío, en x"><div class="twh"><img class="av" src="img/a-adrian_dev.jpg?v=2" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="twn"><b>💻<svg aria-hidden="true"><use href="#i-v"/></svg></b><span>@adrian_dev · 29 nov</span></span><span class="tag me">el mío</span></div><div class="twb"><p class="twt">me han robado un proyecto y os dejé decidir qué hacía con ellos
-
-ganó subirlo gratis para todos, por mayoría absoluta
-
-hoy cumplo lo votado (alguien tenía que hacerlo :)
-
-aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div class="twm"><img src="img/p-quilla.webp" alt="portada del tráiler de quilla: «y hoy os lo regalo entero.» sobre un cielo azul, con el logo de quilla" width="960" height="540" loading="lazy" decoding="async"><span class="twd"><i aria-hidden="true">▶</i>0:53</span></div><div class="twf"><span><svg class="ic" aria-hidden="true"><use href="#i-re"/></svg>37</span><span><svg class="ic" aria-hidden="true"><use href="#i-rt"/></svg>117</span><span><svg class="ic" aria-hidden="true"><use href="#i-lk"/></svg>1 mil</span><span><svg class="ic" aria-hidden="true"><use href="#i-vw"/></svg>125,7 mil</span></div></a>
-      </div>
-      <p class="snap">cifras de x a 5 dic, 18:15</p>
-    </section>
-
     <div class="final block">
-      <h2 class="during">¿y tu tráiler?</h2>
-      <noscript><h2>el anuncio</h2></noscript>
-      <h2 class="after">gracias por participar</h2>
+      <h2>y hoy... el reto gordo 😁</h2>
       <div class="actions">
-        <a class="btn submit" href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener"><span class="during">dejar mi tráiler</span><noscript>ver el tweet</noscript> <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a class="btn after" href="#participantes"><span>ver los tráilers</span> <svg class="icon up" aria-hidden="true"><use href="#up"/></svg></a>
-        <a class="sh" id="share" target="_blank" rel="noopener" href="https://x.com/intent/post?text=me%20apunto%20con%20mi%20proyecto%20a%20la%20competici%C3%B3n%20express%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&url=https%3A%2F%2Fx.com%2Fadrian_dev%2Fstatus%2F2129261511059079390">compartir</a>
+        <a class="btn" href="https://x.com/adrian_dev" target="_blank" rel="noopener"><span>no te lo pierdas</span> <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="sh" href="#ganadores">ver los ganadores <svg class="icon up" aria-hidden="true"><use href="#up"/></svg></a>
       </div>
     </div>
   </div>
@@ -892,12 +741,7 @@ aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div cla
   <a href="#inicio">volver arriba <svg class="icon up" aria-hidden="true"><use href="#up"/></svg></a>
 </footer>
 
-<div class="bar" id="bar" inert>
-  <span class="before" id="bt" role="timer" aria-label="tiempo hasta el cierre"></span>
-  <a class="calendar calbtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=competici%C3%B3n%20de%20tr%C3%A1ilers%20de%20%40adrian_dev&dates=20261204T230000Z/20261213T225900Z&details=se%20cierra%20el%20domingo%2013%2F12%20a%20las%2023%3A59.%20ya%20van%205%20premios.%20el%201%C2%BA%20elige%20entre%20mi%20samsung%20fold%20s7%20y%20mi%20port%C3%A1til%2C%20el%202%C2%BA%20se%20lleva%20el%20otro%20y%20el%203%C2%BA%2C%20el%20samsung%20s24%20de%20%40danimartin2811.%20el%204%C2%BA%2C%20un%20mes%20de%20vps%20gratis%20de%20%40Fsociety_17%2C%20y%20el%205%C2%BA%2C%2025%20%E2%82%AC%20para%20la%20suscripci%C3%B3n%20de%20ia%20que%20elijas%2C%20de%20%40olafmeneses.%20se%20participa%20respondiendo%20a%20x.com%2Fadrian_dev%2Fstatus%2F2129261511059079390&location=x.com%2Fadrian_dev" aria-label="ponerlo en el calendario" title="ponerlo en el calendario"><svg aria-hidden="true" class="icon calendario"><use href="#calendario"/></svg></a>
-  <a class="btn submit" id="bgo" href="https://x.com/adrian_dev/status/2129261511059079390" target="_blank" rel="noopener"><span>dejar mi tráiler</span> <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
-  <a class="btn after" href="#participantes"><span>ver los tráilers</span> <svg class="icon up" aria-hidden="true"><use href="#up"/></svg></a>
-</div>
+
 
 <script>
 (() => {
@@ -909,7 +753,6 @@ aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div cla
   document.querySelectorAll('[data-count]').forEach(node => {
     node.textContent = n === 1 ? 'el tráiler' : 'los ' + n + ' tráilers';
   });
-  $('pzn').textContent = two(n + 1);
 
   const metrics = ['respuestas', 'reposts', 'me gusta', 'visitas'];
   document.querySelectorAll('.twc').forEach(card => {
@@ -953,139 +796,6 @@ aquí lo tenéis, rehecho desde cero, para vosotros, jugadores</p></div><div cla
     if (expanded() && !menu.contains(event.target) && !trigger.contains(event.target)) toggleMenu(false);
   });
 
-  // La acción fija se retira ante la de portada, la del pie o su propio destino.
-  const bar = $('bar');
-  const last = document.querySelector('.final');
-  function updateBar() {
-    const show = $('cdp').getBoundingClientRect().bottom <= 0 &&
-      last.getBoundingClientRect().top >= innerHeight &&
-      (!document.body.classList.contains('closed') || section.getBoundingClientRect().bottom <= 0);
-    bar.classList.toggle('show',show);
-    bar.inert = !show;
-  }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(updateBar);
-    [$('cdp'), section, last].forEach(node => observer.observe(node));
-  } else {
-    window.addEventListener('scroll',updateBar,{passive:true});
-  }
-
-  // Los hitos con hora viven en el plan. Todas las fechas corresponden a Madrid.
-  const dateInMadrid = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Madrid'});
-  const steps = Array.from(document.querySelectorAll('#plan .ev'), node => {
-    const day = node.querySelector('.dia');
-    return {node, day, label:day.textContent, date:node.dataset.date || node.dataset.t.slice(0,10),
-      time:node.dataset.t ? Date.parse(node.dataset.t) : null};
-  });
-  const kitDate = Date.parse('2026-12-05T00:00:00+01:00');
-  const share = $('share');
-  const originalShare = share.href;
-  let previousState, timer;
-
-  function sync(now, today, next) {
-    const closed = now >= deadline;
-    document.body.classList.toggle('closed', closed);
-    document.body.classList.toggle('open', !closed);
-    $('kit-abierto').hidden = now < kitDate;
-    $('kit-cerrado').hidden = now >= kitDate;
-    document.querySelector('.kitlink').href = now < kitDate ? '#kit-cerrado' : 'kit/';
-    digits.hidden = closed;
-    if (closed) {
-      digits.replaceChildren();
-      digits.removeAttribute('aria-label');
-      delete digits.dataset.rush;
-      $('bt').textContent = '';
-      lastSecond = undefined;
-    }
-    $('cdl').textContent = now < kitDate ? 'el kit sale en' :
-      today === '2026-12-13' ? 'cierra hoy a las 23:59' : 'cierra el 13/12 a las 23:59';
-
-    steps.forEach((step, index) => {
-      const past = next === -1 || index < next;
-      step.node.classList.toggle('past', past);
-      step.node.classList.toggle('next', index === next);
-      step.node.querySelector('.st').textContent = past ? 'hecho' : index === next ? 'siguiente' : '';
-      step.day.textContent = today === step.date ? 'hoy' : step.label;
-    });
-
-    const url = new URL(originalShare);
-    if (closed) url.searchParams.set('text', 'competición express de tráilers de @adrian_dev');
-    if (location.protocol === 'https:' && location.hostname !== 'localhost') {
-      url.searchParams.set('url', url.searchParams.get('url') + ' ' + location.origin + location.pathname);
-    }
-    share.href = url.href;
-    updateBar();
-  }
-
-  const digits = $('digits');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let lastSecond;
-
-  function renderTime(left) {
-    const days = Math.floor(left / 86400);
-    const hours = two(Math.floor(left / 3600) % 24);
-    const min = two(Math.floor(left / 60) % 60);
-    const sec = two(left % 60);
-    const parts = days ? [two(days), hours, min] : [hours, min, sec];
-    const units = days ? ['días', 'horas', 'minutos'] : ['horas', 'minutos', 'segundos'];
-    const rush = left <= 600 ? 'minutes' : left <= 3600 ? 'hour' : '';
-    const roll = lastSecond === left + 1 && !reducedMotion.matches && !document.hidden;
-    lastSecond = left;
-
-    // Una sola lectura accesible. Los dígitos que giran son solo la parte visual.
-    const time = days ? days + 'd ' + hours + 'h ' + min + 'm' : parts.join(':');
-    if ($('bt').textContent === time && digits.firstChild) return;
-    $('bt').textContent = time;
-    digits.setAttribute('aria-label', 'tiempo restante, ' + parts.map((v,i) => v + ' ' + units[i]).join(', '));
-    if (rush) digits.dataset.rush = rush;
-    else delete digits.dataset.rush;
-
-    if (!digits.firstChild) {
-      const group = '<span class="unit" aria-hidden="true"><span class="roll"></span></span>';
-      digits.innerHTML = [group, group, group].join('<b aria-hidden="true">:</b>');
-    }
-    parts.forEach((value,i) => {
-      const group = digits.children[i * 2];
-      const track = group.firstElementChild;
-      if (group.dataset.unit !== units[i]) group.dataset.unit = units[i];
-      if (track.childElementCount !== value.length) {
-        track.replaceChildren(...Array.from(value, () => document.createElement('i')));
-      }
-      Array.from(track.children).forEach((digit,k) => {
-        if (digit.textContent === value[k]) return;
-        digit.dataset.from = digit.textContent;
-        digit.textContent = value[k];
-        if (roll && digit.animate) {
-          digit.animate([{transform:'translateY(100%)'}, {transform:'translateY(0)'}],
-            {duration:255, easing:'cubic-bezier(.19,.75,.22,1)'});
-        }
-      });
-    });
-  }
-
-  function tick() {
-    clearTimeout(timer);
-    const now = Date.now();
-    const today = dateInMadrid.format(now);
-    const next = steps.findIndex(step => step.time === null ? today < step.date : now < step.time);
-    const state = today + '/' + next + '/' + (now >= deadline) + '/' + (now >= kitDate);
-    if (state !== previousState) {
-      sync(now, today, next);
-      previousState = state;
-    }
-    if (now < deadline) {
-      const left = Math.ceil(((now < kitDate ? kitDate : deadline) - now) / 1000);
-      renderTime(left);
-    }
-    // Al cerrar siguen cambiando «hoy» y «siguiente». No mantenemos un reloj oculto.
-    if (!document.hidden && today <= '2026-12-15') {
-      const period = now >= deadline ? 60000 : 1000;
-      timer = setTimeout(tick, period - now % period + 5);
-    }
-  }
-  document.addEventListener('visibilitychange', tick);
-  window.addEventListener('pageshow', tick);
-  tick();
 })();
 </script>
 </body>
